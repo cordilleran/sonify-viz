@@ -109,8 +109,26 @@ def main():
             dest.write_bytes(urllib.request.urlopen(req, timeout=120).read())
         rows.append([f"{species}", f"samples/birds/{local}", lic, author, page, why])
         print(local, lic, author)
+    write_manifest(rows)
+
+
+def write_manifest(rows):
+    """Merge the regenerated rows into the committed manifest, keyed by local_path.
+
+    Rows this script does not regenerate (the Karoryfer kits, the VSCO brass sets and
+    anything added by hand) keep their place and their licence text; regenerated rows
+    replace their old versions in place, and new ones are appended.
+    """
+    header, fresh = rows[0], {r[1]: r for r in rows[1:]}
+    out = [header]
+    if MANIFEST.exists():
+        with open(MANIFEST, newline="") as f:
+            old = list(csv.reader(f))[1:]
+        for r in old:
+            out.append(fresh.pop(r[1], r) if len(r) > 1 else r)
+    out += list(fresh.values())
     with open(MANIFEST, "w", newline="") as f:
-        csv.writer(f).writerows(rows)
+        csv.writer(f).writerows(out)
 
 
 if __name__ == "__main__":
