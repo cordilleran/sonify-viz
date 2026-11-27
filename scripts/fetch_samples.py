@@ -76,10 +76,11 @@ def commons(title):
 
 
 def fetch_vsco():
-    """Download the VSCO 2 CE subset listed in vsco_files.txt (skips files present)."""
-    lst = Path(__file__).resolve().parent / "vsco_files.txt"
+    """Download the VSCO 2 CE subset listed in vsco_files.txt and vsco_brass_files.txt (skips files present)."""
+    here = Path(__file__).resolve().parent
+    rels = (here / "vsco_files.txt").read_text().split("\n") + (here / "vsco_brass_files.txt").read_text().split("\n")
     base = "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/"
-    for rel in lst.read_text().split("\n"):
+    for rel in rels:
         if not rel:
             continue
         dest = ROOT / "vsco2ce" / rel
