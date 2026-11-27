@@ -1,0 +1,326 @@
+Brass/F Horn/stac/MOHorn_stac_A#1_v1_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_A#1_v2_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_A#1_v2_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_A#1_v3_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_A#1_v3_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_A0_v1_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_A0_v1_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_A2_v1_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_A2_v1_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_A2_v2_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_A2_v2_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_A2_v3_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_A2_v3_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_C1_v1_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_C1_v1_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_C1_v2_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_C1_v2_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_C3_v1_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_C3_v1_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_C3_v2_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_C3_v2_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_C3_v3_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_C3_v3_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_D#1_v1_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_D#1_v1_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_D#1_v2_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_D#1_v2_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_D2_v1_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_D2_v1_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_D2_v2_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_D2_v2_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_D2_v3_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_D2_v3_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_D4_v1_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_D4_v1_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_D4_v2_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_D4_v2_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_D4_v3_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_D4_v3_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_F2_v1_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_F2_v1_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_F2_v2_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_F2_v2_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_F2_v3_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_F2_v3_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_F4_v1_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_F4_v1_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_F4_v2_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_F4_v2_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_F4_v3_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_G1_v1_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_G1_v1_rr2.wav
+Brass/F Horn/stac/MOHorn_stac_G1_v2_rr1.wav
+Brass/F Horn/stac/MOHorn_stac_G1_v2_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v1_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v1_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v2_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v2_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v3_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v3_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v4_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v4_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v1_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v1_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v2_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v2_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v3_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v3_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v4_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v4_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v1_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v1_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v2_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v2_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v3_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v3_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v4_r2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v4_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_D3_v1_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_D3_v1_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_D3_v2_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_D3_v2_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_D3_v3_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_D3_v3_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_D3_v4_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_D3_v4_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F1_v1_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F1_v1_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F1_v2_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F1_v2_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F1_v3_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F1_v3_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F1_v4_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F1_v4_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F2_v1_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F2_v1_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F2_v2_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F2_v2_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F2_v3_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F2_v3_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F2_v4_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F2_v4_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F3_v1_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F3_v1_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F3_v2_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F3_v2_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F3_v3_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F3_v3_rr2.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F3_v4_rr1.wav
+Brass/Tenor Trombone/stac/tenortbn_stac_F3_v4_rr2.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_A#0_v1_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_A#0_v2_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v1_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v2_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v3_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_C#1_v1_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_C#1_v2_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_C#3_v1_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_C#3_v2_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_C#3_v3_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_C3_v1_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_C3_v2_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_C3_v3_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_D#1_v1_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_D#1_v2_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_D#1_v3_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_D#3_v1_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_D#3_v2_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_D#3_v3_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_D2_v1_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_D2_v2_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_D2_v3_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_F1_v1_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_F1_v2_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_F1_v3_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_F2_v1_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_F2_v2_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_F2_v3_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_F3_v1_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_F3_v2_1.wav
+Brass/Tenor Trombone/sus/tenortbn_sus_F3_v3_1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A#2_v1_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A#2_v3_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A#3_v1_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A#3_v3_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A4_v1_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A4_v3_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_C3_v1_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_C3_v3_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_D#3_v1_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_D#3_v3_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_D4_v1_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_D4_v3_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_F4_v1_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_F4_v3_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_G#3_v1_rr1.wav
+Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_G#3_v3_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v1_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v1_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v2_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v2_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v3_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v3_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v1_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v1_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v2_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v2_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v3_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v3_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v1_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v1_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v2_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v2_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v3_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v3_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v2_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v2_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v3_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v3_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v1_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v1_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v2_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v2_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v3_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v3_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v1_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v1_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v2_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v2_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v3_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v3_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v1_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v1_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v2_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v2_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v3_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v3_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v1_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v1_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v2_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v2_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v3_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v3_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v1_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v1_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v2_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v2_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v3_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v3_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v1_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v1_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v2_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v2_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v3_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v3_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v1_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v1_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v2_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v2_rr2.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v3_rr1.wav
+Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v3_rr2.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_A#2_v1_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_A#2_v3_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_A#3_v1_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_A#3_v3_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_A4_v1_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_A4_v3_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_C3_v1_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_C3_v3_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_D3_v1_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_D3_v3_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_D4_v1_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_D4_v3_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_F4_v1_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_F4_v3_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_G3_v1_rr1.wav
+Brass/Trumpet/straightM-sus/Sum_SHTrumpet_straightM-sus_G3_v3_rr1.wav
+Brass/Tuba/stac/Tuba3_stac_A#0_v1_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#0_v1_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#0_v1_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#0_v1_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#0_v2_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#0_v2_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#0_v2_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#0_v2_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#1_v1_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#1_v1_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#1_v1_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#1_v1_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#1_v2_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#1_v2_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#1_v2_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#1_v2_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#2_v1_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#2_v1_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#2_v1_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#2_v1_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#2_v2_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#2_v2_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#2_v2_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_A#2_v2_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D#1_v1_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D#1_v1_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D#1_v1_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D#1_v1_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D#1_v2_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D#1_v2_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D#1_v2_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D#1_v2_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D2_v1_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D2_v1_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D2_v1_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D2_v1_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D2_v2_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D2_v2_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D2_v2_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D2_v2_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D3_v1_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D3_v1_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D3_v1_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D3_v1_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D3_v2_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D3_v2_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D3_v2_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_D3_v2_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F1_v1_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F1_v1_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F1_v1_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F1_v1_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F1_v2_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F1_v2_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F1_v2_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F1_v2_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F2_v1_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F2_v1_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F2_v1_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F2_v1_rr4_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F2_v2_rr1_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F2_v2_rr2_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F2_v2_rr3_Sum.wav
+Brass/Tuba/stac/Tuba3_stac_F2_v2_rr4_Sum.wav
+Brass/Tuba/sus/Tuba3_sus_A#0_v1_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_A#0_v2_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_A#0_v3_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_A#1_v1_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_A#1_v2_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_A#1_v3_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_A#2_v1_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_A#2_v2_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_A#2_v3_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_D#1_v1_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_D#1_v2_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_D#1_v3_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_D2_v1_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_D2_v2_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_D2_v3_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_D3_v1_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_F0_v1_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_F1_v1_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_F1_v2_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_F1_v3_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_F2_v1_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_F2_v2_rr1_Mid.wav
+Brass/Tuba/sus/Tuba3_sus_F2_v3_rr1_Mid.wav

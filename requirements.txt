@@ -7,3 +7,4 @@ soundfile==0.14.0
 matplotlib==3.11.2
 pyyaml==6.0.3
 pyarrow==25.0.1
+openpyxl==3.1.5   # fetch_arctic.py reads NSIDC's regional extent workbook
