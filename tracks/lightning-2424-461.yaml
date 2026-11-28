@@ -1,0 +1,59 @@
+id: lightning-2424-461
+kind: interactive   # an instrument, not a render: the sound is made live in the browser, so there is no locked MP3
+title: "2424/461"
+album: lightning
+page: lightning.qmd
+question: >
+  What does an afternoon of lightning sound like from where you stand: each flash a drum that arrives late and dull
+  from far away, with the air around you (temperature, pressure, wind) as the other voices?
+place: >
+  The Cariboo and Chilcotin, British Columbia, on 30 June 2021, 14:43 to 22:24 Pacific Daylight Time. The flashes kept
+  lie inside 49.0 to 53.5 N and 125 to 118 W; the weather is read at a pin you place, or that chases the storm.
+territory:
+  text: >
+    The storm passed over the unceded and ancestral territories of the Secwépemc, Tŝilhqot’in and Dakelh (Carrier)
+    peoples, close to the lands of the Northern St’át’imc and Nlaka’pamux. The page carries a draft land
+    acknowledgement; the Nations named have not reviewed or endorsed its wording.
+  status: drafted
+year: {label: "30 June 2021", framing: "461 minutes of one storm, played in about 8 minutes or scrubbed by hand", from: 2021-06-30, to: 2021-07-01}
+records:
+  - "Flashes: 2,424 optical flashes from the NOAA GOES-17 Geostationary Lightning Mapper (NOAA/NESDIS open data)"
+  - "Weather: Open-Meteo reanalysis at 35 points (sea-level pressure, wind at 10 and 100 m, temperature; CC BY 4.0, fetched through Open-Meteo's free API, which is for non-commercial use); the temperature is corrected to hourly readings from 81 Environment and Climate Change Canada stations (Open Government Licence - Canada)"
+  - "Upper air: ERA5 pressure levels at 850 and 700 hPa (Copernicus Climate Change Service); they draw the wind rose and the temperature path and drive no sound"
+  - "Ground height: AWS Terrain Tiles, 2 km grid"
+  - "Instruments: VSCO 2 Community Edition and Karoryfer Samples (CC0)"
+mapping:
+  - {layer: drums, data: "each flash within the reach (90 km by default): distance, optical energy, direction", sound: "one hit on a 1/8 s grid; distance picks the drum (log drum, conga or tumba, bass drum or timpani, low timpani), delays it about 3.5 ms per km and dulls it; energy sets how hard; direction sets left and right", tag: D}
+  - {layer: crack, data: "the strongest flash in each eighth-second, within 45 km", sound: "a crack, softer and duller the farther it is", tag: D}
+  - {layer: "shaker and low roll", data: "crowded steps (more than three flashes)", sound: "the rest of a crowded step as a shaker; five or more flashes bring a quiet low roll, at most every 12 s", tag: D}
+  - {layer: echo and gong, data: "the biggest flashes", sound: "a duller echo dragged behind big hits; the biggest ring a gong", tag: D}
+  - {layer: colour note, data: "2 m temperature at the pin (station-corrected)", sound: "Lydian when hot, Dorian otherwise (three harmony versions to compare on the page)", tag: D}
+  - {layer: cello, data: "10 m wind at the pin", sound: "stronger wind, a higher degree of the mode; one change at most every 4 s", tag: M}
+  - {layer: low flute, data: "100 m wind above 12 km/h", sound: "a breathing low flute", tag: M}
+  - {layer: organ, data: "wind shear between 10 and 100 m", sound: "the organ enters", tag: D}
+  - {layer: tuba, data: "sea-level pressure fall in the last 30 minutes", sound: "a tuba note, and a swell with the rate of fall; at most every 8 s", tag: D}
+  - {layer: bear sax, data: "a surface wind change or gust rise in the last 30 minutes", sound: "a bear sax note; at most every 8 s", tag: D}
+  - {layer: drone, data: none, sound: "contrabass and cello on D and A, never changing: the ground the changes are heard against", tag: A}
+harmony: >
+  D, with three harmony versions switchable while it plays. B (default) holds the third back and sounds a suspended
+  2nd, so it says neither major nor minor; temperature moves the colour note. A follows temperature through D Lydian,
+  Dorian and Aeolian by thirds of this storm's pin temperatures. C alternates F sharp and F every 24 s in Dorian.
+simulated:
+  - The sound is a composed transform, not a recording or a model of thunder. Real thunder carries tens of kilometres at most, and real sound takes about 2.9 s per km, not 3.5 ms.
+limitations:
+  - About an afternoon and evening of heat and lightning, not about any one place or fire; it says nothing about what started any fire.
+  - The flash box ends at 53.5 N while the storm runs to its northern edge, so flashes farther north are missing.
+  - The station correction cuts the temperature error from 4.5 to 2.0 C (held out one station at a time); valley-floor and mountain pins are the weakest.
+  - The thresholds (reach, 45 km crack, 12 km/h flute, 8 s spacing) are chosen for listening, not meteorological criteria.
+  - Claude Code cannot hear; levels were set by measurement and Graham has listened.
+credits:
+  - Graham Watt, the storm, the question, listening and direction
+  - Claude Code (Anthropic's AI coding agent), mapping, sound design and most of the code; the first sandbox prototype was built with Google's agy (Gemini)
+  - Flashes NOAA/NESDIS; weather Open-Meteo (CC BY 4.0) and Copernicus ERA5; stations ECCC; instruments VSCO 2 CE and Karoryfer (CC0); map Leaflet, OpenStreetMap contributors (ODbL), BC Freshwater Atlas, Sentinel-2 (Copernicus), Natural Earth
+lineage:
+  parent: null
+  variants: []
+  remixes: []
+changelog:
+  - {version: "1.0", date: 2026-10-25, change: "First published version: drums by distance, weather voices at a moving pin, three harmony versions."}
+  - {version: "1.0", page: "1.1", date: 2026-11-10, change: "Map upgrade for MapChallenge Day 11: Sentinel-2 and hillshade relief tiles, afterglow flashes; the sound is unchanged."}

@@ -23,14 +23,11 @@ Eight organ notes turn in the same order at the same pace, one note a week, for 
 
 | Piece | What it is | Status |
 |---|---|---|
-| [The Wheel](#the-wheel) | A variant for cello and organ: eight notes in a fixed order, and the ice decides how many sound. About 13 minutes. | Published, v1.0 |
-| The Round | The main piece. It will carry the warming record, which The Wheel leaves out. | In preparation |
+| [The Wheel](#the-wheel) | Cello and organ: eight notes in a fixed order, and the ice decides how many sound. About 13 minutes. | Published, v1.0 |
 
 </details>
 
-## The Round
-
-The main piece is not yet published. This page will hold it, and any later variants, when they are ready.
+More pieces on the same record will join the set here. The Wheel leaves the warming record out; a later piece will carry it.
 
 <script>
 window.addEventListener('message', (e) => {

@@ -119,9 +119,9 @@
 - term: percentile
   domain: data
   definition: The share of values below a given one.
-- term: retrieved, derived, simulated
+- term: retrieved, derived, simulated, modelled, arranged
   domain: data
-  definition: The three tags on every layer (R, D, S). Retrieved is a measurement as published; derived is computed from measurements or the calendar; simulated is modelled timing, not observed.
+  definition: "The five tags on every layer (R, D, S, M, A). Retrieved is a measurement as published; derived is computed from measurements or the calendar; simulated is timing or shape we modelled, not observed; modelled is another group's model output used as data (a reanalysis or a sea-ice model such as PIOMAS); arranged is a composer's rule that shapes the sound or carries no data at all (a lead-in, a fixed drone)."
 - term: smoothing
   domain: data
   definition: Averaging each value with its neighbours (here a centred moving average over some days) so the music follows the trend, not the daily noise.

@@ -12,6 +12,11 @@ place: >
   Interior British Columbia: regional weekly medians over the 61 catchments that have at least 36 complete water
   years (WY1981 to 2022) and BEC cover (58 to 61 report in each of the four years), from the Borealis
   catchment-mean forcing set. The four years are the exemplars of a four-group clustering of the 42 years.
+territory:
+  text: >
+    Whose land these interior catchments are on is not yet mapped here; the acknowledgement is pending, as for
+    Meridian Chorus.
+  status: pending
 year: {label: "WY1988, 1995, 2012, 2018", framing: four exemplar water years drawn from 1987 to 2018 (not contiguous), from: 1987-10-01, to: 2018-09-30}
 records:
   - Streamflow (Water Survey of Canada) and Daymet catchment-mean snow water equivalent and air temperature, from the Borealis dataset (Kovacek, CC BY-SA 4.0, doi 10.5683/SP3/65FXAS), version 2 of 2025-12-02 (R, regional weekly medians, D)

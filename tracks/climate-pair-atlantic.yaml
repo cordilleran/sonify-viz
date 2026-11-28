@@ -8,7 +8,8 @@ question: >
   the ocean's own cycles and storms moving through it?
 place: >
   The global record, heard from the Atlantic: its ocean phase, hurricanes, the North Atlantic Oscillation and Arctic sea ice.
-territory: null
+territory:
+  status: global
 year: {label: 1958-2025, framing: calendar years, from: 1958-01-01, to: 2025-12-31}
 records:
   - Mauna Loa CO₂ (NOAA GML)
@@ -38,12 +39,12 @@ harmony: >
   the chords and the ocean's multidecadal phase sets the mode.
 simulated: []
 limitations:
-  - Early storms are undercounted, before routine satellite coverage (about 1966; later in the Northeast Pacific).
-  - Records end at different times; the AMO stopped updating in January 2023, and the piece holds its last value to the end. Interior gaps are interpolated.
+  - Early storms are undercounted, before routine satellite coverage (about 1966).
+  - Records end at different times; the AMO stopped updating in January 2023, and from there its pad falls silent, while the mode holds the last three-year value to the end. Interior gaps are interpolated.
   - The ocean phases are 3-year means, so their turns sound about two years late.
   - The volcanic cooling shape, the ENSO-to-chord table and every loudness curve are interpretive choices, not measurements.
 credits:
-  - Graham Watt, the brief (CO₂, SST, ENSO, PDO and storms; rising, moody without being overly dark), the choice of records, listening and direction
+  - Graham Watt, the brief for the pair (CO₂, SST, ENSO, PDO and storms; rising, moody without being overly dark), the choice of records, listening and direction
   - Claude Code (Anthropic's AI coding agent), music theory, mapping and all of the code
   - Instruments, VSCO 2 Community Edition (Versilian Studios, CC0), plus synthesizers
 lineage: {parent: null, variants: [], remixes: []}

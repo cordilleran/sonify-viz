@@ -8,7 +8,7 @@
 :root{
   --focus:var(--day); --accent:var(--day);
   --ground:#0b1119; --surface:#111a24; --line:#1f2c3a; --line2:#2c3d4f;
-  --text:#e3e8ee; --muted:#8d9bab; --faint:#5b6878;
+  --text:#e3e8ee; --muted:#8d9bab; --faint:#768597;
   --night:#0f1c33; --dusk:#6b4f8a; --day:#e7b44f; --day2:#f6dc9a; --sun:#ffd36b;
 }
 .wrap{max-width:1240px;margin:0 auto;padding:28px 16px 64px;overflow-x:clip;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
@@ -106,7 +106,7 @@ canvas{display:block;width:100%;height:100%}
     <p id="numbers"><b>The numbers</b> beside the bar are that day at each parallel: day length, and sunrise and sunset in local solar time (noon is 12:00 everywhere on the line). Everything here is calculated from the sun's geometry (D, derived); later layers will add measured weather, ocean and ice.</p>
     <p id="l2note" hidden><b>Layer 2</b> adds air, sea and ice, each on its own instrument so the chorus has room. The <b>sung voice</b> still carries the light. The <b>organ</b> is the air: on a cold day it plays one dark rank; on a warm day it adds the octave rank and opens up. A warm night also breathes fuller. The <b>strings</b> are the sea, an octave under each ocean parallel, heard day and night because the ocean doesn't sleep; warmer water sounds fuller. <b>Sea ice</b> is a lid on the sea voice, quieting it, and a high glass shimmer as loud as the ice is dense. The buttons recolour the ring by each layer. Air temperature is ERA5 reanalysis (D, modelled; Copernicus, CC BY 4.0, via Open-Meteo); sea surface temperature is NOAA OISST v2.1 (R); sea ice is the NOAA/NSIDC Climate Data Record v6 (R). Each value is the mean over the breath's block of days, at the grid cell nearest the parallel.</p>
     <p><b>Places and territory.</b> The land and ice voices stand on Inuit Nunangat (75°N), at the Nunavut–Manitoba boundary (60°N), in South Dakota (45°N), on the Edwards Plateau in Texas (30°N), and in Antarctica (75°S and 90°S). Acknowledgements of the peoples whose lands these are, in their own words where they publish them, are being prepared and will be added here.</p>
-    <p><b>Sources.</b> Daylight is calculated from solar geometry (Meeus, as in NOAA's solar calculator; checked against the JPL DE421 ephemeris). Air temperature: ERA5 reanalysis (Copernicus Climate Change Service, CC BY 4.0), via the Open-Meteo historical weather API. Sea surface temperature: NOAA OISST v2.1 (Reynolds et al. 2007; Huang et al. 2020), via NOAA CoastWatch ERDDAP. Sea ice: NOAA/NSIDC Sea Ice Concentration Climate Data Record, version 6, via NOAA CoastWatch ERDDAP. Each value is the mean over a breath's days at the grid cell nearest the parallel; the cell used and its distance are recorded in <code>data/meridian/</code>. The South Pole's air temperature is ERA5 standing in for the Amundsen–Scott station record. The audio is licensed CC BY 4.0.</p>
+    <p><b>Sources.</b> Daylight is calculated from solar geometry (Meeus, as in NOAA's solar calculator; checked against the JPL DE421 ephemeris). Air temperature: ERA5 reanalysis (Copernicus Climate Change Service, CC BY 4.0), via the Open-Meteo historical weather API (the data are CC BY 4.0; Open-Meteo's free API, which we used, is for non-commercial use). Sea surface temperature: NOAA OISST v2.1 (Reynolds et al. 2007; Huang et al. 2020), via NOAA CoastWatch ERDDAP. Sea ice: NOAA/NSIDC Sea Ice Concentration Climate Data Record, version 6, via NOAA CoastWatch ERDDAP. Each value is the mean over a breath's days at the grid cell nearest the parallel; the cell used and its distance are recorded in <code>data/meridian/</code>. The South Pole's air temperature is ERA5 standing in for the Amundsen–Scott station record. The audio is licensed CC BY 4.0.</p>
     <p class="caption" id="caption"></p>
   </div>
   </main>
@@ -314,7 +314,7 @@ function drawSpark(i){
   const v = D.voices[i], nb = D.n_breaths, W = 520, H = 84, pad = 6, S = sparkSeries(i);
   const pts = S.vals ? S.vals.map((x, k) => [pad + (W - 2 * pad) * k / (nb - 1), sparkY(x, S, H, pad)]) : [];
   const lines = S.ticks.map(h => { const y = sparkY(h, S, H, pad);
-    return `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#2c3d4f" stroke-width="1"/><text x="${W - 2}" y="${y < 12 ? y + 10 : y - 2}" fill="#5b6878" font-size="10" text-anchor="end">${h}${S.unit}</text>`; }).join('');
+    return `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#2c3d4f" stroke-width="1"/><text x="${W - 2}" y="${y < 12 ? y + 10 : y - 2}" fill="#768597" font-size="10" text-anchor="end">${h}${S.unit}</text>`; }).join('');
   const cuts = D.movement_cuts_breath.map(k => `<line x1="${pad + (W - 2 * pad) * k / (nb - 1)}" x2="${pad + (W - 2 * pad) * k / (nb - 1)}" y1="0" y2="${H}" stroke="#2c3d4f" stroke-dasharray="3 3"/>`).join('');
   $('spark').innerHTML = lines + cuts + `<polyline fill="none" stroke="#e7b44f" stroke-width="2" points="${pts.map(p => p.join(',')).join(' ')}"/>` +
     `<circle id="sparkDot" r="4" fill="#ffd36b"/>`;

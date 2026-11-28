@@ -59,6 +59,7 @@ project:
     - lightning/data/*
     - lightning/data/relief_tiles/**
     - lightning/audio-v2/*
+    - lightning/vendor/*
     - sound-channel-brewer/index.html
     - sound-channel-brewer/README.md
     - sound-channel-brewer/*.js

@@ -8,7 +8,7 @@ authors:
 repository-code: "https://github.com/cordilleran/sonify-viz"
 url: "https://cordilleran.github.io/sonify-viz/"
 license: MPL-2.0
-date-released: "2026-09-25"
+date-released: "2026-11-27"
 keywords:
   - sonification
   - hydrology

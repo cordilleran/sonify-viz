@@ -9,7 +9,7 @@ Interior British Columbia's rivers do not run the same year twice. Sorting 42 wa
 
 It is an evocation of a style (odd-length cycles of 9, 7, 5 and 3 steps against a steady 4/4, swing, human timing, a slow filter as form), built from a description of the idiom. No melody, sample or voice comes from any record. [The card](tracks.qmd#regimes-bside) lists what is mapped, what is not and what to be careful about, including that the lead does not appear until four minutes in.
 
-<iframe class="companion" id="companion" src="flow-regimes/index.html?embed" title="Interior Flow, B-side" loading="eager"></iframe>
+<iframe class="companion" id="companion" src="flow-regimes/index.html?embed" title="Flow Regimes" loading="eager"></iframe>
 
 <script>
 window.addEventListener('message', (e) => {

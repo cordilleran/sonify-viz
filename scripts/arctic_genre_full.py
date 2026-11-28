@@ -100,6 +100,7 @@ def main(argv=None):
     ap.add_argument("--prelude", choices=["none", "short", "roll"], default="none",
                     help="drumline: an opening that mirrors the coda, from the 1979-88 average year (roll is v3)")
     ap.add_argument("--clip", type=float, default=0.0, help="also write an mp3 cut to prelude + this many seconds")
+    ap.add_argument("--stems", default=None, help="also write each bus, dry, as FLAC into this folder (for narration samples)")
     a = ap.parse_args(argv)
     st = json.loads(STATE.read_text())
     wheel, cello_p, bar_s, per = st["wheel"], st["cello_pitches"], float(st["bar_s"]), st["per"]
@@ -352,7 +353,10 @@ def main(argv=None):
         name = "arctic_genre_drumline_full_v2" if a.prelude == "none" and full else f"arctic_genre_drumline_prelude_{a.prelude}_{a.years}"
     OUT = HEAVY_OUT / "arctic" / "genre"
     OUT.mkdir(parents=True, exist_ok=True)
-    mix, stems = S.master(list(B.values()), irs, OUT / f"{name}.wav", ir_env={"open": 1 - ice, "iced": ice}, free_buses=True)
+    if a.stems:                                                   # the room envelope, every 10 ms, so a solo can be given its own reverb
+        Path(a.stems).mkdir(parents=True, exist_ok=True)
+        np.save(Path(a.stems) / "ice_env.npy", ice[:: SR // 100])
+    mix, stems = S.master(list(B.values()), irs, OUT / f"{name}.wav", ir_env={"open": 1 - ice, "iced": ice}, free_buses=True, stems_dtype=np.float32, stems_dir=a.stems)
     S.to_mp3(OUT / f"{name}.wav", OUT / f"{name}.mp3")
     if a.clip:                                                    # A/B listening cut: prelude + a.clip s, 3 s fade
         import subprocess

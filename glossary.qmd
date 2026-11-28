@@ -125,8 +125,8 @@ This is an interdisciplinary project, so its words come from several fields. Eac
 **percentile**
 : The share of values below a given one. *(in: granby-wy2024-mapping)*
 
-**retrieved, derived, simulated**
-: The three tags on every layer (R, D, S). Retrieved is a measurement as published; derived is computed from measurements or the calendar; simulated is modelled timing, not observed.
+**retrieved, derived, simulated, modelled, arranged**
+: The five tags on every layer (R, D, S, M, A). Retrieved is a measurement as published; derived is computed from measurements or the calendar; simulated is timing or shape we modelled, not observed; modelled is another group's model output used as data (a reanalysis or a sea-ice model such as PIOMAS); arranged is a composer's rule that shapes the sound or carries no data at all (a lead-in, a fixed drone).
 
 **smoothing**
 : Averaging each value with its neighbours (here a centred moving average over some days) so the music follows the trend, not the daily noise.
