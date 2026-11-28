@@ -29,6 +29,46 @@ LISTEN = {"water-year": "listen.qmd?piece={name}", "climate-pair": "climate.qmd?
           "meridian": "meridian.qmd", "superior-ice": "superior-ice.qmd", "flow-regimes": "regimes.qmd", "arctic-round": "arctic-round.qmd", "godbout": "godbout.qmd"}
 
 
+KINDS = {"remix": "a remix of", "cut": "a shorter cut of", "layer": "a second layer built on", "take": "another take on",
+         "variant": "a variant of"}
+
+
+def ver(x):
+    """A changelog row's label: `page` marks a change to the picture or page only, with the audio version unchanged."""
+    return f"page {x['page']}, audio v{x['version']}" if x.get("page") else f"v{x['version']}"
+
+
+TERRITORY = {"drafted": "drafted, not reviewed by the Nations or peoples named", "reviewed": "reviewed",
+             "pending": "pending", "global": "global records"}
+TERRITORY_DEFAULT = {"pending": "Not yet written.",
+                     "global": "These records cover the whole globe, so the card names no single territory."}
+
+
+def territory_md(c):
+    """The territory line with its status (the About page, "Whose land"): drafted, reviewed (by whom), pending or global."""
+    t = c["territory"]
+    label = TERRITORY[t["status"]] + (f" by {t['reviewed_by']}" if t["status"] == "reviewed" else "")
+    text = (t.get("text") or TERRITORY_DEFAULT.get(t["status"], "")).strip()
+    return [f"**Territory** ({label}). {text}", ""]
+
+
+def lineage_md(c):
+    """The lineage line: how a card relates to its parent, its variants and its remixes."""
+    lin = c.get("lineage") or {}
+    bits = []
+    if lin.get("parent"):   # `kind` says how a child relates to its parent, in words (audit 11-27: not every child is a remix)
+        kind = lin.get("kind", "remix")
+        bits.append(f"{KINDS[kind]} [{lin['parent']}](#{lin['parent']})")
+    if lin.get("variants"):
+        bits.append("variants: " + ", ".join(f"`{v}`" for v in lin["variants"]))
+    if lin.get("remixes"):
+        bits.append("remixes: " + ", ".join(lin["remixes"]))
+    if bits:
+        line = "; ".join(bits)
+        return ["**Lineage.** " + line[0].upper() + line[1:] + ".", ""]
+    return []
+
+
 def load_cards():
     albums = yaml.safe_load((TRACKS / "albums.yaml").read_text())
     cards = {p.stem: yaml.safe_load(p.read_text()) for p in sorted(TRACKS.glob("*.yaml")) if p.name != "albums.yaml"}
@@ -41,6 +81,8 @@ def check(cards, lock):
     for tid, c in cards.items():
         if tid != c["id"]:
             bad.append(f"{tid}.yaml has id {c['id']}")
+        if c.get("kind") == "interactive":   # an instrument: the sound is made live in the browser, so there is no render to lock
+            continue
         e = lock["tracks"].get(c.get("lock", c["id"]))   # `lock`: a variant's lock id (ids with ':' can't be file names everywhere)
         if e is None:
             bad.append(f"{c['id']}: no entry in renders.lock.json")
@@ -81,6 +123,27 @@ def mapping_table(c):
            [f"| {label} | {does} | {tag(src)} |" for key, label, col, how, src, stem, does in EC.LANES[name]]
 
 
+def instrument_md(c):
+    """A card for an instrument (kind: interactive): no locked render, so the reproduce line points at the page."""
+    y = c["year"]
+    L = [f"## {c['title']} {{#{c['id']}}}", "",
+         f"**v{c['changelog'][-1]['version']}** · an instrument, played live in your browser · {y['label']} ({y['framing']}) · [play it]({c['page']})", "",
+         f"*{c['question'].strip()}*", "", f"**Place.** {c['place'].strip()}", ""]
+    L += territory_md(c)
+    L += ["**Records.**", ""] + [f"- {r}" for r in c["records"]] + [""]
+    L += mapping_table(c) + [""]
+    L += [f"**Harmony.** {c['harmony'].strip()}", ""]
+    if c.get("simulated"):
+        L += ["**Simulated, not observed.**", ""] + [f"- {s}" for s in c["simulated"]] + [""]
+    L += ["**Be careful about.**", ""] + [f"- {s}" for s in c["limitations"]] + [""]
+    L += ["**Reproduce.** Nothing is pre-rendered: each listener hears the sound made live from the page's data, so there is no "
+          "MP3 to hash. The page, its data and its samples are in the repository's `" + c.get("folder", Path(c["page"]).stem) + "/` folder.", ""]
+    L += ["**Credits.** " + "; ".join(c["credits"]) + ".", ""]
+    L += lineage_md(c)
+    L += ["**Changelog.**", ""] + [f"- {ver(x)} ({x['date']}): {x['change']}" for x in reversed(c["changelog"])] + [""]
+    return "\n".join(L)
+
+
 def card_md(c, e, album):
     name = c["script"].replace("pilot_", "").replace(".py", "")
     listen = LISTEN[album].format(name=name, basin=(c["args"] or [""])[0])
@@ -100,8 +163,7 @@ def card_md(c, e, album):
          f"**v{e['version']}** · {y['label']} ({y['framing']}, {y['from']} to {y['to']}) · [listen]({listen})", "",
          f"*{c['question'].strip()}*", "",
          f"**Place.** {c['place'].strip()}", ""]
-    if c.get("territory"):
-        L += [f"**Territory.** {c['territory'].strip()}", ""]
+    L += territory_md(c)
     L += ["**Records.**", ""] + [f"- {r}" for r in c["records"]] + [""]
     L += mapping_table(c) + [""]
     if (ROOT / "tracks" / "mapping" / c["id"] / "data-dict.yaml").exists():
@@ -117,17 +179,8 @@ def card_md(c, e, album):
           + (f" · SHA-256 of the MP3 on this site `{mp3[:16]}…`" if mp3 else "")
           + f" · check it with `python scripts/renders.py verify {c.get('lock', c['id'])}`", ""]
     L += ["**Credits.** " + "; ".join(c["credits"]) + ".", ""]
-    lin = c.get("lineage") or {}
-    bits = []
-    if lin.get("parent"):
-        bits.append(f"remix of {lin['parent']}")
-    if lin.get("variants"):
-        bits.append("variants: " + ", ".join(f"`{v}`" for v in lin["variants"]))
-    if lin.get("remixes"):
-        bits.append("remixes: " + ", ".join(lin["remixes"]))
-    if bits:
-        L += ["**Lineage.** " + "; ".join(bits) + ".", ""]
-    L += ["**Changelog.**", ""] + [f"- v{x['version']} ({x['date']}): {x['change']}" for x in reversed(c["changelog"])] + [""]
+    L += lineage_md(c)
+    L += ["**Changelog.**", ""] + [f"- {ver(x)} ({x['date']}): {x['change']}" for x in reversed(c["changelog"])] + [""]
     return "\n".join(L)
 
 
@@ -142,13 +195,15 @@ def render():
          "<!-- generated by scripts/export_cards.py from tracks/*.yaml and renders.lock.json; edit those, not this -->", "",
          "Each track has a card: the question it asks, where its records come from, what drives each sound, what "
          "is simulated rather than observed, what to be careful about, and how to reproduce it byte for byte. "
+         "Instruments (2424/461) are played live in the browser, so they have a card but no render to check. "
          "A track's version changes when its music changes; the changelog says when and why. Tracks are grouped "
          "into albums. See [Methods](methods.qmd#versions-variants-and-remixes) for how versions, variants and "
          "remixes work, and `CONTRIBUTING.md` to propose a remix.", ""]
     for a in albums:
         L += [f"# {a['title']}", "", f"{a['about']} [The album's page]({a['page']}).", ""]
         for tid in a["tracks"]:
-            L.append(card_md(cards[tid], lock["tracks"][cards[tid].get("lock", tid)], a["id"]))
+            c = cards[tid]
+            L.append(instrument_md(c) if c.get("kind") == "interactive" else card_md(c, lock["tracks"][c.get("lock", tid)], a["id"]))
     return "\n".join(L) + "\n", sum(len(a["tracks"]) for a in albums)
 
 

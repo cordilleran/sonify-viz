@@ -27,7 +27,7 @@
 - id: arctic-round
   title: Arctic Round
   page: arctic-round.qmd
-  about: Forty-eight years of Arctic sea ice, one ice year per bar, as a set of pieces. The Wheel, a variant, is published first; the Round, the main piece, is in preparation.
+  about: Forty-eight years of Arctic sea ice, one ice year per bar, as a set of pieces on one record and one clock. The Wheel is the first published.
   tracks: [arctic-wheel]
 - id: godbout
   title: Godbout Outlook
@@ -38,4 +38,4 @@
   title: "2424/461"
   page: lightning.qmd
   about: 2,424 lightning flashes over 461 minutes in the Cariboo and Chilcotin, the afternoon and evening of 30 June 2021, heard from a pin you can move.
-  tracks: []
+  tracks: [lightning-2424-461]

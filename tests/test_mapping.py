@@ -19,7 +19,9 @@ def test_every_track_has_a_mapping_at_its_locked_version():
 
 
 def test_every_card_has_a_mapping():
-    cards = {yaml.safe_load(p.read_text())["id"] for p in (EM.ROOT / "tracks").glob("*.yaml") if p.name != "albums.yaml"}
+    # instruments (kind: interactive, 2424/461) have no locked score to build a mapping table from; their card holds the mapping
+    cards = {c["id"] for c in (yaml.safe_load(p.read_text()) for p in (EM.ROOT / "tracks").glob("*.yaml") if p.name != "albums.yaml")
+             if c.get("kind") != "interactive"}
     assert cards <= set(EM.TRACKS), cards - set(EM.TRACKS)
 
 

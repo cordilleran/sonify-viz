@@ -11,7 +11,8 @@ place: >
   The Granby River at Grand Forks and its tributary Burrell Creek, with the
   Billings climate station, in the Kettle River basin of southern British
   Columbia.
-territory: null
+territory:
+  status: pending
 year: {label: WY2024, framing: water year, from: 2023-10-01, to: 2024-09-30}
 records:
   - Granby River at Grand Forks, daily discharge and ice flag (Water Survey of Canada 08NN002)

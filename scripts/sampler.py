@@ -250,7 +250,7 @@ def glue(x, thresh_db=-14, ratio=2.0, attack=0.02, release=0.3):
     return x * (10 ** (g / 20))[:, None]
 
 
-def master(buses, irs, out_wav, stems_dir=None, ir_env=None, wet_gain=0.35, free_buses=False):
+def master(buses, irs, out_wav, stems_dir=None, ir_env=None, wet_gain=0.35, free_buses=False, stems_dtype=np.float64):
     """ir_env: optional {ir_name: per-sample 0..1 envelope}. Every bus send
     goes to EVERY reverb, and the envelopes crossfade between them - e.g.
     'open' hall vs 'snow' (dark, short) following snow on the ground."""
@@ -262,7 +262,9 @@ def master(buses, irs, out_wav, stems_dir=None, ir_env=None, wet_gain=0.35, free
         y = b.processed()
         dry += y
         send_sum += y * b.send
-        stems[b.name] = y.astype(np.float32)   # analysis copy only; float64 stems of a 13-min piece held ~6 GB (OOM 11-26)
+        # analysis copy: long pieces pass stems_dtype=np.float32 (float64 stems of a 13-min piece held ~6 GB, OOM 11-26);
+        # the default float64 keeps stem_rms_db, and so the locked score files, byte for byte (11-27)
+        stems[b.name] = y if stems_dtype == np.float64 else y.astype(stems_dtype)
         if free_buses:                          # long pieces: drop each bus buffer once mixed (the caller must not reuse the buses)
             b.buf = None
         if stems_dir:

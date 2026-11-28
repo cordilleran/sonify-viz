@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2424/461</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="../listen/fonts/fonts.css" rel="stylesheet"><!-- the site's own fonts, self-hosted: no requests to Google -->
 <style>/* Leaflet 1.9.4 (BSD-2), inlined: an artifact page cannot load a local stylesheet */
 /* required styles */
 
@@ -683,8 +683,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     --electric: #70d6ff;
     --flash-core: #ffffff;
     --strings: #c490e4;
-    --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --sans: "Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
   }
 
   * { box-sizing: border-box; }
@@ -958,7 +958,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <li><b style="color:var(--ink)">The pin.</b> By default it chases the storm: the densest cluster of the last 10 minutes, stood off 10 to 20 km on the left of its motion, so strikes arrive as distant flashes with direction. Drag the pin or click the map to take it back.</li>
       <li><b style="color:var(--ink)">What you hear.</b> Each flash heard within the reach (90 km by default) is a drum hit; the strings, flute, organ, tuba and bear sax follow the weather at the pin (see "How the data becomes sound"). The sound is a composed transform, not a recording of thunder. Real thunder carries tens of kilometres at most.</li>
       <li><b style="color:var(--ink)">Not claimed.</b> This page is about an afternoon and evening of lightning in a hot, dry summer, not about any one place or fire. It says nothing about what started any fire.</li><li><b style="color:var(--ink)">Height correction.</b> The pin's ground height comes from a 2 km elevation grid (AWS Terrain Tiles). A lapse rate (the cooling of air with height) can lift or drop the reanalysis temperature from the height of the weather nodes to the ground under the pin: a fixed 6.5 C per km, a guess from humidity (dry air 9.8, saturated 4 to 6), one from the reanalysis profile, or one fitted to the stations hour by hour. Held out one station at a time (81 stations), none improves on the station correction alone: all five land within 0.13 C of each other, and before the station correction the three physical options make the reanalysis worse (raw error 6.0 to 7.7 C against 4.5 C with none). So the default is off and the lapse rate shown is the one you choose. The fitted option follows the stations as they are: in the afternoon the higher stations ran warmer than the reanalysis, the reverse of the textbook lapse rate, and in the evening they ran cooler. Treat it as a curiosity, not a measurement of the atmosphere.</li><li><b style="color:var(--ink)">Upper air.</b> Wind and temperature at 850 hPa (about 1.5 km) and 700 hPa (about 3 km) come from the ERA5 pressure-level reanalysis (Copernicus). They draw the wind rose and temperature path; they do not yet drive any sound.</li>
-      <li style="color:var(--dim)">Credits: flashes NOAA/NESDIS (open data); weather <a href="https://open-meteo.com/" style="color:var(--on)">Open-Meteo.com</a> (CC BY 4.0); upper air: generated using Copernicus Climate Change Service information (ERA5, 2021; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains); stations Environment and Climate Change Canada (Open Government Licence - Canada); instruments VSCO 2 CE and Karoryfer (CC0): the organ, strings, thunder roll and thunder boom are VSCO 2 CE samples trimmed or looped, and the crack is a processed VSCO 2 CE percussion hit; relief AWS Terrain Tiles (<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" style="color:var(--on)">sources</a>), blended with Sentinel-2 true colour from 22 May to 29 June 2021 (contains modified Copernicus Sentinel data 2021; scenes via Element 84 Earth Search), with Natural Earth II land cover (public domain) on the far underlay; highways and towns © OpenStreetMap contributors (ODbL), the towns being the six most populous around the storm; rivers and lakes: BC Freshwater Atlas, contains information licensed under the Open Government Licence - British Columbia; map Leaflet.</li>
+      <li style="color:var(--dim)">Credits: flashes NOAA/NESDIS (open data); weather <a href="https://open-meteo.com/" style="color:var(--on)">Open-Meteo.com</a> (CC BY 4.0; fetched through its free API, which is for non-commercial use); upper air: generated using Copernicus Climate Change Service information (ERA5, 2021; neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains); stations Environment and Climate Change Canada (Open Government Licence - Canada); instruments VSCO 2 CE and Karoryfer (CC0): the organ, strings, thunder roll and thunder boom are VSCO 2 CE samples trimmed or looped, and the crack is a processed VSCO 2 CE percussion hit; relief AWS Terrain Tiles (<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" style="color:var(--on)">sources</a>), blended with Sentinel-2 true colour from 22 May to 29 June 2021 (contains modified Copernicus Sentinel data 2021; scenes via Element 84 Earth Search), with Natural Earth II land cover (public domain) on the far underlay; highways and towns © OpenStreetMap contributors (ODbL), the towns being the six most populous around the storm; rivers and lakes: BC Freshwater Atlas, contains information licensed under the Open Government Licence - British Columbia; map Leaflet.</li>
     </ul>
   </details>
   </div>
@@ -1173,7 +1173,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="vendor/leaflet.min.js"></script><!-- Leaflet 1.9.4 (BSD-2), vendored from npm; licence in vendor/ -->
 <script type="module">
 "use strict";
 

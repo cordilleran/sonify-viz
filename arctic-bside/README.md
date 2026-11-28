@@ -1,6 +1,6 @@
-# The Wheel: a variant on Arctic Round, with its picture
+# The Wheel: the first piece in the Arctic Round set, with its picture
 
-The Wheel is a variant on Arctic Round and the first of the set to be published; the Round, the main piece, is in preparation. This folder is The Wheel's page: a map of Arctic sea ice, 1978 to 2026, on the same clock as the audio. (The folder and file names say `bside`, its working name.) One bar is one ice year (October to September), 16 seconds a bar, 48 bars and a short coda. Eight organ notes advance one note a week, so a full turn takes eight weeks, and the ice decides how many of the eight can sound. A cello's register follows ice volume; a bass pedal is present while the year's mean volume is high; the cello and bass swell with the year's extent; open water adds the organ's upper octave.
+The Wheel is the first piece of the Arctic Round set to be published. This folder is The Wheel's page: a map of Arctic sea ice, 1978 to 2026, on the same clock as the audio. (The folder and file names say `bside`, its working name.) One bar is one ice year (October to September), 16 seconds a bar, 48 bars and a short coda. Eight organ notes advance one note a week, so a full turn takes eight weeks, and the ice decides how many of the eight can sound. A cello's register follows ice volume; a bass pedal is present while the year's mean volume is high; the cello and bass swell with the year's extent; open water adds the organ's upper octave.
 
 Open `index.html` from the site (it needs the site's `../listen/fonts/` folder and a web server; a `file://` open will not load the data). The audio (19 MB) loads when you press Play, not when the page opens; a slider move before that is remembered.
 

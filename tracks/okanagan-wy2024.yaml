@@ -10,7 +10,8 @@ place: >
   Okanagan Lake at Kelowna and the Okanagan River at Penticton and near
   Oliver, with the Summerland climate station, in southern British
   Columbia; and Wells Dam on the Columbia, below the Okanagan confluence.
-territory: null
+territory:
+  status: pending
 year: {label: WY2024, framing: water year, from: 2023-10-01, to: 2024-09-30}
 records:
   - Okanagan Lake at Kelowna, daily level (WSC 08NM083)

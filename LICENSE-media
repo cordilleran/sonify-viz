@@ -24,8 +24,8 @@ the compilation; NOAA states no separate terms for them.
 
 Meridian Chorus: the rendered audio in meridian/ (meridian_ds2023*.mp3) is
 licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Its
-inputs carry no share-alike or non-commercial terms: ERA5 via Open-Meteo (CC BY
-4.0), NOAA OISST v2.1 and the NOAA/NSIDC sea-ice CDR (US government), VSCO 2 CE
+inputs carry no share-alike terms: ERA5 via Open-Meteo (CC BY 4.0; see the Open-Meteo
+note below), NOAA OISST v2.1 and the NOAA/NSIDC sea-ice CDR (US government), VSCO 2 CE
 samples (CC0); the sung voices are synthesized.
 
 The Water Year Rings audio is CC BY-SA because it incorporates CC BY-SA bird recordings from
@@ -36,6 +36,12 @@ Instrument samples: VSCO 2 Community Edition (Versilian Studios), CC0. They are
 not redistributed here; scripts/fetch_samples.py downloads them.
 
 Fonts in listen/fonts/: SIL Open Font License 1.1 (see the OFL-*.txt files).
+
+Open-Meteo (Meridian Chorus, Superior Ice Year, the Wheel's land, 2424/461): the weather data
+are licensed CC BY 4.0 (credit Open-Meteo.com and, for ERA5, the Copernicus Climate Change
+Service), and we fetched them through Open-Meteo's free API, which is for non-commercial use.
+Before any commercial reuse of these pieces' derived files, fetch the data again under a
+commercial Open-Meteo plan or from Copernicus directly.
 
 Data: see "Sources and licences" on the Methods page. Each dataset remains under
 its provider's terms. Hydrometric and climate data contain information licensed
@@ -53,8 +59,7 @@ sample or voice from any recording.
 The Wheel (a variant on Arctic Round): the rendered audio in arctic-bside/assets/ (arctic_bside_v2.mp3) and its score JSON, and the picture's derived files beside
 it (terrain_3411.png, glacier_mask.png, ice_weekly.txt, ice_extremes.txt, ice_meta.json, bside_state.json, arctic_page_min.json, arctic_land.json), are licensed
 under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Nothing forces ShareAlike (the samples are CC0); it matches the site's other pieces.
-Exception to note: arctic_land.json is derived from ERA5 through Open-Meteo's free API, which is for non-commercial use; regenerate it under a commercial
-Open-Meteo plan before any commercial reuse. Credit the sources: NSIDC Sea Ice Index v4 (doi 10.7265/a98x-0f50), GEBCO_2025 Grid (doi
+arctic_land.json is derived from ERA5 through Open-Meteo (see the Open-Meteo note above). Credit the sources: NSIDC Sea Ice Index v4 (doi 10.7265/a98x-0f50), GEBCO_2025 Grid (doi
 10.5285/37c52e96-24ea-67ce-e063-7086abc05f29; not for navigation), PIOMAS v2.1 (Zhang and Rothrock 2003; Schweiger et al. 2011), Open-Meteo.com and the
 Copernicus Climate Change Service (ERA5), Natural Earth (public domain). Each dataset remains under its provider's terms. The PIOMAS series itself is not
 redistributed. VSCO 2 CE samples are CC0.

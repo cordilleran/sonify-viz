@@ -8,7 +8,8 @@ question: >
   the ocean's own cycles and storms moving through it?
 place: >
   The global record, heard from the Pacific: its ocean phase and storms, and the Kettle River, which crosses the BC-Washington border near Grand Forks.
-territory: null
+territory:
+  status: global
 year: {label: 1958-2025, framing: calendar years, from: 1958-01-01, to: 2025-12-31}
 records:
   - Mauna Loa CO₂ (NOAA GML)

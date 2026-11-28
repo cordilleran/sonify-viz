@@ -45,7 +45,7 @@ input[type=range]{flex:1;min-width:180px;accent-color:var(--frost)}
 </head>
 <body>
 <div class="wrap">
-<div id="head"><div class="eyebrow" id="eyebrow">Sonification Workbench · private picture test · M2</div><h1 id="h1">Arctic Round</h1></div>
+<div id="head"><div class="eyebrow" id="eyebrow">Arctic Round · The Wheel</div><h1 id="h1">Arctic Round</h1></div>
 <div class="controls">
  <select id="piece" aria-label="Piece"></select>
  <button id="play" type="button">Play</button>
@@ -334,7 +334,7 @@ async function gz(url) { const txt = new TextDecoder().decode(await bytes(url)).
 const loadImg = url => new Promise((res, rej) => { const i = new Image(); i.onload = () => { LOADING.done++; status(); res(i); }; i.onerror = () => rej(new Error('image ' + url)); i.src = url; });
 const b64 = s => { const a = atob(s), u = new Uint8Array(a.length); for (let i = 0; i < a.length; i++) u[i] = a.charCodeAt(i); return u; };
 (async () => {
-  if (MODE === 'bside') { delete PIECES.main; $('piece').hidden = true; $('wheelPanel').hidden = $('voicePanel').hidden = false; $('stripPanel').hidden = true; $('notesA').hidden = true; $('notesB').hidden = false; $('h1').textContent = 'The Wheel'; $('eyebrow').textContent = 'Arctic Round · a variant on the Round'; document.title = 'The Wheel'; }
+  if (MODE === 'bside') { delete PIECES.main; $('piece').hidden = true; $('wheelPanel').hidden = $('voicePanel').hidden = false; $('stripPanel').hidden = true; $('notesA').hidden = true; $('notesB').hidden = false; $('h1').textContent = 'The Wheel'; $('eyebrow').textContent = 'Arctic Round · The Wheel'; document.title = 'The Wheel'; }
   for (const [k, p] of Object.entries(PIECES)) { const o = document.createElement("option"); o.value = k; o.textContent = p.label; $("piece").appendChild(o); }
   try {
     const imgP = loadImg(A.terrain), giP = loadImg(A.glacier_mask); if (MODE !== 'bside') LOADING.files = 7; const bsP = MODE === 'bside' ? getJ(A.bside_state) : null; const [meta, daily, land, ice, ext] = await Promise.all([getJ(A.ice_meta), getJ(A.arctic_daily), getJ(A.arctic_land), gz(A.ice_weekly), gz(A.ice_extremes)]);

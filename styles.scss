@@ -46,7 +46,7 @@ table th { font-family: "JetBrains Mono", monospace; font-size: .72rem; letter-s
 figure img, .figure img { border: 1px solid $line; border-radius: 4px; }
 .eyebrow { font: 600 .72rem/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: $muted; }
 .src { font: 600 .72rem "JetBrains Mono", monospace; padding: 1px 7px; border-radius: 999px; border: 1px solid $line; white-space: nowrap; }
-.src.R { color: $river; } .src.D { color: $sun; } .src.S { color: #f19070; border-style: dashed; }
+.src.R { color: $river; } .src.D { color: $sun; } .src.S { color: #f19070; border-style: dashed; } .src.M { color: #b9a6e6; } .src.A { color: $muted; border-style: dotted; }
 .piece-card { border-top: 1px solid $line; padding-top: .8rem; }
 .piece-card audio { width: 100%; margin-top: .4rem; }
 .cta { display: inline-block; background: $salmon; color: #fff !important; padding: .55rem 1.1rem; border-radius: 999px; text-decoration: none; font-weight: 700; }

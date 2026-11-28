@@ -11,10 +11,12 @@ question: >
 place: >
   Lake Superior (Gichigami), cut into eight regions from the Western Arm to
   Whitefish Bay.
-territory: >
-  Anishinaabe territory, including Ojibwe nations with treaty rights there:
-  the Robinson-Superior Treaty of 1850, and the treaties of 1836, 1842 and 1854.
-  The acknowledgement on the piece's page is a draft, open to correction.
+territory:
+  text: >
+    Anishinaabe territory, including Ojibwe nations with treaty rights there: the Robinson-Superior Treaty of
+    1850, and the treaties of 1836, 1842 and 1854. The acknowledgement on the piece's page is a draft, open to
+    correction.
+  status: drafted
 year: {label: "2025-26", framing: ice season, from: 2025-11-01, to: 2026-06-15}
 records:
   - Ice concentration, daily by region (NOAA GLERL and CoastWatch Great Lakes Node, GLSEA with NIC ice charts)
@@ -24,16 +26,16 @@ records:
 mapping:
   - {layer: ice, data: region ice concentration, sound: "a bowed-glass tone per region, D5 to F#6 west to east, louder as the ice thickens", tag: R}
   - {layer: events, data: 3-day-smoothed daily change in region ice, sound: "freeze: a glass ping; breakup: a low drop and crack, each at a random distance (quieter, darker, later, wetter)", tag: D}
-  - {layer: water, data: region surface temperature, sound: four low string voices, fuller as it warms, quieted by ice, tag: R}
+  - {layer: water, data: region surface temperature, sound: "four low string voices, fuller as it warms, quieted by ice", tag: R}
   - {layer: turnover, data: lake-mean skin temperature crossing 4 °C, sound: a soft sub drop, tag: D}
-  - {layer: air, data: lake-mean air temperature, sound: an organ that adds ranks and brightens as it warms, tag: R}
+  - {layer: air, data: lake-mean air temperature, sound: an organ that adds ranks and brightens as it warms, tag: M}
   - {layer: sun, data: day length at 47.6° N and shortwave radiation, sound: a choir that swells and opens from oo to ah, tag: D}
-  - {layer: wind, data: peak wind of the eight regions, sound: a filtered-noise bed gated by gales, tag: R}
-  - {layer: snow, data: region snowfall, sound: dry unpitched ticks, tag: R}
+  - {layer: wind, data: peak wind of the eight regions, sound: a filtered-noise bed gated by gales, tag: M}
+  - {layer: snow, data: region snowfall, sound: dry unpitched ticks, tag: M}
   - {layer: rain, data: region liquid precipitation, sound: soft harp drops, tag: D}
-  - {layer: birds, data: timing from ice-off and warmth, sound: loon and goose recordings, near and far, tag: S}
+  - {layer: birds, data: timing from ice-off and warmth, sound: "loon and goose recordings, near and far", tag: S}
   - {layer: ghost, data: 2008-2025 median lake ice, sound: "a quiet detuned glass tone; after the data end it holds a low floor and fades (a symbolic coda), and a soft pulse marks the last day of data", tag: D}
-  - {layer: deep water, data: "deep water near 4 °C under the ice (known physics, not measured here)", sound: a constant low hum, left alone at the end, tag: D}
+  - {layer: deep water, data: "deep water near 4 °C under the ice (known physics, not measured here)", sound: "a constant low hum, left alone at the end", tag: D}
 harmony: >
   D major pentatonic. Each region is a note, low in the west and high in the
   east, panned by longitude, so the chord sounding at any moment is the ice
@@ -61,4 +63,4 @@ changelog:
   - {version: "0.1", date: 2026-09-28, change: First render.}
   - {version: "0.2", date: 2026-09-28, change: "After a first listen: fewer, more distant birds; quieter, wetter events; a softer ghost."}
   - {version: "1.0", date: 2026-09-29, change: "The long version as the main track, with the ghost and its coda, a deep-water hum, distance-modelled crackles, staggered events and the pitch-loudness tilt, chosen by GW on an A/B bench. Fixes a v0.2 bug in the ghost's pitch (summed at too low a precision, it stepped between wrong notes, mostly about 2.5 semitones sharp)."}
-  - {version: "1.0", date: 2026-09-29, change: "Page 1.1, the picture only; the audio is unchanged. The map becomes one Blender render per day under toggleable overlays, with the data as measured behind a line you drag."}
+  - {version: "1.0", page: "1.1", date: 2026-09-29, change: "The picture only; the audio is unchanged. The map becomes one Blender render per day under toggleable overlays, with the data as measured behind a line you drag."}

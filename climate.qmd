@@ -11,7 +11,7 @@ toc: true
 Two pieces built from the global climate record since the Keeling curve began in 1958. One bar is one year: seven seconds, four beats for the seasons, twelve pulses for the months. The things that only rise, like carbon dioxide, ocean heat and sea-surface temperature, live in the low drone and the strings, and the whole mix gets about 4 dB louder from the first decade to the last. Storms are the deep drums. ENSO sets the chords. The two pieces share their global layers and differ in their ocean.
 
 ::: {.callout-note appearance="simple"}
-**Status: a first render.** These pieces were built and balanced by measurement, and checked with the plots below, but they have not yet been refined by ear. Graham chose the data and gave direction; the musical choices are Claude Code's first attempt. See [How this was made](about.qmd).
+**Status: version 2.0, unchanged since September 2026.** These pieces were built and balanced by measurement and checked with the plots below; they have not been revised by ear since. Graham chose the data and gave direction; the musical choices are Claude Code's. See [How this was made](about.qmd).
 :::
 
 ::: {.grid}
@@ -106,7 +106,7 @@ Every timed event in each score, generated from the render.
 
 - **Early storms are undercounted.** Before routine satellite coverage (about 1966), and in the Northeast Pacific into the 1970s, weaker storms were missed. The sparse early drums are partly fewer *observed* storms.
 - **Early West Pacific intensities are uncertain.** The US Joint Typhoon Warning Center's wind estimates from the 1950s–70s are thought to run high, so some early "Category 5" tam-tams may be overstated. The Pacific guide names only the eight strongest West Pacific Category 5 storms.
-- **Records end at different times.** The AMO index stopped updating in January 2023, so its pad falls silent there. West Pacific best tracks currently end in December 2024. Both gaps are marked in the guides, not filled.
+- **Records end at different times.** The AMO index stopped updating in January 2023. From there its pad falls silent, while the harmony's mode holds the last three-year value to the end. West Pacific best tracks currently end in December 2024. Both gaps are marked in the guides, not filled.
 - **Sea ice starts in November 1978**, when the satellite record starts. Longer histories reconstructed from ship logs, ice charts and aircraft exist, but they are a different kind of record and are not used here.
 - **The ocean phases lag.** The PDO and AMO are smoothed over three years, so their turns arrive about two years after the conventional dates (the 1976–77 Pacific shift sounds in 1980).
 - **Interpretive choices** include the volcanic cooling shape (Hunga Tonga is treated as mostly water vapour and barely darkens the drone), the ENSO-to-chord table, and every loudness curve. None of them is a measurement.

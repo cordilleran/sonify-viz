@@ -10,8 +10,10 @@ question: >
   voice's note lasts as long as its day?
 place: >
   The 100th meridian west, thirteen voices one every 15 degrees from pole to pole.
-territory: >
-  See the Meridian Chorus card; acknowledgements are being prepared.
+territory:
+  text: >
+    See the Meridian Chorus card; acknowledgements are being prepared.
+  status: pending
 year: {label: "2023-24", framing: solstice to solstice, from: 2023-12-22, to: 2024-12-21}
 records:
   - Daylight and twilight, computed from solar geometry (solar.py); no measured records

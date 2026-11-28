@@ -11,10 +11,11 @@ question: >
 place: >
   The 100th meridian west, thirteen voices one every 15 degrees from the North
   Pole to the South Pole, across land, ocean and ice.
-territory: >
-  The land and ice voices stand on Inuit Nunangat, at the Nunavut-Manitoba
-  boundary, in South Dakota, on the Edwards Plateau in Texas, and in
-  Antarctica. Acknowledgements are being prepared and are not yet on the page.
+territory:
+  text: >
+    The land and ice voices stand on Inuit Nunangat, at the Nunavut-Manitoba boundary, in South Dakota, on the
+    Edwards Plateau in Texas, and in Antarctica. Acknowledgements are being prepared and are not yet on the page.
+  status: pending
 year: {label: "2023-24", framing: solstice to solstice, from: 2023-12-22, to: 2024-12-21}
 records:
   - Daylight and twilight, computed from solar geometry (solar.py)
@@ -42,6 +43,7 @@ credits:
   - Claude Code (Anthropic's AI coding agent), mapping, sound design and all of the code
   - Instruments, VSCO 2 Community Edition (Versilian Studios, CC0); the sung voices are synthesized
 lineage:
+  kind: layer
   parent: meridian-daylight
   variants: []
   remixes: []

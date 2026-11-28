@@ -11,8 +11,10 @@ question: >
 place: >
   Lake Superior (Gichigami), cut into eight regions from the Western Arm to
   Whitefish Bay.
-territory: >
-  Anishinaabe territory; see the Superior Ice Year card.
+territory:
+  text: >
+    Anishinaabe territory; see the Superior Ice Year card.
+  status: drafted
 year: {label: "2025-26", framing: ice season, from: 2025-11-01, to: 2026-06-15}
 records:
   - As Superior Ice Year, without the 2008-2025 median.
@@ -28,6 +30,7 @@ credits:
   - Claude Code (Anthropic's AI coding agent), mapping, sound design and all of the code
   - Loon and goose recordings, Jonathon Jongsma (CC BY-SA 3.0, Wikimedia Commons); instruments, VSCO 2 Community Edition (CC0)
 lineage:
+  kind: cut
   parent: superior-ice
   variants: []
   remixes: []
