@@ -23,11 +23,6 @@ The idea comes from [Channel Brewer](https://github.com/ebertini/channel-brewer)
 
 It also works [on its own, full screen](sound-channel-brewer/index.html).
 
-<iframe class="companion" id="companion" src="sound-channel-brewer/index.html?embed" title="Sound Channel Brewer" loading="eager" allow="autoplay"></iframe>
+<iframe class="companion" id="companion" data-sonify="no-space" src="sound-channel-brewer/index.html?embed" title="Sound Channel Brewer" loading="eager" allow="autoplay"></iframe>
 
-<script>
-window.addEventListener('message', (e) => {
-  if (e.source !== document.getElementById('companion').contentWindow) return;   // only our own frame may resize it
-  if (e.data && typeof e.data.wyrHeight === 'number') document.getElementById('companion').style.height = (e.data.wyrHeight + 8) + 'px';
-});
-</script>
+<script type="module" src="shared/embed-host.js"></script>

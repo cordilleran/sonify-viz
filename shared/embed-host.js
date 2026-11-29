@@ -25,11 +25,14 @@ for (const f of frames) {
     if (typeof h === "number" && h > 0 && h < 40000) f.style.height = `${h + 8}px`;
   });
 }
-// One listener for the page. Space goes to the first frame only, so two players never start together.
-if (frames.length) document.addEventListener("keydown", (e) => {
+// One listener for the page. Space goes to the first frame only, so two players never start together. A frame marked
+// data-sonify="no-space" (a tool with its own keys, such as the Brewer or Lightning) gets its height only: Space
+// then scrolls the wrapper page as usual.
+const spaceTo = frames.find((f) => f.dataset.sonify !== "no-space");
+if (spaceTo) document.addEventListener("keydown", (e) => {
   if (e.code !== "Space" || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   const a = document.activeElement;
   if (a && a !== document.body && a !== document.documentElement) return;   // a link, button, field or the frame has focus
   e.preventDefault();
-  frames[0].contentWindow.postMessage({ sonify: "toggle" }, location.origin);
+  spaceTo.contentWindow.postMessage({ sonify: "toggle" }, location.origin);
 });
