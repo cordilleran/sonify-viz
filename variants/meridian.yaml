@@ -48,7 +48,9 @@ layer2-long:
 # unison happening so it is hard to hear separation ... spread a bit more out with a bit richer depth in the
 # lower range"; "one long version next with your recommendations, and create variation by hemisphere").
 layer2-wide-long:
-  note: "Layer 2.1, long (three days per breath, four movements). The sky choir (voice and organ) sits above the sea on 13 distinct notes, D4 to A6; the sea has its own floor below on contrabass and cello, D1 to A3, warmest sea highest, so no two voices share a pitch. North sings on the left and south on the right, each hemisphere fuller and more open in its own summer and withdrawn in its winter. The in-breath is about 8 dB quieter and lower: breath, not hiss."
+  note: "Layer 2.1, long (three days per breath, four movements). The sky choir (voice and organ) sits above the sea on 13 distinct notes, D4 to A6; the sea has its own floor below on contrabass and cello, D1 to A3, warmest sea highest, so no two voices share a pitch. North sings on the left and south on the right, each hemisphere fuller and more open in its own summer and withdrawn in its winter. Version 0.3 is retuned for depth: the top sky voices are ear-weighted so the North Pole's high A no longer rings over the chorus, sea ice muffles the sea instead of silencing it, each sea note has a sine at its own fundamental, the ice glints rather than holds, and the hall is darker and longer."
+  # 0.3 (2026-11-28, Graham: "much more depth and bass", "cut the tinnitus to a mild highlight"). The ringing measured as
+  # the North Pole's A6 voice with its glass on A7, an octave above. 0.2's settings: sea_level 2.2 and no tuning keys.
   layers: [daylight, air, sea, ice]
   timbre: {organ: 1.0, strings: 0, voice: 0.8}
   chord: wide
@@ -56,6 +58,14 @@ layer2-wide-long:
   hemisphere: true
   breath_tone: dark
   glass_range: [96, 108]
-  sea_level: 2.2   # +6 dB: the floor carries the depth (the first 2.1 render measured 80-320 Hz 3.5 dB thinner than layer2)
+  sea_level: 3.2   # +3.3 dB over 0.2: the first 0.3 render gained 11 dB below 60 Hz but lost 1.4 dB at 80-160 Hz (earbuds)
   days_per_breath: 3
   movements: true
+  sky_ear: {93: -7.0, 90: -5.0, 88: -3.5, 86: -2.0}
+  glass_style: glint
+  glass_interval: 7
+  ice_level: 0.06
+  ice_lid: 0.5
+  ice_muffle: true
+  sea_sub: 0.25
+  hall: [7.0, 0.3]

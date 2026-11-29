@@ -41,7 +41,8 @@ air     ERA5 daily max 2 m temperature (D)                          the organ's 
 sea     NOAA OISST sea surface temperature (R), ocean voices        a low string voice an octave under the parallel, heard
                                                                      day AND night (the ocean doesn't sleep); warm is fuller
 ice     NOAA/NSIDC sea-ice concentration (R), 4 polar voices        a lid on the sea voice (ice quiets it) and a high glass
-                                                                     shimmer, as loud as the ice is dense
+                                                                     shimmer, as loud as the ice is dense (layer 2 from 0.3: ice
+                                                                     muffles the sea rather than silencing it, and the glass glints)
 "Warm" is one direction throughout: more energy, a fuller and brighter sound.
 `air_scale` "absolute" puts every voice on one thermometer (-40..35 C), so the
 equator is always brighter than the poles; "seasonal" stretches each voice's own
@@ -85,6 +86,15 @@ DEFAULTS = {
     "hemisphere": False,       # True: north left and south right, and each hemisphere fuller in its own summer
     "breath_tone": "air",      # or "dark": a quieter, lower in-breath (breath, not hiss)
     "glass_range": [84, 96],
+    # 0.3 tuning (11-28, GW: "more depth and bass", "cut the tinnitus to a mild highlight"; remaster-meridian/). All off by
+    # default, so every existing lock renders byte-identical.
+    "sky_ear": {},             # {MIDI: dB}: ear-weighted level for the top sky voices (organ and sung voice)
+    "glass_style": "shimmer",  # or "glint": silent between short swells, no 2.76 partial, low-passed at 5 kHz
+    "glass_interval": 0,       # semitones added before folding into glass_range: 7 moves the glass off the voice's octave
+    "ice_lid": 0.85,           # how far sea ice quiets the sea voice
+    "ice_muffle": False,       # True: ice also darkens the sea (a low-pass that closes as cover rises)
+    "sea_sub": 0.0,            # a sine at each sea note's fundamental, as a fraction of the strings' RMS (0.25 = -12 dB)
+    "hall": [5.5, 0.5],        # reverb seconds, brightness
     "mute": [],
     "gains": {},
     "seed": 2023,
@@ -263,13 +273,28 @@ def lowpass(x, hz):
     return sosfilt(butter(2, min(hz, SR * 0.45), "lowpass", fs=SR, output="sos"), x, axis=0).astype(np.float32)
 
 
-def glass(midi, n, level, rng):
+def glint_env(n, rng, gap=(10.0, 30.0), swell=(3.0, 6.0)):
+    """0..1: silent, with a raised-cosine swell every 10 to 30 s (texture, not data)."""
+    e = np.zeros(n, dtype=np.float32)
+    t = rng.uniform(0, gap[0]) * SR
+    while t < n:
+        w = int(rng.uniform(*swell) * SR)
+        a, b = int(t), min(n, int(t) + w)
+        e[a:b] = np.maximum(e[a:b], (0.5 - 0.5 * np.cos(2 * np.pi * np.arange(b - a) / w)).astype(np.float32))
+        t += w + rng.uniform(*gap) * SR
+    return e
+
+
+def glass(midi, n, level, rng, style="shimmer"):
     """Sea ice's shimmer: a bowed-glass tone (two sines a fraction of a hertz apart,
     so it beats slowly, plus the glass's inharmonic 2.76 partial), amplitude `level`
     (0..1, audio rate)."""
     t = np.arange(n) / SR
     f = float(Y.midi_hz(midi))
     beat = rng.uniform(0.25, 0.6)
+    if style == "glint":   # a highlight, not a held tone: no inharmonic partial, nothing above 5 kHz, silent between swells
+        x = np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) + 0.6 * np.sin(2 * np.pi * (f + beat) * t)
+        return lowpass(x / 1.6 * level * glint_env(n, rng), 5000.0)
     x = (np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28)) + 0.6 * np.sin(2 * np.pi * (f + beat) * t)
          + 0.18 * np.sin(2 * np.pi * 2.756 * f * t + rng.uniform(0, 6.28)))
     # it glints rather than drones: slow, irregular swells between 35% and 100% (texture, not data)
@@ -285,6 +310,18 @@ def season_fullness(lat, Y_, P, n_breaths):
     dpb = P["days_per_breath"]
     dl = np.array([solar.day(lat, Y_.start + dt.timedelta(k * dpb + dpb // 2))["daylength"] for k in range(n_breaths)])
     return np.full(n_breaths, 0.5) if np.ptp(dl) < 1.0 else (dl - dl.min()) / np.ptp(dl)
+
+
+PENTA = {2, 4, 6, 9, 11}   # D E F# A B
+
+
+def glass_note(midi, interval, lo, hi):
+    """The glass's pitch: the parallel's note moved by `interval` semitones and folded into [lo, hi]. A fifth that leaves
+    the pentatonic (F# -> C#) becomes a fourth (F# -> B), so the glass never adds a note the chorus does not have."""
+    m = midi + interval
+    if interval and m % 12 not in PENTA:
+        m = midi + interval - 2
+    return fold(m, lo, hi)
 
 
 def fold(midi, lo=84, hi=96):
@@ -339,6 +376,7 @@ def main():
             full = to_audio(per_breath_curve(season_fullness(lat, Y_, P, n_breaths), B_s, t), n)
         vel = 0.55
         span = n_breaths * B_s + 1.0
+        ear = 10 ** (float(P["sky_ear"].get(midi, P["sky_ear"].get(str(midi), 0.0))) / 20)   # 1.0 unless tuned
         if L2:
             c = COV[lat]
             lo, hi = P["air_range"]
@@ -355,14 +393,14 @@ def main():
                       if midi + 12 <= 98 else np.zeros_like(x))   # the organ's top: no octave rank above D7
                 dark = lowpass(x, 1.6 * float(Y.midi_hz(midi)))
                 x = (1 - w_day[:len(x)]) * dark + w_day[:len(x)] * (x + 0.45 * x4[:len(x)])
-            B["organ"].add(x * a_note[:len(x), None], 0, pan=pan)
+            B["organ"].add(x * (a_note[:len(x), None] * ear), 0, pan=pan)
         if tim.get("strings", 0):
             x = S.sustain(strings_for(K, midi), midi, vel, span, rng)[:n]
             B["strings"].add(x * a_note[:len(x), None], 0, pan=-pan)
         if tim.get("voice", 0):
             if P["hemisphere"]:  # fuller and more open in its own summer, withdrawn to "oo" in its winter
                 x = sung_voice(midi, n, a_vowel * (0.55 + 0.45 * full), rng) * a_note * (0.6 + 0.6 * full)
-                B["voice"].add(Y.stereo(x * 0.5, width=0.3), 0, pan=pan * 0.8)
+                B["voice"].add(Y.stereo(x * (0.5 * ear), width=0.3), 0, pan=pan * 0.8)
             else:
                 x = sung_voice(midi, n, a_vowel, rng) * a_note
                 B["voice"].add(Y.stereo(x * 0.5, width=0.3), 0, pan=pan * 0.5)
@@ -391,16 +429,24 @@ def main():
             xs = S.sustain(strings_for(K, ps), ps, 0.45, span, rng, seg=6.0, xf=1.8)[:n]
             dark = lowpass(xs, 1.5 * float(Y.midi_hz(ps)))
             ws = w_sea[:len(xs), None]
-            lid = (1 - 0.85 * ice_a) * (0.55 + 0.45 * w_sea) * fade
-            B["sea"].add(((1 - ws) * dark + ws * xs) * lid[:len(xs), None], 0, pan=pan * 0.7 if P["hemisphere"] else -pan)
+            lid = (1 - P["ice_lid"] * ice_a) * (0.55 + 0.45 * w_sea) * fade
+            body = (1 - ws) * dark + ws * xs
+            fs = float(Y.midi_hz(ps))
+            if P["sea_sub"]:   # the contrabass samples carry little at their own fundamental: the same note as a sine
+                sub = np.sin(2 * np.pi * fs * np.arange(len(xs)) / SR).astype(np.float32)
+                body = body + (P["sea_sub"] * np.sqrt(2) * float(np.sqrt(np.mean(xs ** 2)))) * sub[:, None]
+            if P["ice_muffle"]:   # ice muffles the sea rather than silencing it
+                ic = ice_a[:len(xs), None]
+                body = (1 - ic) * body + ic * lowpass(body, max(90.0, 1.3 * fs))
+            B["sea"].add(body * lid[:len(xs), None], 0, pan=pan * 0.7 if P["hemisphere"] else -pan)
             warm_out[lat]["sea"] = warmth(c["sst"], *P["sea_range"])
         if "ice" in L2 and c["ice"] is not None:
-            pi_ = fold(midi, *P["glass_range"])
-            B["ice"].add(Y.stereo(glass(pi_, n, ice_a * fade, rng) * 0.35, width=0.6), 0, pan=pan * 1.5)
+            pi_ = glass_note(midi, P["glass_interval"], *P["glass_range"])
+            B["ice"].add(Y.stereo(glass(pi_, n, ice_a * fade, rng, P["glass_style"]) * 0.35, width=0.6), 0, pan=pan * 1.5)
         print(f"  {lat:+3d}: MIDI {midi}" + (f"  sea {sea_pitch}" if L2 and c["sst"] is not None and "sea" in L2 and sea_pitch else "")
-              + (f"  ice {fold(midi, *P['glass_range'])}" if L2 and c["ice"] is not None and "ice" in L2 else ""))
+              + (f"  ice {glass_note(midi, P['glass_interval'], *P['glass_range'])}" if L2 and c["ice"] is not None and "ice" in L2 else ""))
 
-    irs = {"hall": make_ir(5.5, bright=0.5, seed=23)}
+    irs = {"hall": make_ir(P["hall"][0], bright=P["hall"][1], seed=23)}
     mix, stems = S.master([b for k, b in B.items() if k not in P["mute"]], irs, HEAVY / f"{NAME}.wav",
                           stems_dir=HEAVY / f"{NAME}_stems")
     S.to_mp3(HEAVY / f"{NAME}.wav", OUT / f"{NAME}.mp3")

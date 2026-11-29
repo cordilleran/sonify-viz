@@ -34,7 +34,7 @@ mapping:
   - {layer: air, data: daily maximum air temperature, sound: "the organ's registration: cold is one dark rank, warm adds the octave and opens the tone", tag: D}
   - {layer: night air, data: daily minimum air temperature, sound: "the in-breath: a warm night adds a lower, fuller band", tag: D}
   - {layer: sea, data: sea surface temperature at the ocean voices, sound: "contrabass and cello on a floor below the chorus, D1 to A3, day and night", tag: R}
-  - {layer: ice, data: sea-ice concentration at the four polar voices, sound: a lid on the sea voice and a high glass shimmer, tag: R}
+  - {layer: ice, data: sea-ice concentration at the four polar voices, sound: "it muffles the sea voice, darker and quieter as the cover grows, and a high glass glints now and then, stronger the denser the ice", tag: R}
 harmony: >
   D major pentatonic on thirteen distinct notes, D4 to A6 for the sky choir and
   D1 to A3 for the sea, so no two voices share a pitch. North sings on the left
@@ -57,3 +57,4 @@ lineage:
 changelog:
   - {version: "0.1", date: 2026-09-28, change: "First published version (layer 2.1: sea on its own floor, by hemisphere)."}
   - {version: "0.2", date: 2026-11-28, change: "Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged."}
+  - {version: "0.3", date: 2026-11-28, change: "Retuned for depth after Graham's listen. The North Pole's high A and its glass an octave above had fused into a held ringing tone through the northern summer: the top sky voices are now ear-weighted (the high A 7 dB down), and the glass glints now and then, a fifth or a fourth off its voice's note. Sea ice now muffles the sea rather than silencing it, so the floor's two deepest notes sound under the polar ice, and each sea note has a sine at its own fundamental. The hall is darker and longer. Below 60 Hz the mix gains about 13 dB."}

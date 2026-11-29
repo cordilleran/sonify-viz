@@ -803,11 +803,11 @@
    "code": {
     "dsp_core.py": "d29ae14afe5f34d8d9ee1f889733705a9b4eeaba2746d3199923006d2ef12574",
     "harmony.py": "6e2883b89b9c74fd303fb784732288761b3813dcde9d4424125277fa330a51be",
-    "mastering.py": "b14992db362b9f82484f89e337112494e3529f205ab1d0124ae92a44576e3bb9",
-    "meridian.py": "80c8006396aa015521a8dd26d927541ef1fa08b2ebc862f49e76b65c189bb24d",
+    "mastering.py": "dca1046f6d25ebf8073cf26a32e5b52e485463234add89261f82fba6bc1c44a0",
+    "meridian.py": "52e4470d247ee851a87b7c1e422d01a80b419166c2f5300a6c9c0e13507f1724",
     "meteogram_kit.py": "c43f989670760a23c859847da6bf1ffb941625a9aaf46e5b806d98df739f19c4",
     "records.py": "1833058e8c8312c45187ee777100eea62dceda42de9e2fde09857a8b9a76cf73",
-    "sampler.py": "4afb9cd220d9d525e6a210ccc00e30125b6568d1b72b02df4c3f0c1d20dfc200",
+    "sampler.py": "6dd78e59dfe90b87a64d9f964828eb716a679d10abbeacff2dc8f54f9badae50",
     "seasonal.py": "d4183072da6926df366ea19a6ffeaee358cb2a76f82229334e65d369006344d5",
     "solar.py": "6341f24e8c7669588e16ef1d4cd258702b034109ffa9c65ed90aa29eb83fb5ae",
     "synth.py": "1ad1c282fe61ec1233fac7ca29011ad9d7994db95bf460fe6870ad67bd7b4d2f",
@@ -828,35 +828,35 @@
    },
    "locked": "2026-11-28",
    "outputs": {
-    "heavy/meridian/meridian_ds2023__layer2-wide-long.wav": "bfc243b04f0be8b27b6d055ded39794fc38f64d862f62a9ac50b3962044fe9f3",
-    "heavy/meridian/meridian_ds2023__layer2-wide-long_movement1.wav": "857bc5227fc43f2c1ffe2fcc8b6d0d2d99e85a8e944358808e3713516faf19dd",
-    "heavy/meridian/meridian_ds2023__layer2-wide-long_movement2.wav": "4c14a971e88b9aa4898b6446b16b25c5cb94659b0d8e60adf797e5ba5e08bbe7",
-    "heavy/meridian/meridian_ds2023__layer2-wide-long_movement3.wav": "16fb1e9d2cdd488f85794722e8453bc4b87ae4d41a4b46f87cea1e8a75536c8b",
-    "heavy/meridian/meridian_ds2023__layer2-wide-long_movement4.wav": "5320aefeec5995168614880c72a54a7ff9e839595c24b0cc7ceab152fc23adc2",
-    "heavy/meridian/meridian_ds2023__layer2-wide-long_norm.wav": "e40db1890500427261966617bbca0945024d33fe49afcc8359e6306464ead7f2",
-    "heavy/meridian/meridian_ds2023__layer2-wide-long_stems/breath.flac": "57206913668f37072ae671f00b9cfbe397a186e40161eff76f48e9b3250d1207",
-    "heavy/meridian/meridian_ds2023__layer2-wide-long_stems/ice.flac": "a4cca26e3bf6bf6fee5c7a08d5c69327306490aba4a95679284d0fe0c6bb2707",
-    "heavy/meridian/meridian_ds2023__layer2-wide-long_stems/organ.flac": "75af0041004a3caa30cf396f5642c1502e1831f406b55ef10a0b545d094f6e89",
-    "heavy/meridian/meridian_ds2023__layer2-wide-long_stems/sea.flac": "212cacba633e1be76b62baa14e6d2b1b1580ddd1c8add90dd291710b2bf0a4ad",
+    "heavy/meridian/meridian_ds2023__layer2-wide-long.wav": "f856770bf016f8d2091ccf1b6d71a65da8cad51013b60442d51224103b852edc",
+    "heavy/meridian/meridian_ds2023__layer2-wide-long_movement1.wav": "a6791d374b819ad1c24bfb5273f825f351f9d8e94e11f60c8d3170111bbb8d4e",
+    "heavy/meridian/meridian_ds2023__layer2-wide-long_movement2.wav": "ae47d4159aad479d909a4fd0bb66dda2b425e7ccfee3acdc06cbad202a5b9efc",
+    "heavy/meridian/meridian_ds2023__layer2-wide-long_movement3.wav": "09a45c0d6933e09f1a2a4f61b6df690c7eed830eb8717c452ad809c192679150",
+    "heavy/meridian/meridian_ds2023__layer2-wide-long_movement4.wav": "e61a69ca1b49cb483fd4b682b97e4d6d27a91b99efdd305b4af9b3ab50b7871d",
+    "heavy/meridian/meridian_ds2023__layer2-wide-long_norm.wav": "202ae35ca1a8934e1f7deff89f9204bd21bd9feca8c6ffca14f5b9a8de19517f",
+    "heavy/meridian/meridian_ds2023__layer2-wide-long_stems/breath.flac": "269ef54f6de69399ab5735b2ab383dc61512cf85088c4c5824f07c2372530bb7",
+    "heavy/meridian/meridian_ds2023__layer2-wide-long_stems/ice.flac": "52b83665611b39e2f32864c230f776b5811722b5ff1c3418e1109a2410ec8a47",
+    "heavy/meridian/meridian_ds2023__layer2-wide-long_stems/organ.flac": "b9ee651262df589ebe428a1e57c11bfff12b6f400dfb4d18b2dc5796b942d359",
+    "heavy/meridian/meridian_ds2023__layer2-wide-long_stems/sea.flac": "959d29eef39370478f45afa5d2c8cd7c29198d11c5efe3001ee6be8bfac13c08",
     "heavy/meridian/meridian_ds2023__layer2-wide-long_stems/strings.flac": "788610d3e4966f6874533c7f3ae110ba778f9667a80af7ed9038213a16dc98cd",
-    "heavy/meridian/meridian_ds2023__layer2-wide-long_stems/voice.flac": "c0f633e5ce06e9ed1588826ba9c088e71f2c1a09a44e34901b65faae88cafd96",
-    "light/meridian/meridian_ds2023__layer2-wide-long.mp3": "2b182573c5a0a6860795e6325bc8c3170b88c73e44c7ff9adb5f997a261a2b63",
-    "light/meridian/meridian_ds2023__layer2-wide-long_movement1.mp3": "b59094294bb490f1542b24d5cb5ff481ffa4e6537abb1e4f640dff59ff3ced00",
-    "light/meridian/meridian_ds2023__layer2-wide-long_movement2.mp3": "65e94cce3aa5271e489b0077599710dc0ee2737bd259e7baa353f4bae38ac512",
-    "light/meridian/meridian_ds2023__layer2-wide-long_movement3.mp3": "9f650585bddc7bec653c1671ab34fcc0f4c6ad452522e3e69fdcdd7eb833c865",
-    "light/meridian/meridian_ds2023__layer2-wide-long_movement4.mp3": "19ea9628e562230a1d716cc7818c2f5c764644566e446920a9d9d2e05fa7f458",
-    "light/meridian/meridian_ds2023__layer2-wide-long_score.json": "3eb1d0f907666e0d236b17c65ee8276ff4f913d82ad12384437d2a31c4cc4612",
-    "light/meridian/meridian_ds2023__layer2-wide-long_viz.json": "00596e1dee406dc6d9febcc51cf251382d5fb3cd8bf0be18074f9c59620f244b"
+    "heavy/meridian/meridian_ds2023__layer2-wide-long_stems/voice.flac": "a4ab859a610a819b898f971ea4cca05ca151cc6fbee8864759afe3da2ae660a6",
+    "light/meridian/meridian_ds2023__layer2-wide-long.mp3": "0060426a0fa18c8a7360be25396e09abc447179706fd24afd0abb1611bce85c6",
+    "light/meridian/meridian_ds2023__layer2-wide-long_movement1.mp3": "bf0eaa4ca05f9c1154574b8d4399ed24f41b2f0f232f1cbe3c3eb454f2617cd2",
+    "light/meridian/meridian_ds2023__layer2-wide-long_movement2.mp3": "87cff0d819af53ed512782b1c67c274a1679f44def59b102b2cc991b6c26f7be",
+    "light/meridian/meridian_ds2023__layer2-wide-long_movement3.mp3": "47b747fe0bbd0927bcbf986b6de638c751c1412d0a8d28904c7dd970b40f6aad",
+    "light/meridian/meridian_ds2023__layer2-wide-long_movement4.mp3": "3e08b7f8fb52a1afad0b37dc398029f391ac153b471540c1bf38feb723f241f4",
+    "light/meridian/meridian_ds2023__layer2-wide-long_score.json": "34b73a4a5b5631866d999b03015a1783e04cbcd8900c453d1fc6cc201ea46055",
+    "light/meridian/meridian_ds2023__layer2-wide-long_viz.json": "6b44e425479a88d1febad0e837d8f46461830cb4b1918c052813dd8f57ef3549"
    },
    "previous": {
-    "locked": "2026-09-28",
-    "version": "0.1"
+    "locked": "2026-11-28",
+    "version": "0.2"
    },
    "published": {
-    "lufs": -16.6,
+    "lufs": -16.7,
     "path": "meridian/meridian_ds2023__layer2-wide-long.mp3",
-    "sha256": "d0e8de47b20235cfa9e90576e627f384deeb780badba1c7f3cdd9954264dcb2b",
-    "true_peak_db": -3.8
+    "sha256": "dd8a22ad811816ec031954aff2463759993ebf4edd2a61401b78ef3cac2bd34b",
+    "true_peak_db": -3.1
    },
    "samples": {
     "files": 21,
@@ -867,7 +867,7 @@
     2023
    ],
    "variant": "layer2-wide-long",
-   "version": "0.2"
+   "version": "0.3"
   },
   "okanagan-wy2024": {
    "args": [

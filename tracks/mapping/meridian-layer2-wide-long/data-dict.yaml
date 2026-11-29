@@ -12,7 +12,7 @@ details: >-
   from solar geometry, not measured (D). Air, sea and ice are read at one cell per voice.
 origin: ../../../scripts/export_mapping.py
 version:
-  number: 0.2.0
+  number: 0.3.0
 tables:
 - name: voices
   label: The thirteen voices
@@ -193,8 +193,8 @@ tables:
     type: number(quantity)
     units: "0 to 1 (fraction covered)"
     description: >-
-      Sea ice concentration, 0 to 1 (R, NOAA/NSIDC sea ice CDR v6); empty where there is no sea. Ice quiets the
-      sea voice. Empty in 1098 of 1586 rows.
+      Sea ice concentration, 0 to 1 (R, NOAA/NSIDC sea ice CDR v6); empty where there is no sea. Ice muffles the
+      sea voice (darker and quieter) and sets how strongly the glass glints. Empty in 1098 of 1586 rows.
     range:
     - 0.0
     - 1.0
