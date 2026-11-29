@@ -59,3 +59,29 @@ input[type=range]{flex:1;min-width:200px;accent-color:var(--accent);height:var(-
 
 /* text for assistive technology only: not drawn, still read */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ---- songbook frame (spec §4.4, 2026-11-28) ---- */
+:root{ --site-width:1240px; }
+/* one width for every piece */
+.wrap{max-width:var(--site-width);margin-inline:auto}
+/* provenance: the five tags, one colour each, as on the site pages and the glossary */
+.src{font:600 var(--fs-label) var(--mono);padding:1px 7px;border-radius:var(--pill);border:1px solid var(--line2);white-space:nowrap}
+.src.R{color:#5db4b8}.src.D{color:#e7b44f}.src.S{color:#f19070;border-style:dashed}.src.M{color:#b9a6e6}.src.A{color:var(--muted);border-style:dotted}
+/* status chip: ready, revise, sketch */
+.status{font:600 var(--fs-label)/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:var(--pill);border:1px solid var(--line2);color:var(--muted)}
+.status.ready{color:#8fc6b8;border-color:#2f7f95}.status.revise{color:#e7b44f}.status.sketch{color:var(--muted);border-style:dashed}
+/* the return bar on a piece opened on its own (hidden when embedded) */
+.sv-return{display:flex;justify-content:space-between;gap:12px;align-items:center;max-width:var(--site-width);margin-inline:auto;
+  padding:10px var(--gutter);font:var(--fs-meta) var(--mono);border-bottom:1px solid var(--line)}
+.sv-return a{color:var(--muted);text-decoration:none}.sv-return a:hover,.sv-return a:focus-visible{color:var(--focus)}
+.embedded .sv-return{display:none}
+/* the header band on a piece opened on its own (stamped from the cards; the wrapper shows its own copy) */
+.sv-header{border-block:1px solid var(--line);margin:10px 0 4px}
+.sv-tracks{list-style:none;margin:0;padding:0}
+.sv-tracks li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:7px 0}
+.sv-tracks li+li{border-top:1px dashed var(--line)}
+.sv-t{font-family:var(--display);font-size:17px}
+.sv-m{font:var(--fs-meta) var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.sv-tags{display:inline-flex;gap:4px}.sv-tags .src{font-size:10px;padding:0 5px}
+.sv-locked{font:var(--fs-small) var(--mono);color:var(--muted);text-decoration:none}
+.embedded .sv-header{display:none}

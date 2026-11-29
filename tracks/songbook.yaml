@@ -1,0 +1,30 @@
+# The songbook: the order a first-time listener hears (the home page plays it in place, one track into the next),
+# the long sides, and the instruments shelf (2026-11-28; the cut closes on the Wheel).
+# To swap a song in or change the order, edit this file and rebuild; no code changes.
+# Ids are track card ids (tracks/<id>.yaml); every id must exist, and the drum pieces are never adjacent in the cut.
+title: The listener's cut
+about: >
+  Six pieces, about 45 minutes, from a two-minute weather groove to the Arctic's thirteen. Each one plays straight
+  into the next.
+cut:
+  - id: godbout-village
+    note: The doorway. A 15-day forecast for a village on the St. Lawrence, played as a groove.
+  - id: granby-wy2024
+    note: Home ground. One water year of the Granby River on acoustic instruments.
+  - id: regimes-bside
+    note: The same rivers, twice the energy. Four kinds of interior water year as four drum voices.
+  - id: superior-ice-short
+    note: The first map. One winter of ice on Lake Superior, region by region, west to east.
+  - id: meridian-daylight
+    note: The still centre. Thirteen voices on the 100th meridian, each singing while its sun is up.
+  - id: arctic-wheel
+    note: The closer. Forty-eight years of Arctic sea ice, one bar a year. It ends unresolved.
+long_sides:
+  - okanagan-wy2024
+  - climate-pair-pacific
+  - climate-pair-atlantic
+  - superior-ice
+  - meridian-layer2-wide-long
+instruments:
+  - lightning-2424-461
+drums: [godbout-village, regimes-bside]   # never adjacent in the cut (the thinning line joins when it has a card)

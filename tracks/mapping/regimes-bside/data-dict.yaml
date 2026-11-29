@@ -1,7 +1,7 @@
 $version: 0.1.0
 $learn_more: https://data-dict.tidyverse.org/
 name: regimes-bside-mapping
-label: Interior Flow, B-side - mapping
+label: Flow Regimes - mapping
 description: 'How the B-side turns four exemplar water years of interior British Columbia into a drum-led piece, as three
   tables: the four year voices, each year week by week, and what each bar did. A week is a bar, 52 bars make a pass, and
   each pass adds one voice.'

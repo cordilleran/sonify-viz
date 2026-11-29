@@ -1,0 +1,17 @@
+/* sonify-viz shared player (songbook spec §4.4). Uses the tokens in tokens.css and each piece's own palette
+   (--ground, --surface, --line2, --text, --muted, --faint, --focus, --accent). */
+.sv-player{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 0}
+.sv-play{min-width:92px;font-weight:600}
+.sv-play[aria-pressed=true]{border-color:var(--focus);color:var(--focus)}
+.sv-title{font:var(--fs-meta) var(--mono);color:var(--muted);letter-spacing:.04em}
+.sv-title:empty{display:none}
+.sv-bar{position:relative;flex:1 1 260px;min-width:200px;display:flex;align-items:center}
+.sv-scrub{width:100%}
+.sv-ticks{position:absolute;inset:auto 0 6px 0;height:6px;pointer-events:none}
+.sv-tick{position:absolute;width:2px;height:6px;margin-left:-1px;background:var(--muted);opacity:.7;border-radius:1px}
+.sv-time{font:var(--fs-meta) var(--mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sv-edition{width:auto;max-width:14em}
+.sv-note{flex-basis:100%;font:var(--fs-small) var(--body);color:var(--faint)}
+.sv-note:empty{display:none}
+.sv-next{font:var(--fs-meta) var(--mono);color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line2)}
+.sv-next:hover,.sv-next:focus-visible{color:var(--focus);border-color:var(--focus)}

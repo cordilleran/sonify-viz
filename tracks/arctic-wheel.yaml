@@ -3,6 +3,13 @@ lock: arctic-wheel
 site_mp3: arctic-bside/assets/arctic_bside_v2.mp3
 title: The Wheel (Arctic Round)
 album: arctic-round
+kind: track
+status: ready
+duration_s: 799.0
+key: "C minor pentatonic"
+tempo_bpm: null
+place_short: "Arctic Ocean"
+ring: {cycle: year}
 script: arctic_bside.py
 args: ["--set", "organ_gain=6.5", "--set", "bass_gain=1.1", "--set", "name=arctic_bside_v2"]
 question: >

@@ -3,6 +3,13 @@ lock: meridian-chorus-daylight
 site_mp3: meridian/meridian_ds2023.mp3
 title: Meridian Chorus, daylight
 album: meridian
+kind: track
+status: revise
+duration_s: 431.0
+key: "D major pentatonic"
+tempo_bpm: null
+place_short: "100th meridian west, pole to pole"
+ring: {cycle: year}
 script: meridian.py
 args: []
 question: >

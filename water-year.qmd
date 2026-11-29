@@ -8,6 +8,8 @@ toc: false
 Water year 2024 · October 1, 2023 to September 30, 2024
 :::
 
+{{< include _generated/header-water-year.md >}}
+
 These are two pieces of music built from river gauges, weather stations, satellite plant-productivity data and fish counts. Every three days of data becomes one bar of music. Rising flow thickens the piano. Ice forming on the river rings a glass ping, and frozen days tick softly. Sockeye passing a dam climb the marimba. Nothing is a simple value-to-pitch beep: slow signals set the harmony, and faster ones set rhythm, texture and short motifs.
 
 [Listen with the synced visual →](listen.qmd){.cta}
@@ -17,7 +19,7 @@ These are two pieces of music built from river gauges, weather stations, satelli
 ::: {.grid}
 ::: {.g-col-12 .g-col-md-6 .piece-card}
 ### Granby River
-Grand Forks, BC · key of D · 6:57
+Grand Forks, BC
 
 A warm El Niño winter. The gauge flagged ice on only 28 days, in broken spells, and the spring freshet came early and small: 147 m³/s, against 465 in the 2010–24 record.
 
@@ -26,7 +28,7 @@ A warm El Niño winter. The gauge flagged ice on only 28 days, in broken spells,
 
 ::: {.g-col-12 .g-col-md-6 .piece-card}
 ### Okanagan
-Okanagan Lake and River · key of F · 7:50
+Okanagan Lake and River
 
 A drought year on the lake, which rose only 0.7 m. It was also the biggest sockeye return in ten years of Wells Dam counts.
 

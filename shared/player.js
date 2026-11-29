@@ -1,0 +1,182 @@
+// sonify-viz shared player (songbook spec §4.4, 2026-11-28). One transport for every rendered piece.
+//
+//   import { mount } from "../shared/player.js";
+//   const player = mount(el, { tracks: [{ id, title, src, duration, preload }], chapters, next, editions, autoAdvance });
+//   player.time()          live currentTime: read it inside the piece's own requestAnimationFrame loop
+//   player.track()         the track playing now
+//   player.load(id, {at})  switch track (keeps nothing else); `at` seconds
+//   player.on(ev, fn)      ev: play | pause | seek | ended | track
+//   player.audio           the <audio> element, for pieces that need it (Web Audio analysers); do not drive it directly
+//
+// Wraps a native <audio>, so the browser still decodes, seeks and handles media keys. Space plays and pauses unless
+// focus is in a text field or on a button (a button handles Space itself). No animation loop runs while paused.
+
+const fmt = (s) => {
+  s = Math.max(0, Math.floor(s || 0));
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${String(m).padStart(2, "0")}:${x}` : `${m}:${x}`;
+};
+const spoken = (s) => {
+  s = Math.max(0, Math.round(s || 0));
+  const m = Math.floor(s / 60), x = s % 60;
+  return (m ? `${m} minute${m === 1 ? "" : "s"} ` : "") + `${x} second${x === 1 ? "" : "s"}`;
+};
+const el = (tag, attrs = {}, text) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+};
+
+export function mount(root, opts) {
+  const tracks = opts.tracks || [];
+  if (!tracks.length) throw new Error("sonify player: no tracks");
+  const listeners = {};
+  const emit = (ev, d) => (listeners[ev] || []).forEach((f) => f(d));
+  let cur = tracks[0], raf = 0;
+
+  const audio = el("audio", { preload: "none" });
+  const box = el("div", { class: "sv-player", role: "group", "aria-label": opts.label || "Player" });
+  const play = el("button", { class: "sv-play", type: "button", "aria-pressed": "false" }, "Play");
+  const title = el("span", { class: "sv-title" });
+  const scrub = el("input", { class: "sv-scrub", type: "range", min: "0", step: "0.1", value: "0", "aria-label": "Position" });
+  const ticks = el("div", { class: "sv-ticks", "aria-hidden": "true" });
+  const bar = el("div", { class: "sv-bar" });
+  const clock = el("span", { class: "sv-time" });
+  bar.append(scrub, ticks);
+  box.append(play, title, bar, clock, audio);
+
+  let edSel = null;
+  if (opts.editions && opts.editions.length > 1) {
+    edSel = el("select", { class: "sv-edition", "aria-label": "Version" });
+    opts.editions.forEach((e, i) => edSel.append(el("option", { value: String(i) }, e.label + (i === 0 ? " (latest)" : ""))));
+    edSel.addEventListener("change", () => {
+      const e = opts.editions[+edSel.value], keep = e.same_timeline && opts.editions[0].same_timeline;
+      const at = keep ? audio.currentTime : 0, was = !audio.paused;
+      setSrc(e.src, e.preload);
+      audio.currentTime = at;
+      if (was) audio.play();
+      note.textContent = keep ? "" : "This version has its own timeline, so it starts from the beginning.";
+    });
+    box.append(edSel);
+  }
+  const note = el("span", { class: "sv-note", "aria-live": "polite" });
+  box.append(note);
+
+  let nextLink = null;
+  if (opts.next) {
+    nextLink = el("a", { class: "sv-next", href: opts.next.href, target: "_top" }, `Next: ${opts.next.title} →`);
+    box.append(nextLink);
+  }
+  root.append(box);
+
+  function setSrc(src, preload) {
+    audio.preload = preload || "metadata";
+    audio.src = src;
+  }
+  function label() {
+    const d = audio.duration && isFinite(audio.duration) ? audio.duration : cur.duration;
+    scrub.max = String(d || 0);
+    clock.textContent = `${fmt(audio.currentTime)} / ${fmt(Math.round(d))}`;
+    scrub.setAttribute("aria-valuetext", `${spoken(audio.currentTime)} of ${spoken(d)}`);
+  }
+  function drawTicks() {
+    ticks.replaceChildren();
+    const ch = cur.chapters || opts.chapters || [];
+    const d = cur.duration || 1;
+    ch.forEach((c) => {
+      const t = el("span", { class: "sv-tick", title: c.label });
+      t.style.left = `${(100 * c.t) / d}%`;
+      ticks.append(t);
+    });
+  }
+  function load(id, { at = 0, autoplay = false } = {}) {
+    const t = tracks.find((x) => x.id === id) || tracks[0];
+    cur = t;
+    setSrc(t.src, t.preload);
+    title.textContent = tracks.length > 1 ? t.title : "";
+    if (at) audio.currentTime = at;
+    drawTicks();
+    label();
+    emit("track", t);
+    if (autoplay) audio.play().catch(() => {});
+  }
+  function loop() {
+    scrub.value = String(audio.currentTime);
+    clock.textContent = `${fmt(audio.currentTime)} / ${fmt(Math.round(audio.duration || cur.duration))}`;
+    raf = requestAnimationFrame(loop);
+  }
+
+  play.addEventListener("click", () => (audio.paused ? audio.play().catch(() => {}) : audio.pause()));
+  audio.addEventListener("play", () => {
+    play.textContent = "Pause"; play.setAttribute("aria-pressed", "true");
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+    emit("play", cur);
+  });
+  audio.addEventListener("pause", () => {
+    play.textContent = "Play"; play.setAttribute("aria-pressed", "false");
+    cancelAnimationFrame(raf); raf = 0; label();
+    emit("pause", cur);
+  });
+  audio.addEventListener("loadedmetadata", label);
+  audio.addEventListener("seeked", () => { label(); emit("seek", audio.currentTime); });
+  audio.addEventListener("ended", () => {
+    emit("ended", cur);
+    if (opts.autoAdvance) {
+      const i = tracks.indexOf(cur);
+      if (i < tracks.length - 1) load(tracks[i + 1].id, { autoplay: true });
+    }
+  });
+  audio.addEventListener("timeupdate", () => {   // ~4 Hz: enough to keep the spoken position fresh while playing
+    if (!raf) return;
+    scrub.setAttribute("aria-valuetext", `${spoken(audio.currentTime)} of ${spoken(audio.duration || cur.duration)}`);
+  });
+  scrub.addEventListener("input", () => { audio.currentTime = +scrub.value; label(); });
+
+  const typing = (e) => e && (e.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.tagName)) && e !== scrub;
+  document.addEventListener("keydown", (e) => {
+    if (e.code !== "Space" || e.repeat || e.ctrlKey || e.metaKey || e.altKey || typing(document.activeElement)) return;
+    e.preventDefault();
+    play.click();
+  });
+  window.addEventListener("message", (e) => {   // the wrapper page passes Space on (shared/embed-host.js)
+    if (e.source === window.parent && e.data && e.data.sonify === "toggle") play.click();
+  });
+
+  if ("mediaSession" in navigator) {
+    const ms = navigator.mediaSession;
+    ms.setActionHandler("play", () => audio.play());
+    ms.setActionHandler("pause", () => audio.pause());
+    if (tracks.length > 1) {
+      ms.setActionHandler("nexttrack", () => { const i = tracks.indexOf(cur); if (i < tracks.length - 1) load(tracks[i + 1].id, { autoplay: !audio.paused }); });
+      ms.setActionHandler("previoustrack", () => { const i = tracks.indexOf(cur); if (i > 0) load(tracks[i - 1].id, { autoplay: !audio.paused }); });
+    }
+    const meta = () => { if (window.MediaMetadata) ms.metadata = new MediaMetadata({ title: cur.title, artist: "sonify-viz" }); };
+    audio.addEventListener("play", meta);
+  }
+
+  load(cur.id);
+  // ?t=SECONDS (or m:ss) opens at that moment, and the player offers to resume there: browsers block autoplay, so it
+  // takes one press. "Open at this moment" links from the home page use it (spec §4.5).
+  const tq = new URLSearchParams(location.search).get("t");
+  if (tq && /^\d{1,5}(:\d\d)?$/.test(tq)) {
+    const at = tq.includes(":") ? +tq.split(":")[0] * 60 + +tq.split(":")[1] : +tq;
+    if (at > 0 && at < (cur.duration || 1e9)) {
+      const go = () => { audio.currentTime = at; label(); };
+      audio.readyState > 0 ? go() : audio.addEventListener("loadedmetadata", go, { once: true });
+      if (audio.preload === "none") audio.preload = "metadata";
+      play.textContent = `Play from ${fmt(at)}`;
+      audio.addEventListener("play", () => { if (play.textContent !== "Pause") play.textContent = "Pause"; }, { once: true });
+    }
+  }
+  return {
+    audio,
+    time: () => audio.currentTime,
+    track: () => cur,
+    load,
+    play: () => audio.play(),
+    pause: () => audio.pause(),
+    seek: (t) => { audio.currentTime = t; },
+    on: (ev, fn) => ((listeners[ev] ||= []).push(fn), undefined),
+  };
+}

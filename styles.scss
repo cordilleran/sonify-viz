@@ -106,3 +106,18 @@ iframe.companion { width: 100%; border: 0; display: block; min-height: 900px; ba
 .cviz-tip .d { font: .7rem "JetBrains Mono", monospace; color: $muted; }
 .cviz-tip .w { color: $muted; font-size: .76rem; margin-top: .2rem; }
 @media (prefers-reduced-motion: reduce) { .cviz-tip { transition: none; } }
+
+// songbook header band (generated from the cards: site/_generated/header-<album>.md), one row per track
+.sv-header { margin: .4rem 0 1.4rem; border-top: 1px solid $line; border-bottom: 1px solid $line; }
+.sv-tracks { list-style: none; margin: 0; padding: 0; }
+.sv-tracks li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; padding: .45rem 0; }
+.sv-tracks li + li { border-top: 1px dashed $line; }
+.sv-tracks li.playing .sv-t { color: $river; }
+.sv-t { font-family: $headings-font-family; font-size: 1.08rem; }
+.sv-m { font: .78rem $font-family-monospace; color: $muted; font-variant-numeric: tabular-nums; }
+.sv-tags { display: inline-flex; gap: .25rem; }
+.sv-tags .src { font-size: .62rem; padding: 0 5px; }
+.sv-locked { font: .72rem $font-family-monospace; color: $muted; text-decoration: none; }
+.sv-locked:hover, .sv-locked:focus-visible { color: $river; }
+.status { font: 600 .66rem/1 $font-family-monospace; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid $line; color: $muted; }
+.status.ready { color: #8fc6b8; border-color: #2f7f95; } .status.revise { color: $sun; } .status.sketch { border-style: dashed; }

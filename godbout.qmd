@@ -5,6 +5,7 @@ page-layout: full
 include-before-body: godbout-langbar.html
 ---
 
+{{< include _generated/header-godbout.md >}}
 
 ::: {#intro-fr lang="fr"}
 Ceci est une prévision météorologique de 15 jours provenant du modèle d'intelligence artificielle du CEPMMT, AIFS, traduite en pièce de musique. Les valeurs proviennent du modèle pour Godbout, situé sur la rive nord du Fleuve Saint-Laurent. Appuyez sur « Lecture » afin de découvrir la signification de chaque son.

@@ -2,6 +2,8 @@
 lock, and the Tracks page is current with the cards (export_cards.py)."""
 import json
 
+import yaml
+
 import export_cards as EX
 
 
@@ -63,3 +65,48 @@ def test_territory_has_a_known_status():
             assert t.get("reviewed_by"), c["id"]
         if t["status"] in ("drafted", "reviewed"):
             assert (t.get("text") or "").strip(), c["id"]
+
+
+def test_card_v2_fields_and_songbook():
+    # songbook spec §4.1 (11-28): kind, status, ring, place, key and a duration within 1 s of the MP3; songbook ids exist
+    # and the drum pieces are never adjacent in the cut
+    _, cards = EX.load_cards()
+    assert EX.validate(cards, yaml.safe_load(EX.SONGBOOK.read_text())) == []
+
+
+def test_published_mp3s_match_the_lock():
+    # the lock's `published` block names the file a listener hears and its hash (songbook spec §4.1, 11-28)
+    lock = json.loads(EX.LOCK.read_text())["tracks"]
+    _, cards = EX.load_cards()
+    for c in cards.values():
+        if c.get("kind") == "interactive":
+            continue
+        rec = lock[c.get("lock", c["id"])].get("published")
+        assert rec and rec["path"] == EX.card_mp3(c), c["id"]
+        if (EX.ROOT / rec["path"]).exists():
+            import hashlib
+            assert hashlib.sha256((EX.ROOT / rec["path"]).read_bytes()).hexdigest() == rec["sha256"], c["id"]
+
+
+def test_frame_outputs_are_current():
+    # the header bands (site/_generated/) and shared/cards.json are generated from the cards; run export_cards.py
+    albums, cards = EX.load_cards()
+    for path, body in EX.frame_outputs(albums, cards).items():
+        assert path.exists() and path.read_text() == body, f"{path.name}: run scripts/export_cards.py"
+
+
+def test_stamped_headers_are_current():
+    # a standalone page's header band is the same fragment as its wrapper's (SB6); run export_cards.py
+    albums, cards = EX.load_cards()
+    for path, body in EX.stamp_pages(albums, cards).items():
+        assert path.read_text() == body, f"{path}: run scripts/export_cards.py"
+
+
+def test_wrappers_hold_no_typed_track_numbers():
+    # durations, keys and tempos on a piece's page come from the header band, not typed into the wrapper (spec M4)
+    import re
+    for f in ["water-year", "listen", "climate", "meridian", "superior-ice", "regimes", "arctic-round", "godbout", "lightning"]:
+        p = EX.OUT.parent / f"{f}.qmd"
+        text = p.read_text()
+        assert "_generated/header-" in text, f
+        assert not re.search(r"(?m)(key of [A-G]|Key of [A-G]) · \d+:\d\d", text), f

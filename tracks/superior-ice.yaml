@@ -3,6 +3,13 @@ lock: icecover-superior-ice:v1
 site_mp3: superior-ice/icecover_sup2526__v1.mp3
 title: Superior Ice Year
 album: superior-ice
+kind: track
+status: ready
+duration_s: 706.0
+key: "D major pentatonic"
+tempo_bpm: null
+place_short: "Lake Superior"
+ring: {cycle: none}
 script: icecover.py
 args: [--variant, v1]
 question: >

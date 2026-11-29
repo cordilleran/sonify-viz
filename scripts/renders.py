@@ -10,6 +10,7 @@ it didn't.
   python renders.py lock  TRACK VERSION [--env SONIFY_ENGINE=v2] -- SCRIPT [ARGS...]   render, check, record
   python renders.py verify [TRACK ...]                         re-render, compare (all if none named)
   python renders.py list
+  python renders.py published [--check]                         record (or check) the MP3 the site serves per track
 
 Both `lock` and `verify` render into a scratch folder (SONIFICATION_HEAVY,
 _LIGHT and _SITE_AUDIO point there), so the published files are never
@@ -217,6 +218,44 @@ def cmd_verify(a):
         raise SystemExit(f"{len(failed)} of {len(names)} tracks did not reproduce")
 
 
+def loudness(path):
+    """Integrated loudness (LUFS) and true peak (dBTP) of a file, by ffmpeg's ebur128 filter."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    lufs = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    peak = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r.stderr)
+    return (float(lufs[-1]) if lufs else None), (float(peak[-1]) if peak else None)
+
+
+def cmd_published(a):
+    """The `published` block (songbook spec §4.1, 11-28): the MP3 a listener hears, which sits outside the render
+    (mastering and site copies happen after it). Recorded from the cards' site files; --check compares hashes only."""
+    sys.path.insert(0, str(HERE))
+    import export_cards as EX
+    _, cards = EX.load_cards()
+    lock = load_lock()
+    bad = []
+    for c in cards.values():
+        if c.get("kind") == "interactive":
+            continue
+        e, rel = lock["tracks"][c.get("lock", c["id"])], EX.card_mp3(c)
+        h = sha256(ROOT / rel)
+        if a.check:
+            rec = e.get("published") or {}
+            ok = rec.get("path") == rel and rec.get("sha256") == h
+            print(f"{'OK  ' if ok else 'FAIL'} {c['id']}: {rel}")
+            if not ok:
+                bad.append(c["id"])
+            continue
+        lufs, tp = loudness(ROOT / rel)
+        e["published"] = {"path": rel, "sha256": h, "lufs": lufs, "true_peak_db": tp}
+        print(f"{c['id']}: {rel} {h[:12]} {lufs} LUFS {tp} dBTP")
+    if a.check and bad:
+        raise SystemExit(f"{len(bad)} published files differ from the lock")
+    if not a.check:
+        save_lock(lock)
+
+
 def cmd_list(a):
     for name, e in sorted(load_lock()["tracks"].items()):
         print(f"{name:40s} v{e['version']:6s} {e['locked']}  {e['script']} {' '.join(e['args'])}")
@@ -234,6 +273,9 @@ def main():
     p.add_argument("tracks", nargs="*")
     p.set_defaults(func=cmd_verify)
     sub.add_parser("list").set_defaults(func=cmd_list)
+    p = sub.add_parser("published")
+    p.add_argument("--check", action="store_true", help="compare the site files with the recorded hashes; write nothing")
+    p.set_defaults(func=cmd_published)
     a = ap.parse_args()
     a.func(a)
 

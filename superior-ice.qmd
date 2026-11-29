@@ -5,6 +5,8 @@ toc: false
 page-layout: full
 ---
 
+{{< include _generated/header-superior-ice.md >}}
+
 One ice season on Lake Superior, from 1 November to 15 June. The lake is cut into eight regions and each region is a voice: the west sings lowest and the east highest, so the chord you hear is the ice pattern on the map. Ice, water, air, sunlight, wind, snow, rain and birds each get their own instrument, and a quiet ghost tone follows the lake's median year. Press play, then tap a region to hear and see its own year. The piece also works [on its own, full screen](superior-ice/index.html). Its card, with every record and how to reproduce it, is on the [Tracks](tracks.qmd#superior-ice) page.
 
 <iframe class="companion" id="companion" src="superior-ice/index.html?embed" title="Superior Ice Year" loading="eager"></iframe>

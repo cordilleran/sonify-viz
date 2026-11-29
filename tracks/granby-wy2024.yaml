@@ -1,6 +1,13 @@
 id: granby-wy2024
 title: Granby River, water year 2024
 album: water-year
+kind: track
+status: ready
+duration_s: 416.7
+key: "D"
+tempo_bpm: 72
+place_short: "Granby River, British Columbia"
+ring: {cycle: year}
 script: pilot_granby_wy2024.py
 args: ["--variant", "v2"]
 question: >

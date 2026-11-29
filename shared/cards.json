@@ -1,0 +1,150 @@
+{
+ "generated_by": "scripts/export_cards.py",
+ "tracks": {
+  "arctic-wheel": {
+   "title": "The Wheel (Arctic Round)",
+   "src": "arctic-bside/assets/arctic_bside_v2.mp3",
+   "duration": 799.0,
+   "album": "arctic-round",
+   "page": "arctic-round.html",
+   "status": "ready",
+   "place": "Arctic Ocean",
+   "preload": "none"
+  },
+  "climate-pair-atlantic": {
+   "title": "Climate Pair: Atlantic",
+   "src": "audio/climate_atlantic_1958_2025.mp3",
+   "duration": 490.0,
+   "album": "climate-pair",
+   "page": "climate.html",
+   "status": "sketch",
+   "place": "North Atlantic and the globe",
+   "preload": "metadata"
+  },
+  "climate-pair-pacific": {
+   "title": "Climate Pair: Pacific",
+   "src": "audio/climate_pacific_1958_2025.mp3",
+   "duration": 490.0,
+   "album": "climate-pair",
+   "page": "climate.html",
+   "status": "sketch",
+   "place": "North Pacific and the globe",
+   "preload": "metadata"
+  },
+  "godbout-village": {
+   "title": "Godbout Outlook",
+   "src": "godbout/godbout_village_v1_2.mp3",
+   "duration": 138.4,
+   "album": "godbout",
+   "page": "godbout.html",
+   "status": "ready",
+   "place": "Godbout, Quebec",
+   "preload": "metadata"
+  },
+  "granby-wy2024": {
+   "title": "Granby River, water year 2024",
+   "src": "listen/granby_wy2024.mp3",
+   "duration": 416.7,
+   "album": "water-year",
+   "page": "water-year.html",
+   "status": "ready",
+   "place": "Granby River, British Columbia",
+   "preload": "metadata"
+  },
+  "meridian-daylight": {
+   "title": "Meridian Chorus, daylight",
+   "src": "meridian/meridian_ds2023.mp3",
+   "duration": 431.0,
+   "album": "meridian",
+   "page": "meridian.html?piece=meridian_ds2023",
+   "status": "revise",
+   "place": "100th meridian west, pole to pole",
+   "preload": "metadata"
+  },
+  "meridian-layer2-wide-long": {
+   "title": "Meridian Chorus, light, air, sea and ice",
+   "src": "meridian/meridian_ds2023__layer2-wide-long.mp3",
+   "duration": 983.0,
+   "album": "meridian",
+   "page": "meridian.html?piece=meridian_ds2023__layer2-wide-long",
+   "status": "revise",
+   "place": "100th meridian west, pole to pole",
+   "preload": "none"
+  },
+  "okanagan-wy2024": {
+   "title": "Okanagan, water year 2024",
+   "src": "listen/okanagan_wy2024.mp3",
+   "duration": 469.5,
+   "album": "water-year",
+   "page": "water-year.html",
+   "status": "ready",
+   "place": "Okanagan Lake, British Columbia",
+   "preload": "metadata"
+  },
+  "regimes-bside": {
+   "title": "Flow Regimes",
+   "src": "flow-regimes/bside_regimes.mp3",
+   "duration": 522.0,
+   "album": "flow-regimes",
+   "page": "regimes.html",
+   "status": "ready",
+   "place": "Interior British Columbia",
+   "preload": "none"
+  },
+  "superior-ice-short": {
+   "title": "Superior Ice Year, shorter",
+   "src": "superior-ice/icecover_sup2526.mp3",
+   "duration": 347.5,
+   "album": "superior-ice",
+   "page": "superior-ice.html?piece=icecover_sup2526",
+   "status": "ready",
+   "place": "Lake Superior",
+   "preload": "metadata"
+  },
+  "superior-ice": {
+   "title": "Superior Ice Year",
+   "src": "superior-ice/icecover_sup2526__v1.mp3",
+   "duration": 706.0,
+   "album": "superior-ice",
+   "page": "superior-ice.html?piece=icecover_sup2526__v1",
+   "status": "ready",
+   "place": "Lake Superior",
+   "preload": "none"
+  }
+ },
+ "cut": [
+  "godbout-village",
+  "granby-wy2024",
+  "regimes-bside",
+  "superior-ice-short",
+  "meridian-daylight",
+  "arctic-wheel"
+ ],
+ "next": {
+  "godbout-village": {
+   "id": "granby-wy2024",
+   "title": "Granby River, water year 2024",
+   "href": "water-year.html"
+  },
+  "granby-wy2024": {
+   "id": "regimes-bside",
+   "title": "Flow Regimes",
+   "href": "regimes.html"
+  },
+  "regimes-bside": {
+   "id": "superior-ice-short",
+   "title": "Superior Ice Year, shorter",
+   "href": "superior-ice.html?piece=icecover_sup2526"
+  },
+  "superior-ice-short": {
+   "id": "meridian-daylight",
+   "title": "Meridian Chorus, daylight",
+   "href": "meridian.html?piece=meridian_ds2023"
+  },
+  "meridian-daylight": {
+   "id": "arctic-wheel",
+   "title": "The Wheel (Arctic Round)",
+   "href": "arctic-round.html"
+  }
+ }
+}

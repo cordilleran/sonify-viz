@@ -8,25 +8,23 @@ toc: true
 1958–2025 · one year per bar · two pieces on one grammar
 :::
 
+{{< include _generated/header-climate-pair.md >}}
+
 Two pieces built from the global climate record since the Keeling curve began in 1958. One bar is one year: seven seconds, four beats for the seasons, twelve pulses for the months. The things that only rise, like carbon dioxide, ocean heat and sea-surface temperature, live in the low drone and the strings, and the whole mix gets about 4 dB louder from the first decade to the last. Storms are the deep drums. ENSO sets the chords. The two pieces share their global layers and differ in their ocean.
 
 ::: {.callout-note appearance="simple"}
-**Status: version 2.0, unchanged since September 2026.** These pieces were built and balanced by measurement and checked with the plots below; they have not been revised by ear since. Graham chose the data and gave direction; the musical choices are Claude Code's. See [How this was made](about.qmd).
+**Status: a sketch.** These pieces were built and balanced by measurement and checked with the plots below; they have not yet been revised by ear. Version 2.1 (November 2026) changed only the engine's compressor and reverb. Graham chose the data and gave direction; the musical choices are Claude Code's. See [How this was made](about.qmd).
 :::
 
 ::: {.grid}
 ::: {.g-col-12 .g-col-md-6 .piece-card}
 ### Pacific
-Key of D · 8:10
-
 The Pacific Decadal Oscillation sets the mode. Typhoons in the West Pacific sound on the left and hurricanes in the Northeast Pacific on the right, as on a map. Each spring the Kettle River, which crosses the BC–Washington border near Grand Forks, blooms at the date of its annual peak.
 
 :::
 
 ::: {.g-col-12 .g-col-md-6 .piece-card}
 ### Atlantic
-Key of A · 8:10
-
 The Atlantic Multidecadal Oscillation sets the mode, and winter wind follows the North Atlantic Oscillation. Atlantic hurricanes are the drums. From November 1978, when satellites began measuring it, Arctic sea ice enters as a high glass voice that breathes with the seasons and thins over the decades.
 
 :::
