@@ -23,7 +23,7 @@ Grand Forks, BC
 
 A warm El Niño winter. The gauge flagged ice on only 28 days, in broken spells, and the spring freshet came early and small: 147 m³/s, against 465 in the 2010–24 record.
 
-<audio controls preload="none" src="listen/granby_wy2024.mp3"></audio>
+<div class="wy-player" data-id="granby_wy2024" data-title="Granby River" data-duration="416.7"><audio controls preload="none" src="listen/granby_wy2024.mp3"></audio></div>
 :::
 
 ::: {.g-col-12 .g-col-md-6 .piece-card}
@@ -32,9 +32,21 @@ Okanagan Lake and River
 
 A drought year on the lake, which rose only 0.7 m. It was also the biggest sockeye return in ten years of Wells Dam counts.
 
-<audio controls preload="none" src="listen/okanagan_wy2024.mp3"></audio>
+<div class="wy-player" data-id="okanagan_wy2024" data-title="Okanagan" data-duration="469.5"><audio controls preload="none" src="listen/okanagan_wy2024.mp3"></audio></div>
 :::
 :::
+
+<link rel="stylesheet" href="shared/player.css">
+<script type="module">
+// The shared player adopts each piece's <audio> (its native controls stay as the fallback until then). Starting one
+// pauses the other, and Space goes to the one last played.
+import { mount } from "./shared/player.js";
+for (const box of document.querySelectorAll(".wy-player")) {
+  const au = box.querySelector("audio");
+  mount(box, { audio: au, label: box.dataset.title,
+    tracks: [{ id: box.dataset.id, title: box.dataset.title, src: au.getAttribute("src"), duration: +box.dataset.duration, preload: "none" }] });
+}
+</script>
 
 ## How to read this site
 
