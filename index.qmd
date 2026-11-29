@@ -12,7 +12,11 @@ These are pieces of music made from real environmental records: river gauges, we
 
 This is a first scaffold, not a finished instrument. An interdisciplinary planner brought the questions, the rivers and the domain knowledge. An AI coding agent led the music theory and wrote the code. [How this was made](about.qmd) sets out who did what.
 
-## Pieces
+{{< include _generated/songbook.md >}}
+
+## The pages
+
+Each piece's page has its picture, its mapping and its cautions.
 
 ::: {.grid}
 ::: {.g-col-12 .g-col-md-6 .piece-card}

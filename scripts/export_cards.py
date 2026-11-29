@@ -358,9 +358,73 @@ def frame_outputs(albums, cards):
                        "page": href(tid), "status": c["status"], "place": c["place_short"],
                        "preload": "none" if size > 10_000_000 else "metadata"}
     nxt = {a: {"id": b, "title": cards[b]["title"], "href": href(b)} for a, b in zip(cut, cut[1:])}
+    out[GEN / "songbook.md"] = "```{=html}\n" + songbook_html(sb, cards, tracks, album_of) + "```\n"
     out[CARDS_JSON] = json.dumps({"generated_by": "scripts/export_cards.py", "tracks": tracks, "cut": cut, "next": nxt},
                                  indent=1, ensure_ascii=False) + "\n"
     return out
+
+
+# ---- the songbook home (spec §4.5, M5, 2026-11-29): rows generated from the cards and tracks/songbook.yaml ----
+def ring_svg(cycle, size=44, cls="sb-ring"):
+    """The site's mark (spec §4.4, ring.js): a circle with a start tick at the top; a piece with a cycle also gets a
+    playhead arc, which shared/songbook.js draws while that track plays. A piece with no cycle gets the plain mark."""
+    r, c = size / 2 - 4, size / 2
+    tick = f'<line x1="{c}" y1="{c - r - 3}" x2="{c}" y2="{c - r + 4}" class="tick"/>' if cycle != "none" else ""
+    arc = '<path class="arc" d=""/>' if cycle != "none" else '<circle class="dot" cx="{0}" cy="{0}" r="2.5"/>'.format(c)
+    return (f'<svg class="{cls}" viewBox="0 0 {size} {size}" width="{size}" height="{size}" aria-hidden="true" data-r="{r}" data-c="{c}">'
+            f'<circle class="track" cx="{c}" cy="{c}" r="{r}"/>{tick}{arc}</svg>')
+
+
+def songbook_html(sb, cards, tracks, album_of):
+    """The home page's songbook: the top (statement, play button, plate), the cut as rows that play in place one
+    into the next, then the long sides and the instruments. shared/songbook.js mounts one player over all of it."""
+    def row(tid, note, n=None):
+        c, t = cards[tid], tracks[tid]
+        meta = " · ".join([clock(c["duration_s"]), c["key"]] + ([f"{c['tempo_bpm']} bpm"] if c.get("tempo_bpm") else []))
+        num = f'<span class="sb-n">{n}</span>' if n else ""
+        return (f'<li class="sb-row" data-id="{tid}" data-cycle="{c["ring"]["cycle"]}">{num}{ring_svg(c["ring"]["cycle"])}'
+                f'<div class="sb-main"><a class="sb-title" href="{esc(t["page"])}">{esc(c["title"])}</a> '
+                f'<span class="sb-place">{esc(c["place_short"])}</span>'
+                + (f'<p class="sb-note">{esc(note)}</p>' if note else "")
+                + f'<a class="sb-at" href="{esc(t["page"])}" hidden>Open the piece at this moment</a></div>'
+                f'<span class="sb-meta">{esc(meta)}</span> <span class="status {c["status"]}">{STATUS[c["status"]]}</span>'
+                f'<button class="sb-play" type="button" aria-label="Play {esc(c["title"])}">Play</button></li>')
+    cut = "\n".join(row(x["id"], x.get("note"), i + 1) for i, x in enumerate(sb["cut"]))
+    total = sum(cards[x["id"]]["duration_s"] for x in sb["cut"])
+    longs = "\n".join(row(tid, None) for tid in sb.get("long_sides", []))
+    inst = "\n".join(f'<li><a href="{PAGES[album_of[tid]]}">{esc(cards[tid]["title"])}</a> <span class="sb-place">{esc(cards[tid]["place_short"])}</span> '
+                     f'<span class="sb-meta">instrument, played live</span></li>' for tid in sb.get("instruments", []))
+    first = cards[sb["cut"][0]["id"]]
+    return f"""<link rel="stylesheet" href="shared/player.css">
+<div class="sb" data-top="a">
+<div class="sb-top">
+<div class="sb-lede">
+<p class="sb-about">{esc(sb["about"].strip())}</p>
+<p><button class="sb-cut" type="button">Play the listener's cut · {clock(total)}</button></p>
+<div id="sb-player" class="sb-player"></div>
+</div>
+<figure class="sb-plate" aria-live="polite">{ring_svg(first["ring"]["cycle"], 160, "sb-ring sb-big")}
+<figcaption><span class="sb-plate-n">1 of {len(sb["cut"])}</span> <b class="sb-plate-t">{esc(first["title"])}</b>
+<span class="sb-plate-p">{esc(first["place_short"])}</span><span class="sb-plate-note">{esc(sb["cut"][0].get("note", ""))}</span></figcaption></figure>
+</div>
+<h2 id="the-cut">{esc(sb["title"])}</h2>
+<ol class="sb-rows sb-cut-rows">
+{cut}
+</ol>
+<h2 id="long-sides">Long sides</h2>
+<p class="sb-sub">The fuller takes and the other halves of the pairs. They play here one at a time.</p>
+<ul class="sb-rows sb-long">
+{longs}
+</ul>
+<h2 id="instruments">Instruments</h2>
+<p class="sb-sub">Pieces you play yourself, live in the browser.</p>
+<ul class="sb-inst">
+{inst}
+<li><a href="sound-channel-brewer.html">Sound Channel Brewer</a> <span class="sb-place">choose data-to-sound mappings by ear</span> <span class="sb-meta">a tool</span></li>
+</ul>
+<script type="module" src="shared/songbook.js"></script>
+</div>
+"""
 
 
 # standalone piece pages carry the same header band between these markers, stamped from the album's fragment
