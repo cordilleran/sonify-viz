@@ -136,7 +136,14 @@ const TRACKS = [
   {id: 'meridian_ds2023__layer2-wide-long', title: 'Light, air, sea and ice', src: 'meridian_ds2023__layer2-wide-long.mp3', duration: 983, preload: 'none'},
   {id: 'meridian_ds2023', title: 'Daylight only', src: 'meridian_ds2023.mp3', duration: 431, preload: 'none'},
 ].sort((a, b) => (b.id === NAME) - (a.id === NAME));
-const player = mount($('player'), {label: 'Meridian Chorus', tracks: TRACKS,
+// The position bar's spoken value is the date and solar time already on screen, then the time into the piece.
+function spokenPlace(t){
+  const txt = e => e ? e.innerText.replace(/\s*\n\s*/g, ', ').trim() : '';
+  const x = Math.round(t || 0), m = Math.floor(x / 60), sec = x % 60;
+  const into = (m ? `${m} minute${m === 1 ? '' : 's'} ` : '') + `${sec} second${sec === 1 ? '' : 's'} in`;
+  return [txt($('date')), txt($('sub')), txt($('time')), into].filter(Boolean).join(', ');
+}
+const player = mount($('player'), {label: 'Meridian Chorus', tracks: TRACKS, valueText: spokenPlace,
   next: {title: 'The Wheel (Arctic Round)', href: '../arctic-round.html'}});
 const audio = player.audio;   // read-only here: the drawing reads audio.currentTime and audio.paused
 let D = null, ringDim = null, ringLit = null;
@@ -394,15 +401,8 @@ function frame(force){
 
 function loop(){ frame(false); if (!audio.paused) requestAnimationFrame(loop); }
 player.on('play', () => requestAnimationFrame(loop));
-// The position bar's spoken value is the date and time already on screen. It is refreshed on focus, on seek and on pause
-// (after the player's own label, which these listeners follow), never on each animation frame.
-const SEEK = document.querySelector('#player .sv-scrub');
-const seekText = () => { const t = e => e.innerText.replace(/\s*\n\s*/g, ', ').trim();
-  const x = Math.round(audio.currentTime || 0), m = Math.floor(x / 60), sec = x % 60;
-  const into = (m ? `${m} minute${m === 1 ? '' : 's'} ` : '') + `${sec} second${sec === 1 ? '' : 's'} in`;
-  SEEK.setAttribute('aria-valuetext', [t($('date')), $('sub') ? t($('sub')) : '', t($('time')), into].filter(Boolean).join(', ')); };
-['focus', 'change'].forEach(ev => SEEK.addEventListener(ev, seekText));
-audio.addEventListener('seeked', () => frame(true)); audio.addEventListener('seeked', seekText); audio.addEventListener('pause', seekText);
+// After a seek the page redraws its date first, then the player re-reads it for the position bar (spokenPlace).
+audio.addEventListener('seeked', () => { frame(true); player.relabel(); });
 
 $('rows').addEventListener('mouseover', e => { const r = e.target.closest('.row'); if (r) setFocus(+r.dataset.i, false); });
 $('rows').addEventListener('mouseleave', () => { if (!pinned) setFocus(null, false); });
