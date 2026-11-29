@@ -8,10 +8,12 @@
 //   player.on(ev, fn)      ev: play | pause | seek | ended | track
 //   player.audio           the <audio> element, for pieces that need it (Web Audio analysers); do not drive it directly
 //   player.setStrings(s)   relabel the controls (a page with a language switch)
+//   player.relabel()       refresh the position bar's spoken value (after the page redraws, with opts.valueText)
 //
 // opts.audio adopts an <audio> element already in the page (its native controls are removed), so a page whose own
 // script was written against that element keeps working. opts.strings: { play, pause, playFrom, position, version,
-// next, player, sep } in the page's language (sep: ": ", or " : " in French); English by default.
+// next, player, sep } in the page's language (sep: ": ", or " : " in French); English by default. opts.valueText(t, d)
+// returns the position bar's spoken value, for a page whose own clock is not minutes and seconds (Meridian: a date).
 //
 // Wraps a native <audio>, so the browser still decodes, seeks and handles media keys. Space plays and pauses unless
 // focus is in a text field or on a button (a button handles Space itself). No animation loop runs while paused.
@@ -80,6 +82,9 @@ export function mount(root, opts) {
   }
   root.append(box);
 
+  function valueText(t, d) {
+    return opts.valueText ? opts.valueText(t, d) : `${spoken(t)} of ${spoken(d)}`;
+  }
   function seekWhenReady(at) {   // a new src has no metadata yet; setting currentTime then is ignored by some browsers
     if (!at) return;
     if (audio.readyState > 0) audio.currentTime = at;
@@ -94,7 +99,7 @@ export function mount(root, opts) {
     scrub.max = String(d || 0);
     if (!dragging) scrub.value = String(audio.currentTime);
     clock.textContent = `${fmt(audio.currentTime)} / ${fmt(Math.round(d))}`;
-    scrub.setAttribute("aria-valuetext", `${spoken(audio.currentTime)} of ${spoken(d)}`);
+    scrub.setAttribute("aria-valuetext", valueText(audio.currentTime, d));
   }
   function drawTicks() {
     ticks.replaceChildren();
@@ -148,7 +153,7 @@ export function mount(root, opts) {
   });
   audio.addEventListener("timeupdate", () => {   // ~4 Hz: enough to keep the spoken position fresh while playing
     if (!raf) return;
-    scrub.setAttribute("aria-valuetext", `${spoken(audio.currentTime)} of ${spoken(audio.duration || cur.duration)}`);
+    scrub.setAttribute("aria-valuetext", valueText(audio.currentTime, audio.duration || cur.duration));
   });
   scrub.addEventListener("pointerdown", () => { dragging = true; });
   addEventListener("pointerup", () => { dragging = false; });
@@ -184,7 +189,8 @@ export function mount(root, opts) {
   if (tq && /^\d{1,5}(:\d\d)?$/.test(tq)) {
     const at = tq.includes(":") ? +tq.split(":")[0] * 60 + +tq.split(":")[1] : +tq;
     if (at > 0 && at < (cur.duration || 1e9)) {
-      const go = () => { audio.currentTime = at; label(); };
+      const t0 = cur;
+      const go = () => { if (cur !== t0) return; audio.currentTime = at; label(); };   // not if the track changed first
       audio.readyState > 0 ? go() : audio.addEventListener("loadedmetadata", go, { once: true });
       if (audio.preload === "none") audio.preload = "metadata";
       fromAt = at;
@@ -203,6 +209,7 @@ export function mount(root, opts) {
   return {
     audio,
     setStrings,
+    relabel: () => label(),   // re-read the position after the page has redrawn (with opts.valueText)
     time: () => audio.currentTime,
     track: () => cur,
     load,

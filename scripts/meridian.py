@@ -86,7 +86,7 @@ DEFAULTS = {
     "hemisphere": False,       # True: north left and south right, and each hemisphere fuller in its own summer
     "breath_tone": "air",      # or "dark": a quieter, lower in-breath (breath, not hiss)
     "glass_range": [84, 96],
-    # 0.3 tuning (11-28, GW: "more depth and bass", "cut the tinnitus to a mild highlight"; remaster-meridian/). All off by
+    # 0.3 tuning (11-28, GW: "more depth and bass", "cut the tinnitus to a mild highlight"). All off by
     # default, so every existing lock renders byte-identical.
     "sky_ear": {},             # {MIDI: dB}: ear-weighted level for the top sky voices (organ and sung voice)
     "glass_style": "shimmer",  # or "glint": silent between short swells, no 2.76 partial, low-passed at 5 kHz
@@ -286,8 +286,9 @@ def glint_env(n, rng, gap=(10.0, 30.0), swell=(3.0, 6.0)):
 
 
 def glass(midi, n, level, rng, style="shimmer"):
-    """Sea ice's shimmer: a bowed-glass tone (two sines a fraction of a hertz apart,
-    so it beats slowly, plus the glass's inharmonic 2.76 partial), amplitude `level`
+    """Sea ice's glass. style "shimmer": a bowed-glass tone (two sines a fraction of a hertz apart,
+    so it beats slowly, plus the glass's inharmonic 2.76 partial) that swells and never stops; style "glint"
+    (layer 2 from 0.3): the two sines only, low-passed at 5 kHz, silent between short swells. Amplitude `level`
     (0..1, audio rate)."""
     t = np.arange(n) / SR
     f = float(Y.midi_hz(midi))
@@ -319,8 +320,8 @@ def glass_note(midi, interval, lo, hi):
     """The glass's pitch: the parallel's note moved by `interval` semitones and folded into [lo, hi]. A fifth that leaves
     the pentatonic (F# -> C#) becomes a fourth (F# -> B), so the glass never adds a note the chorus does not have."""
     m = midi + interval
-    if interval and m % 12 not in PENTA:
-        m = midi + interval - 2
+    while interval and m % 12 not in PENTA:   # step down to the nearest scale note (F# + 7 = C# -> B)
+        m -= 1
     return fold(m, lo, hi)
 
 
@@ -403,7 +404,7 @@ def main():
                 B["voice"].add(Y.stereo(x * (0.5 * ear), width=0.3), 0, pan=pan * 0.8)
             else:
                 x = sung_voice(midi, n, a_vowel, rng) * a_note
-                B["voice"].add(Y.stereo(x * 0.5, width=0.3), 0, pan=pan * 0.5)
+                B["voice"].add(Y.stereo(x * (0.5 * ear), width=0.3), 0, pan=pan * 0.5)
         f0 = float(Y.midi_hz(midi))
         if P["breath_tone"] == "dark":  # breath, not hiss: a low band, about 8 dB down
             air = Y.bandpass(rng.standard_normal(n), 250, min(2600, max(900, 2 * f0)))
@@ -435,7 +436,7 @@ def main():
             if P["sea_sub"]:   # the contrabass samples carry little at their own fundamental: the same note as a sine
                 sub = np.sin(2 * np.pi * fs * np.arange(len(xs)) / SR).astype(np.float32)
                 body = body + (P["sea_sub"] * np.sqrt(2) * float(np.sqrt(np.mean(xs ** 2)))) * sub[:, None]
-            if P["ice_muffle"]:   # ice muffles the sea rather than silencing it
+            if P["ice_muffle"] and np.any(ice_a):   # ice muffles the sea rather than silencing it
                 ic = ice_a[:len(xs), None]
                 body = (1 - ic) * body + ic * lowpass(body, max(90.0, 1.3 * fs))
             B["sea"].add(body * lid[:len(xs), None], 0, pan=pan * 0.7 if P["hemisphere"] else -pan)
