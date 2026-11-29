@@ -16,7 +16,7 @@
    "src": "audio/climate_atlantic_1958_2025.mp3",
    "duration": 490.0,
    "album": "climate-pair",
-   "page": "climate.html",
+   "page": "climate.html?piece=atlantic",
    "status": "sketch",
    "place": "North Atlantic and the globe",
    "preload": "metadata"
@@ -26,7 +26,7 @@
    "src": "audio/climate_pacific_1958_2025.mp3",
    "duration": 490.0,
    "album": "climate-pair",
-   "page": "climate.html",
+   "page": "climate.html?piece=pacific",
    "status": "sketch",
    "place": "North Pacific and the globe",
    "preload": "metadata"
@@ -46,7 +46,7 @@
    "src": "listen/granby_wy2024.mp3",
    "duration": 416.7,
    "album": "water-year",
-   "page": "water-year.html",
+   "page": "listen.html?piece=granby_wy2024",
    "status": "ready",
    "place": "Granby River, British Columbia",
    "preload": "metadata"
@@ -76,7 +76,7 @@
    "src": "listen/okanagan_wy2024.mp3",
    "duration": 469.5,
    "album": "water-year",
-   "page": "water-year.html",
+   "page": "listen.html?piece=okanagan_wy2024",
    "status": "ready",
    "place": "Okanagan Lake, British Columbia",
    "preload": "metadata"
@@ -124,7 +124,7 @@
   "godbout-village": {
    "id": "granby-wy2024",
    "title": "Granby River, water year 2024",
-   "href": "water-year.html"
+   "href": "listen.html?piece=granby_wy2024"
   },
   "granby-wy2024": {
    "id": "regimes-bside",

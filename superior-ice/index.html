@@ -125,8 +125,8 @@ header p{margin:0;max-width:68ch;color:var(--muted)}
 
   <div class="pick">
     <select id="piece" aria-label="Which render">
-      <option value="icecover_sup2526__v1">the season, with the ghost year · 11.8 minutes, four movements (v1.0)</option>
-      <option value="icecover_sup2526">the season, shorter · 5.8 minutes (v0.2)</option>
+      <option value="icecover_sup2526__v1">the season, with the ghost year · 11.8 minutes, four movements</option>
+      <option value="icecover_sup2526">the season, shorter · 5.8 minutes</option>
     </select>
     <div class="k" id="pieceNote"></div>
     <div><button id="roll" aria-label="Play the roll call: each region, then each layer, about 50 seconds">Roll call · 50 s</button> <span class="k" id="rollCue" aria-live="polite">Hear each region from west to east, then each layer on its own, before the piece.</span></div>
@@ -292,7 +292,8 @@ function buildEdges(W, H, dpr){
 
 // ---------- clock ----------
 const clock = () => overrideT !== null ? overrideT : (audio.currentTime || 0);
-function setTime(t){ overrideT = t; player.seek(t); frame(true); }   // before the audio has loaded, the picture follows overrideT
+function setTime(t){ player.seek(t); overrideT = t; frame(true); }   // seek first: the player's 'seek' event below clears overrideT
+player.on('seek', () => { overrideT = null; frame(true); });   // the visitor moved the position bar: follow the audio again   // before the audio has loaded, the picture follows overrideT
 audio.addEventListener('seeked', () => { if (overrideT !== null && Math.abs(audio.currentTime - overrideT) < 0.6 && !audio.paused) overrideT = null; frame(true); });
 
 // ---------- painting the lake ----------
@@ -645,8 +646,8 @@ audio.addEventListener('ended', () => { overrideT = null; });
 
 // ---------- load ----------
 const PNOTE = {
-  icecover_sup2526__v1: 'Version 1.0, the main track: 3 seconds per day in four movements that follow the ice (freeze-up, ice-in, long melt, open water), with the ghost of the 2008 to 2025 median year, a deep-water hum, and a short coda after the data end.',
-  icecover_sup2526: 'The shorter version (0.2): nine layers over the whole season at 1.5 seconds per day.'};
+  icecover_sup2526__v1: 'The main track: 3 seconds per day in four movements that follow the ice (freeze-up, ice-in, long melt, open water), with the ghost of the 2008 to 2025 median year, a deep-water hum, and a short coda after the data end.',
+  icecover_sup2526: 'The shorter version: nine layers over the whole season at 1.5 seconds per day.'};
 function loadPiece(name){
   audio.pause(); focus = null; pinned = false; lastDay = -1; overrideT = firstT; firstT = null;
   fetch(`${name}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(async d => {

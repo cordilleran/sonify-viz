@@ -150,7 +150,7 @@ iframe.companion { width: 100%; border: 0; display: block; min-height: 900px; ba
 .sb-ring .tick { stroke: $muted; stroke-width: 2; stroke-linecap: round; }
 .sb-ring .arc { fill: none; stroke: $river; stroke-width: 3; stroke-linecap: round; }
 .sb-ring .dot { fill: $muted; }
-.sb-big .track { stroke-width: 1.2; } .sb-big .arc { stroke-width: 2; } .sb-big .tick { stroke-width: 1.2; }
+.sb-big .track { stroke-width: .45; } .sb-big .arc { stroke-width: .75; } .sb-big .tick { stroke-width: .45; }   // the plate shows the 44-unit mark at 160 px
 .sb-rows { list-style: none; margin: 0 0 2rem; padding: 0; }
 .sb-row { display: grid; grid-template-columns: 1.6rem 44px minmax(0, 1fr) auto auto auto; gap: .4rem 1rem; align-items: center; padding: .7rem 0; border-bottom: 1px solid $line; }
 .sb-long .sb-row { grid-template-columns: 44px minmax(0, 1fr) auto auto auto; }

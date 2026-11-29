@@ -347,7 +347,12 @@ def frame_outputs(albums, cards):
     def href(tid):
         c = cards[tid]
         page = PAGES[album_of[tid]]
-        return page + (f"?piece={Path(c['site_mp3']).stem}" if c.get("site_mp3") and album_of[tid] in ("superior-ice", "meridian") else "")
+        album = album_of[tid]
+        if album == "water-year":   # the companion page, which plays one river and follows ?t=; the album page has two players
+            return f"listen.html?piece={Path(card_mp3(c)).stem}"
+        if album == "climate-pair":   # climate/viz.js reads ?piece=atlantic (Pacific is the default)
+            return "climate.html?piece=" + ("atlantic" if "atlantic" in tid else "pacific")
+        return page + (f"?piece={Path(c['site_mp3']).stem}" if c.get("site_mp3") and album in ("superior-ice", "meridian") else "")
     tracks = {}
     for tid, c in cards.items():
         if c.get("kind") == "interactive":
@@ -365,13 +370,14 @@ def frame_outputs(albums, cards):
 
 
 # ---- the songbook home (spec §4.5, M5, 2026-11-29): rows generated from the cards and tracks/songbook.yaml ----
-def ring_svg(cycle, size=44, cls="sb-ring"):
+def ring_svg(cycle, size=44, cls="sb-ring", shown=None):
     """The site's mark (spec §4.4, ring.js): a circle with a start tick at the top; a piece with a cycle also gets a
     playhead arc, which shared/songbook.js draws while that track plays. A piece with no cycle gets the plain mark."""
     r, c = size / 2 - 4, size / 2
     tick = f'<line x1="{c}" y1="{c - r - 3}" x2="{c}" y2="{c - r + 4}" class="tick"/>' if cycle != "none" else ""
     arc = '<path class="arc" d=""/>' if cycle != "none" else '<circle class="dot" cx="{0}" cy="{0}" r="2.5"/>'.format(c)
-    return (f'<svg class="{cls}" viewBox="0 0 {size} {size}" width="{size}" height="{size}" aria-hidden="true" data-r="{r}" data-c="{c}">'
+    shown = shown or size   # drawn in one coordinate system (44), shown at any size, so the plate can copy a row's mark
+    return (f'<svg class="{cls}" viewBox="0 0 {size} {size}" width="{shown}" height="{shown}" aria-hidden="true" data-r="{r}" data-c="{c}">'
             f'<circle class="track" cx="{c}" cy="{c}" r="{r}"/>{tick}{arc}</svg>')
 
 
@@ -382,18 +388,20 @@ def songbook_html(sb, cards, tracks, album_of):
         c, t = cards[tid], tracks[tid]
         meta = " · ".join([clock(c["duration_s"]), c["key"]] + ([f"{c['tempo_bpm']} bpm"] if c.get("tempo_bpm") else []))
         num = f'<span class="sb-n">{n}</span>' if n else ""
-        return (f'<li class="sb-row" data-id="{tid}" data-cycle="{c["ring"]["cycle"]}">{num}{ring_svg(c["ring"]["cycle"])}'
+        return (f'<li class="sb-row" data-id="{esc(tid)}" data-cycle="{esc(c["ring"]["cycle"])}">{num}{ring_svg(c["ring"]["cycle"])}'
                 f'<div class="sb-main"><a class="sb-title" href="{esc(t["page"])}">{esc(c["title"])}</a> '
                 f'<span class="sb-place">{esc(c["place_short"])}</span>'
                 + (f'<p class="sb-note">{esc(note)}</p>' if note else "")
                 + f'<a class="sb-at" href="{esc(t["page"])}" hidden>Open the piece at this moment</a></div>'
-                f'<span class="sb-meta">{esc(meta)}</span> <span class="status {c["status"]}">{STATUS[c["status"]]}</span>'
+                f'<span class="sb-meta">{esc(meta)}</span> <span class="status {esc(c["status"])}">{STATUS[c["status"]]}</span>'
                 f'<button class="sb-play" type="button" aria-label="Play {esc(c["title"])}">Play</button></li>')
     cut = "\n".join(row(x["id"], x.get("note"), i + 1) for i, x in enumerate(sb["cut"]))
     total = sum(cards[x["id"]]["duration_s"] for x in sb["cut"])
     longs = "\n".join(row(tid, None) for tid in sb.get("long_sides", []))
-    inst = "\n".join(f'<li><a href="{PAGES[album_of[tid]]}">{esc(cards[tid]["title"])}</a> <span class="sb-place">{esc(cards[tid]["place_short"])}</span> '
+    inst = "\n".join(f'<li><a href="{esc(PAGES[album_of[tid]])}">{esc(cards[tid]["title"])}</a> <span class="sb-place">{esc(cards[tid]["place_short"])}</span> '
                      f'<span class="sb-meta">instrument, played live</span></li>' for tid in sb.get("instruments", []))
+    tools = "\n".join(f'<li><a href="{esc(t["href"])}">{esc(t["title"])}</a> <span class="sb-place">{esc(t["about"])}</span> '
+                      f'<span class="sb-meta">a tool</span></li>' for t in sb.get("tools", []))
     first = cards[sb["cut"][0]["id"]]
     return f"""<link rel="stylesheet" href="shared/player.css">
 <div class="sb" data-top="a">
@@ -403,7 +411,7 @@ def songbook_html(sb, cards, tracks, album_of):
 <p><button class="sb-cut" type="button">Play the listener's cut · {clock(total)}</button></p>
 <div id="sb-player" class="sb-player"></div>
 </div>
-<figure class="sb-plate" aria-live="polite">{ring_svg(first["ring"]["cycle"], 160, "sb-ring sb-big")}
+<figure class="sb-plate" aria-live="polite" aria-atomic="true">{ring_svg(first["ring"]["cycle"], 44, "sb-ring sb-big", 160)}
 <figcaption><span class="sb-plate-n">1 of {len(sb["cut"])}</span> <b class="sb-plate-t">{esc(first["title"])}</b>
 <span class="sb-plate-p">{esc(first["place_short"])}</span><span class="sb-plate-note">{esc(sb["cut"][0].get("note", ""))}</span></figcaption></figure>
 </div>
@@ -420,7 +428,7 @@ def songbook_html(sb, cards, tracks, album_of):
 <p class="sb-sub">Pieces you play yourself, live in the browser.</p>
 <ul class="sb-inst">
 {inst}
-<li><a href="sound-channel-brewer.html">Sound Channel Brewer</a> <span class="sb-place">choose data-to-sound mappings by ear</span> <span class="sb-meta">a tool</span></li>
+{tools}
 </ul>
 <script type="module" src="shared/songbook.js"></script>
 </div>

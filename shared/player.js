@@ -184,7 +184,7 @@ export function mount(root, opts) {
   });
   document.addEventListener("keydown", (e) => {
     if (e.code !== "Space" || e.repeat || e.ctrlKey || e.metaKey || e.altKey || typing(document.activeElement)) return;
-    if ((lastPlayed || players[0]) !== me) return;
+    if (!box.contains(document.activeElement) && (lastPlayed || players[0]) !== me) return;   // focus on a player's own bar picks it
     e.preventDefault();
     play.click();
   });
@@ -198,7 +198,7 @@ export function mount(root, opts) {
     const claim = () => {
       set("play", () => audio.play());
       set("pause", () => audio.pause());
-      const multi = tracks.length > 1;
+      const multi = tracks.length > 1 && !!opts.skip;   // only a page that follows the 'track' event (the songbook) offers skip keys
       set("nexttrack", multi ? () => { const i = tracks.indexOf(cur); if (i < tracks.length - 1) load(tracks[i + 1].id, { autoplay: !audio.paused }); } : null);
       set("previoustrack", multi ? () => { const i = tracks.indexOf(cur); if (i > 0) load(tracks[i - 1].id, { autoplay: !audio.paused }); } : null);
       if (window.MediaMetadata) ms.metadata = new MediaMetadata({ title: cur.title, artist: "sonify-viz" });

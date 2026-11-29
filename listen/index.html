@@ -554,9 +554,5 @@ audio.addEventListener('ended', () => { playing = false; });
 audio.addEventListener('seeked', () => { frame(true); player.relabel(); });
 document.querySelectorAll('.piece').forEach(b => b.addEventListener('click', () => load(b.dataset.name)));
 addEventListener('resize', () => { if (D){ sizeRing(); sizeScore(); frame(true); } });
-const NAMES = [...document.querySelectorAll('.piece')].map(b => b.dataset.name);
-const asked = new URLSearchParams(location.search).get('piece');
-let start = 'granby_wy2024'; try { start = localStorage.getItem('wyr-piece') || start; } catch (e) {}
-if (NAMES.includes(asked)) start = asked;  // ?piece=okanagan_wy2024 opens that piece
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => load(start));
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => load(start0));
 </script>
