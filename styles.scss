@@ -49,7 +49,7 @@ figure img, .figure img { border: 1px solid $line; border-radius: 4px; }
 .src.R { color: $river; } .src.D { color: $sun; } .src.S { color: #f19070; border-style: dashed; } .src.M { color: #b9a6e6; } .src.A { color: $muted; border-style: dotted; }
 .piece-card { border-top: 1px solid $line; padding-top: .8rem; }
 .piece-card audio { width: 100%; margin-top: .4rem; }
-.cta { display: inline-block; background: $salmon; color: #fff !important; padding: .55rem 1.1rem; border-radius: 999px; text-decoration: none; font-weight: 700; }
+.cta { display: inline-block; background: $salmon; color: $ground !important; padding: .55rem 1.1rem; border-radius: 999px; text-decoration: none; font-weight: 700; }
 .cta:hover { filter: brightness(1.08); }
 details > summary { cursor: pointer; font-family: "JetBrains Mono", monospace; font-size: .9rem; color: $river; }
 // Godbout wrapper: language switch pinned to the top of the viewport
@@ -63,7 +63,7 @@ iframe.companion { width: 100%; border: 0; display: block; min-height: 900px; ba
 .cviz-bar { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; margin-bottom: .6rem; }
 .cviz-seg { display: inline-flex; border: 1px solid $line; border-radius: 999px; overflow: hidden; }
 .cviz-seg button { background: none; border: 0; color: $muted; padding: .35rem 1rem; font: 600 .8rem "JetBrains Mono", monospace; letter-spacing: .06em; cursor: pointer; }
-.cviz-seg button[aria-pressed="true"] { background: $salmon; color: #fff; }
+.cviz-seg button[aria-pressed="true"] { background: $salmon; color: $ground; }   // white on salmon is 3.6:1
 .cviz-both { font: .8rem "JetBrains Mono", monospace; color: $muted; cursor: pointer; }
 .cviz-stage { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
 .cviz-stage figure { margin: 0; text-align: center; }
@@ -178,3 +178,7 @@ iframe.companion { width: 100%; border: 0; display: block; min-height: 900px; ba
   .sb-meta { white-space: normal; }
   .sb-play { grid-row: 1; grid-column: 3; }
 }
+
+// axe round 2 (M8, 11-29): the page-action links in the margin need 24 px targets; code in a callout title keeps the title's colour
+.toc-actions li { padding-block: .15rem; }
+.callout-title-container code { color: inherit; background: transparent; }

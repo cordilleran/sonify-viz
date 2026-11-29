@@ -96,7 +96,7 @@ section > h2{font-size:28px}
 .mode.cur{background:var(--surface)}
 .mode.cur .name{color:var(--text);font-weight:600}
 .mode.cur span.n{color:var(--text)}
-.mode.off{opacity:.45}
+.mode.off > span{color:var(--faint)!important;background:none!important}   /* dimmed by colour, not opacity: 4.5:1 (axe, 11-29) */
 .note{font-size:13px;color:var(--muted);margin:0;max-width:70ch}
 
 .maptable{width:100%;border-collapse:collapse;font-size:14px}
