@@ -110,3 +110,24 @@ def test_wrappers_hold_no_typed_track_numbers():
         text = p.read_text()
         assert "_generated/header-" in text, f
         assert not re.search(r"(?m)(key of [A-G]|Key of [A-G]) · \d+:\d\d", text), f
+
+
+def test_every_stamped_page_has_the_markers():
+    # stamp_pages() skips a page with no markers, so a page that lost them would pass the test above silently
+    pending = {"lightning/app/index.html"}   # a live Web Audio piece with its own frame; its band is a later slice
+    for rel in EX.STAMP:
+        if rel in pending:
+            continue
+        p = EX.ROOT / rel
+        if not p.exists():   # the published repo has built pages, not every source
+            continue
+        text = p.read_text()
+        assert EX.MARK0 in text and EX.MARK1 in text, f"{rel}: the sonify:header markers are missing"
+
+
+def test_wrappers_type_no_tempo():
+    # a tempo or key belongs to the card, shown by the header band; a wrapper that types one goes stale (spec M4)
+    import re
+    for f in ["water-year", "listen", "climate", "meridian", "superior-ice", "regimes", "arctic-round", "godbout"]:
+        text = (EX.OUT.parent / f"{f}.qmd").read_text()
+        assert not re.search(r"\b\d{2,3} ?bpm\b", text), f
