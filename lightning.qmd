@@ -17,11 +17,6 @@ Above the map, a folded panel holds a draft land acknowledgement for the Nations
 Sound starts after you press Start, and it works best with headphones or speakers that carry low notes. For the full-screen view, [open the piece on its own page](lightning/index.html).
 </details>
 
-<iframe class="companion" id="companion" src="lightning/index.html" title="Interactive map and sound player: 2,424 lightning flashes over 461 minutes" loading="eager" allow="fullscreen" style="height:2400px"></iframe>
+<iframe class="companion" id="companion" data-sonify="no-space" src="lightning/index.html" title="Interactive map and sound player: 2,424 lightning flashes over 461 minutes" loading="eager" allow="fullscreen" style="height:2400px"></iframe>
 
-<script>
-window.addEventListener('message', (e) => {
-  if (e.source !== document.getElementById('companion').contentWindow) return;   // only our own frame may resize it
-  if (e.data && typeof e.data.wyrHeight === 'number') document.getElementById('companion').style.height = (e.data.wyrHeight + 8) + 'px';
-});
-</script>
+<script type="module" src="shared/embed-host.js"></script>
