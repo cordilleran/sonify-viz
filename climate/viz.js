@@ -52,18 +52,25 @@
     <p class="cviz-caption"><span class="t"></span><span class="e"></span></p>
     <div class="cviz-dash" role="table" aria-label="Each layer's value this month and how loud its instrument is"></div>
     <canvas class="cviz-strip" tabindex="0" aria-label="Timeline, 1958 to 2025. Click, drag, or use the arrow keys to move by a year."></canvas>
-    <audio controls preload="metadata"></audio>
+    <div class="cviz-player"><audio controls preload="metadata"></audio></div>
     <div class="cviz-layers" aria-hidden="true"></div>
     <div class="cviz-tip" aria-hidden="true"></div>`;
   const audio = root.querySelector("audio");
+  // The shared player (shared/player.js) adopts this <audio>: it removes the native controls and adds the site's
+  // transport (Space, the position bar, Media Session). Until it mounts, the native controls are the fallback.
+  let player = null;
+  const playerP = import("../shared/player.js").then(({ mount }) => {
+    player = mount(root.querySelector(".cviz-player"), { audio, label: "Climate Pair",
+      tracks: BASINS.map(b => ({ id: b, title: b[0].toUpperCase() + b.slice(1), src: AUDIO(b), duration: 490, preload: "metadata" })) });
+  }).catch(() => {});
   const strip = root.querySelector(".cviz-strip");
   const both = root.querySelector(".cviz-both input");
   const cap = root.querySelector(".cviz-caption");
   const figs = Object.fromEntries(BASINS.map(b => [b, root.querySelector(`figure[data-b="${b}"]`)]));
-  let heard = "pacific", started = false, D = {}, geo = {}, pendingT = null;
+  let heard = "pacific", started = false, chosen = false, D = {}, geo = {}, pendingT = null;
   // until the audio has loaded, a deep link or a scrub holds the time itself
   const curT = () => (pendingT != null && audio.readyState < 1 ? pendingT : audio.currentTime || 0);
-  const setT = s => { if (audio.readyState < 1) pendingT = s; else audio.currentTime = s; };
+  const setT = s => { if (audio.readyState < 1) { pendingT = s; if (player) player.seek(s); } else audio.currentTime = s; };
   audio.addEventListener("loadedmetadata", () => { if (pendingT != null) { audio.currentTime = pendingT; pendingT = null; } });
 
   // --------------------------------------------------------- geometry ---
@@ -434,14 +441,20 @@
   }
 
   function choose(b) {
-    if (b === heard && audio.src) return;
+    if (b === heard && chosen) return;
+    chosen = true;
     const t = curT(), playing = !audio.paused;
     heard = b;
     root.querySelectorAll(".cviz-seg button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.b === b)));
-    audio.src = AUDIO(b);
-    if (started) {
-      pendingT = t;
-      if (playing) audio.addEventListener("loadedmetadata", () => audio.play(), { once: true });
+    if (player) {
+      if (player.track().id !== b || started) player.load(b, { at: started ? t : 0, autoplay: playing });
+      if (started) pendingT = t;
+    } else {
+      audio.src = AUDIO(b);
+      if (started) {
+        pendingT = t;
+        if (playing) audio.addEventListener("loadedmetadata", () => audio.play(), { once: true });
+      }
     }
     buildChips(); buildDash(); lastEv = undefined; sizeAll();
   }
@@ -467,18 +480,13 @@
     e.preventDefault(); started = true;
     setT(Math.max(0, curT() + step)); frame();
   });
-  // Space plays and pauses, as on the other pieces (not while typing or on a control that uses it)
-  window.addEventListener("keydown", e => {
-    if (e.code !== "Space" || ["BUTTON", "SELECT", "INPUT", "TEXTAREA", "AUDIO"].includes(e.target.tagName)) return;
-    e.preventDefault(); audio.paused ? audio.play().catch(() => {}) : audio.pause();
-  });
   new ResizeObserver(() => sizeAll()).observe(root.querySelector(".cviz-stage"));
   reduce.addEventListener?.("change", frame);
 
   // --------------------------------------------------------------- load ---
   Promise.all(BASINS.map(b => fetch(`climate/viz_${b}.json`).then(r => r.json()).then(d => {
     d._sst = ffill(d.monthly.sst); d._oni = ffill(d.monthly.oni); D[b] = d;
-  }))).then(() => document.fonts.ready).then(() => {
+  }))).then(() => playerP).then(() => document.fonts.ready).then(() => {
     for (const b of BASINS) figs[b].querySelector("canvas").setAttribute("aria-label",
       `${b} piece as a spiral of year rings, 1958 at the centre to 2025 at the edge; colour is ocean surface temperature, thickness is ENSO strength, sparks are storms`);
     // deep links: ?piece=atlantic&year=1998&both=1
