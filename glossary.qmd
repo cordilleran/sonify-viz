@@ -13,6 +13,9 @@ This is an interdisciplinary project, so its words come from several fields. Eac
 **Aeolian cadence**
 : The chord on the lowered seventh degree resolving to the minor tonic (VII to i). *(in: okanagan-wy2024-mapping)*
 
+**B-side**
+: A second take on a piece's data, arranged in another style. Flow Regimes is a drum-led B-side on the interior British Columbia water year, and The thinning line a drum-line B-side of The Wheel.
+
 **bar**
 : A unit of musical time holding a fixed number of beats. In the Water Year pieces a bar is three days; in the Climate Pair it is one year.
 
@@ -33,6 +36,9 @@ This is an interdisciplinary project, so its words come from several fields. Eac
 
 **pedal point**
 : A note held (or repeated) in the bass while the harmony above it changes. *(in: okanagan-wy2024-mapping)*
+
+**pentatonic**
+: A five-note scale with no half steps, so any of its notes can sound together without clashing. Meridian Chorus and Superior Ice Year use D major pentatonic, and The Wheel C minor pentatonic.
 
 **pizzicato**
 : Plucking a bowed string instrument's strings. *(in: granby-wy2024-mapping, okanagan-wy2024-mapping)*
@@ -153,6 +159,12 @@ This is an interdisciplinary project, so its words come from several fields. Eac
 **data dictionary**
 : A plain-text description of a dataset (what each column is, its units, how it was measured and its quirks) that can be checked against the data. This project uses the data-dict format.
 
+**listener's cut**
+: The home page's running order, from a two-minute weather groove to thirteen minutes of Arctic ice. Each piece plays straight into the next; the order lives in one file, `tracks/songbook.yaml`.
+
+**long side**
+: A fuller take, or the other half of a pair, kept off the listener's cut. On the home page it plays once and stops.
+
 **parquet**
 : A compact file format for tables, readable from Python, R and most data tools.
 
@@ -167,6 +179,9 @@ This is an interdisciplinary project, so its words come from several fields. Eac
 
 **SHA-256**
 : A fingerprint of a file's exact bytes; if a single byte changes, the fingerprint changes.
+
+**track card**
+: One file per published track holding its version, changelog, records, mapping and credits. The Tracks page, the home page and the album headers are generated from the cards.
 
 **variant**
 : A published track rendered with a few settings changed (such as a frozen mode or no percussion), to hear what a layer contributes.
