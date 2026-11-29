@@ -14,6 +14,7 @@ YAML and never reach the page.
 import argparse
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -106,8 +107,11 @@ def mp3_seconds(path):
     return float(out.stdout.strip()) if out.returncode == 0 and out.stdout.strip() else None
 
 
-def validate(cards, songbook=None, measure=True):
-    """-> problems with the card v2 fields and the songbook file (a card the export refuses)."""
+def validate(cards, songbook=None, measure=None):
+    """-> problems with the card v2 fields and the songbook file (a card the export refuses). The duration check needs
+    ffprobe; by default it runs where ffprobe is installed (locally), and is skipped where it is not (the Pages build)."""
+    if measure is None:
+        measure = shutil.which("ffprobe") is not None
     bad = []
     for tid, c in cards.items():
         if not re.fullmatch(r"[a-z0-9-]+", tid):   # ids go into HTML attributes and URLs unescaped
