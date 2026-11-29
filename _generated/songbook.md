@@ -1,6 +1,6 @@
 ```{=html}
 <link rel="stylesheet" href="shared/player.css">
-<div class="sb" data-top="a">
+<div class="sb">
 <div class="sb-top">
 <div class="sb-lede">
 <p class="sb-about">Six pieces, about 45 minutes, from a two-minute weather groove to thirteen minutes of Arctic ice. Each one plays straight into the next.</p>

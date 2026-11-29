@@ -22,10 +22,6 @@ const cut = [...root.querySelectorAll(".sb-cut-rows .sb-row")].map((r) => r.data
 const rowOf = Object.fromEntries(rows.map((r) => [r.dataset.id, r]));
 const ids = rows.map((r) => r.dataset.id).filter((id) => data.tracks[id]);
 
-// A second layout for the top, for Graham to compare: ?top=b puts the plate first and the button under it.
-const top = new URLSearchParams(location.search).get("top");
-if (top === "b") root.dataset.top = "b";
-
 const player = mount(root.querySelector("#sb-player"), {
   label: "The listener's cut", skip: true,   // the page follows 'track', so the media keys may skip
   tracks: ids.map((id) => ({ id, title: data.tracks[id].title, src: data.tracks[id].src,

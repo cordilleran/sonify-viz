@@ -404,7 +404,7 @@ def songbook_html(sb, cards, tracks, album_of):
                       f'<span class="sb-meta">a tool</span></li>' for t in sb.get("tools", []))
     first = cards[sb["cut"][0]["id"]]
     return f"""<link rel="stylesheet" href="shared/player.css">
-<div class="sb" data-top="a">
+<div class="sb">
 <div class="sb-top">
 <div class="sb-lede">
 <p class="sb-about">{esc(sb["about"].strip())}</p>
