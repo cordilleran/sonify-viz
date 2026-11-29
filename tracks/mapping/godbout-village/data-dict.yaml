@@ -16,7 +16,7 @@ details: >-
   so their individual hits are not columns.
 origin: ../../../scripts/export_mapping.py
 version:
-  number: 1.0.0
+  number: 1.1.0
 tables:
 - name: bars
   label: The 61 bars

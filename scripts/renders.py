@@ -7,7 +7,7 @@ the engine code, of every data file and sample the render opened, and of every
 file it wrote. A version changes when the music changes; this file proves when
 it didn't.
 
-  python renders.py lock  TRACK VERSION -- SCRIPT [ARGS...]   render, check, record
+  python renders.py lock  TRACK VERSION [--env SONIFY_ENGINE=v2] -- SCRIPT [ARGS...]   render, check, record
   python renders.py verify [TRACK ...]                         re-render, compare (all if none named)
   python renders.py list
 
@@ -33,7 +33,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 LOCK = ROOT / "renders.lock.json"
-ENGINE = ["dsp_core.py", "timegrid.py", "harmony.py", "records.py", "seasonal.py", "sampler.py", "synth.py", "solar.py", "meteogram_kit.py"]
+ENGINE = ["dsp_core.py", "timegrid.py", "harmony.py", "records.py", "seasonal.py", "sampler.py", "synth.py", "solar.py", "meteogram_kit.py", "mastering.py"]
 PY = sys.executable
 
 # Run SCRIPT with an audit hook that logs every file it opens for reading.
@@ -87,9 +87,15 @@ def save_lock(lock):
     LOCK.write_text(json.dumps(lock, indent=1, sort_keys=True) + "\n")
 
 
-def render(script, args, scratch):
-    """Render into `scratch`; return ({relpath: sha} of outputs, sorted input paths, log text)."""
-    env = dict(os.environ)
+LOCK_ENV = {"SONIFY_ENGINE"}   # the only environment a lock entry may set (11-28: engine v2 per track, D70)
+
+
+def render(script, args, scratch, extra_env=None):
+    """Render into `scratch`; return ({relpath: sha} of outputs, sorted input paths, log text).
+    `extra_env` is the entry's recorded environment; any LOCK_ENV key it does not set is removed, so a stray
+    shell variable can never change a render."""
+    env = {k: v for k, v in os.environ.items() if k not in LOCK_ENV}
+    env.update(extra_env or {})
     env.update(SONIFICATION_HEAVY=str(scratch / "heavy"), SONIFICATION_LIGHT=str(scratch / "light"),
                SONIFICATION_SITE_AUDIO=str(scratch / "site_audio"), RENDERS_OPEN_LOG=str(scratch / "opened.txt"))
     r = subprocess.run([PY, "-c", _RUNNER, str(HERE / script), *args], cwd=ROOT, env=env,
@@ -137,11 +143,20 @@ def environment():
             "soundfile": soundfile.__version__, "ffmpeg": ff}
 
 
+def parse_env(pairs):
+    env = dict(x.split("=", 1) for x in pairs or [])
+    bad = set(env) - LOCK_ENV
+    if bad:
+        raise SystemExit(f"--env may set only {sorted(LOCK_ENV)}, not {sorted(bad)}")
+    return env
+
+
 def cmd_lock(a):
+    lock_env = parse_env(a.env)
     script_text = (HERE / a.script).read_text()
     seeds = sorted({int(a or b) for a, b in re.findall(r"(?:default_rng|random\.seed)\((\d+)\)|\"seed\":\s*(\d+)", script_text)})
     with tempfile.TemporaryDirectory(prefix="renders-") as tmp:
-        outputs, opened, log = render(a.script, a.args, Path(tmp))
+        outputs, opened, log = render(a.script, a.args, Path(tmp), lock_env)
         data, samples = inputs_record(opened)
     said = re.search(r"^seeds: ([\d, ]+)$", log, re.M)  # a piece whose seed depends on its arguments says which
     if said:
@@ -158,6 +173,8 @@ def cmd_lock(a):
         "code": {f: sha256(HERE / f) for f in [a.script] + ENGINE},
         "data": data, "samples": samples, "outputs": outputs, "environment": environment(),
     }
+    if lock_env:
+        lock["tracks"][a.track]["env"] = lock_env
     if "--remix" in a.args:  # lineage: the parent it came from and who made it
         sys.path.insert(0, str(HERE))
         import variants
@@ -180,7 +197,7 @@ def cmd_verify(a):
     for name in names:
         e = lock[name]
         with tempfile.TemporaryDirectory(prefix="renders-") as tmp:
-            outputs, opened, _ = render(e["script"], e["args"], Path(tmp))
+            outputs, opened, _ = render(e["script"], e["args"], Path(tmp), e.get("env"))
             data, samples = inputs_record(opened)
         diff = sorted(set(outputs) ^ set(e["outputs"])) + [k for k in outputs if e["outputs"].get(k, outputs[k]) != outputs[k]]
         code = [f for f, h in e["code"].items() if (HERE / f).exists() and sha256(HERE / f) != h]
@@ -211,6 +228,7 @@ def main():
     p = sub.add_parser("lock")
     p.add_argument("track"), p.add_argument("version"), p.add_argument("script"), p.add_argument("args", nargs="*")
     p.add_argument("--new", action="store_true", help="lock a render that has no files in place yet")
+    p.add_argument("--env", action="append", metavar="K=V", help="environment recorded with the entry (only SONIFY_ENGINE)")
     p.set_defaults(func=cmd_lock)
     p = sub.add_parser("verify")
     p.add_argument("tracks", nargs="*")

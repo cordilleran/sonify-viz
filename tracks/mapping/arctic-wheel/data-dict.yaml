@@ -12,7 +12,7 @@ details: Copied by scripts/export_mapping.py from the score JSON of the locked r
   series is not republished. The week-by-week values the picture draws are in arctic-bside/assets/bside_state.json.
 origin: ../../../scripts/export_mapping.py
 version:
-  number: 1.0.0
+  number: 1.1.0
 tables:
 - name: years
   source:

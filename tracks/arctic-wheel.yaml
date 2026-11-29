@@ -55,3 +55,4 @@ lineage:
 changelog:
   - {version: "1.0", date: 2026-10-10, change: "First published render (take 3)."}
   - {version: "1.0", page: "1.1", date: 2026-10-31, change: "Page update, music unchanged: the player moves while the map loads, load progress shows, and the notes fold."}
+  - {version: "1.1", date: 2026-11-28, change: "Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged."}

@@ -3,9 +3,11 @@ Export a pilot's score + stem envelopes + audio into listen/ for the
 listening-companion page (listen/index.html).
 
   python export_companion.py            # both pilots
-Writes listen/<name>.json and listen/<name>.mp3 (160 kbps, encoded from the master WAV).
+Writes listen/<name>.json and listen/<name>.mp3 (160 kbps, mastered from the master WAV by mastering.py
+to the loudness in MASTER_LUFS; v1.1, 2026-11-28: before that the MP3 was a plain encode, -20.7 and -23.6 LUFS).
+From v2.0 (2026-11-28, D70) the page plays the v2 variant renders (RENDER names the files), under the same names.
 """
-import json, subprocess, sys
+import json, sys
 from pathlib import Path
 
 import numpy as np
@@ -13,17 +15,23 @@ import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dsp_core import ROOT, HEAVY_OUT
+from mastering import master_mp3
 
 P = ROOT / "rendered" / "pilots"
 HEAVY = HEAVY_OUT / "pilots"  # master WAV + stems
 OUT = ROOT / "listen"
 ENV_HZ = 8
+RENDER = {"granby_wy2024": "granby_wy2024__v2",       # the published render of each piece (D70: the v2 variant)
+          "okanagan_wy2024": "okanagan_wy2024__v2"}
+MASTER_LUFS = {"granby_wy2024": -16.0,   # with the rest of the site
+               "okanagan_wy2024": -18.0}  # 2 dB under, to keep the lake's range (less limiting on the piano attacks)
 
 VOICES = {  # stem -> (label, colour key)
     "piano": ("Piano ostinato", "river"), "bass": ("Contrabass + cello", "deep"),
     "drone": ("Lake drone", "deep"), "pad": ("Violins", "moss"), "ice": ("Ice", "ice"),
     "frost": ("Frost", "ice"), "precip": ("Rain + snow", "rain"), "perc": ("Hand drums", "clay"),
     "fish": ("Fish", "salmon"), "heat": ("Heat violin", "sun"), "birds": ("Birds", "sun"),
+    "gesture": ("Freeze + breakup", "ice"),  # v2 renders only
 }
 
 LANES = {
@@ -32,12 +40,12 @@ LANES = {
         ("flow", "Granby River flow", "river", "log", "R", "piano", "Piano gets denser as flow rises; contrabass holds the root, cello adds a 5th at high flow."),
         ("flow_pct_normal", "Flow vs. 15-yr normal", "river2", "lin", "D", "piano", "Sets the harmony's brightness: below normal leans one mode darker, above normal one brighter."),
         ("burrell", "Burrell Creek flow", "clay", "log", "R", "perc", "Hand drums: tumba, conga, shaker, and a 3-3-2 log-drum figure at the peak."),
-        ("ice", "Ice conditions (WSC flag)", "ice", "flag", "R", "ice", "Freeze: falling glockenspiel + bowed cymbal. Frozen: crackle and descending singing-ice chirps. Breakup: cymbal swell and rising harp."),
-        ("temp", "Air temperature, Billings", "sun", "temp", "R", "ice", "Colder days make the ice crackle denser; also brightens the harmony across the season."),
+        ("ice", "Ice conditions (WSC flag)", "ice", "flag", "R", "ice", "Freeze: a glass ping, with two soft glockenspiel notes when the freeze lasts. Frozen: soft tuned ice ticks, and on the coldest days a slow, low singing-ice glide. Breakup: a low drop and a rising harp."),
+        ("temp", "Air temperature, Billings", "sun", "temp", "R", "ice", "Colder days make the ice ticks denser; also brightens the harmony across the season."),
         ("rain", "Rain", "rain", "sqrt", "R", "precip", "Each rainy day scatters harp notes from the current chord."),
         ("snow", "Snowfall", "snow", "sqrt", "R", "precip", "Snowfall scatters soft glockenspiel notes, high up."),
         ("snow_on_ground", "Snow on ground", "snow", "lin", "R", None, "Deep snow swaps the reverb to a dark, short room: snow absorbs sound."),
-        ("gpp_norm", "Plant productivity (MODIS GPP)", "moss", "lin", "R", "pad", "Violins swell with photosynthesis."),
+        ("gpp_norm", "Plant productivity (MODIS GPP)", "moss", "lin", "R", "pad", "Violins swell with photosynthesis, day by day, with a cello an octave below."),
         ("trout_sim", "Redband trout spawning", "salmon", "lin", "S", "fish", "A short rising flute figure. Timing is modelled from temperature and season."),
         ("whitefish_sim", "Mountain whitefish spawning", "salmon2", "lin", "S", "fish", "A falling cello pizzicato figure. Timing is modelled."),
         ("daylength", "Day length", "sun2", "lin", "D", None, "With temperature, sets how bright the mode is."),
@@ -48,13 +56,13 @@ LANES = {
         ("penticton", "Outflow at Penticton dam", "river", "lin", "R", "piano", "Piano density follows the release. When the dam holds the flow flat, the piano plays strictly, with no variation."),
         ("oliver", "Okanagan River near Oliver", "clay", "log", "R", "perc", "Soft log drums, conga and shaker."),
         ("sockeye", "Sockeye passing Wells Dam", "salmon", "log", "R", "fish", "Marimba runs climb the chord; more fish means more notes, and the runs start higher as the season goes."),
-        ("wells_temp", "Water temperature at Wells", "sun", "lin", "R", "heat", "Above 18 C a violin holds a high note: thermal stress for migrating sockeye."),
+        ("wells_temp", "Water temperature at Wells", "sun", "lin", "R", "heat", "Above 18 C two violins rub, low and dark, and follow the water temperature day by day: thermal stress for migrating sockeye."),
         ("spawn_sim", "Sockeye spawning near Oliver", "salmon2", "lin", "S", "fish", "Low, falling cello pizzicato around mid-October, scaled by run size. Timing is modelled."),
-        ("temp", "Air temperature, Summerland", "sun2", "temp", "R", "frost", "Below -8 C: frost crackle."),
+        ("temp", "Air temperature, Summerland", "sun2", "temp", "R", "frost", "Below -6 C a bowed-glass tone, Superior's ice voice, holds through each cold spell and grows with the cold."),
         ("rain", "Rain", "rain", "sqrt", "D", "precip", "Harp notes from the current chord. Rain vs. snow is split by temperature."),
         ("snow_we", "Snow", "snow", "sqrt", "D", "precip", "Soft, high glockenspiel."),
         ("humidity_min", "Humidity (daily min)", "ice", "lin", "R", None, "Humid days get a long hall reverb; dry days a short, bright room."),
-        ("gpp_norm", "Plant productivity (MODIS GPP)", "moss", "lin", "R", "pad", "Violins swell with photosynthesis."),
+        ("gpp_norm", "Plant productivity (MODIS GPP)", "moss", "lin", "R", "pad", "Violins swell with photosynthesis, day by day, with a cello an octave below; the pad breathes with day length."),
     ],
 }
 
@@ -104,7 +112,8 @@ WITHHELD = {
 def main():
     OUT.mkdir(exist_ok=True)
     for name, lanes in LANES.items():
-        with open(P / f"{name}_score.json") as fh:
+        rname = RENDER[name]
+        with open(P / f"{rname}_score.json") as fh:
             sc = json.load(fh)
         days = sc["days"]
         out_lanes = []
@@ -121,7 +130,7 @@ def main():
                 lane.update(raw=None, withheld=WITHHELD[key])
             out_lanes.append(lane)
         env = {}
-        for f in sorted((HEAVY / f"{name}_stems").glob("*.flac")):
+        for f in sorted((HEAVY / f"{rname}_stems").glob("*.flac")):
             x, sr = sf.read(f)
             m = x.mean(axis=1) * 4
             blk = sr // ENV_HZ
@@ -135,8 +144,8 @@ def main():
                            bars=sc["bars"], events=sc["events"], env_hz=ENV_HZ, env=env, voices=voices,
                            gpp_source=sc["gpp_source"]),
                       fh, separators=(",", ":"))
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(HEAVY / f"{name}.wav"), "-b:a", "160k",
-                        str(OUT / f"{name}.mp3")], check=True)
+        rep = master_mp3(HEAVY / f"{rname}.wav", OUT / f"{name}.mp3", MASTER_LUFS[name])
+        print(name, json.dumps(rep))
         print(name, (OUT / f"{name}.json").stat().st_size // 1024, "KB json,",
               (OUT / f"{name}.mp3").stat().st_size // 1024 // 1024, "MB mp3")
 

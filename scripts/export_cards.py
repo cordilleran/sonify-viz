@@ -34,8 +34,13 @@ KINDS = {"remix": "a remix of", "cut": "a shorter cut of", "layer": "a second la
 
 
 def ver(x):
-    """A changelog row's label: `page` marks a change to the picture or page only, with the audio version unchanged."""
-    return f"page {x['page']}, audio v{x['version']}" if x.get("page") else f"v{x['version']}"
+    """A changelog row's label: `page` marks a change to the picture or page only, and `master` a change to the
+    published MP3's mastering only (loudness, limiting); in both the audio version, the music as rendered, is unchanged."""
+    if x.get("page"):
+        return f"page {x['page']}, audio v{x['version']}"
+    if x.get("master"):
+        return f"master {x['master']}, audio v{x['version']}"
+    return f"v{x['version']}"
 
 
 TERRITORY = {"drafted": "drafted, not reviewed by the Nations or peoples named", "reviewed": "reviewed",
@@ -71,7 +76,7 @@ def lineage_md(c):
 
 def load_cards():
     albums = yaml.safe_load((TRACKS / "albums.yaml").read_text())
-    cards = {p.stem: yaml.safe_load(p.read_text()) for p in sorted(TRACKS.glob("*.yaml")) if p.name != "albums.yaml"}
+    cards = {p.stem: yaml.safe_load(p.read_text()) for p in sorted(TRACKS.glob("*.yaml")) if p.name not in ("albums.yaml", "songbook.yaml")}
     return albums, cards
 
 
@@ -173,8 +178,9 @@ def card_md(c, e, album):
     if c.get("simulated"):
         L += ["**Simulated, not observed.**", ""] + [f"- {s}" for s in c["simulated"]] + [""]
     L += ["**Be careful about.**", ""] + [f"- {s}" for s in c["limitations"]] + [""]
-    args = " ".join(c["args"])
-    L += ["**Reproduce.** " + f"`python scripts/{c['script']}{(' ' + args) if args else ''}` · seed{'s' if len(e['seeds']) > 1 else ''} "
+    args = " ".join(e["args"])   # the lock's own command and environment (11-28), so the card cannot drift from it
+    env = "".join(f"{k}={v} " for k, v in sorted(e.get("env", {}).items()))
+    L += ["**Reproduce.** " + f"`{env}python scripts/{e['script']}{(' ' + args) if args else ''}` · seed{'s' if len(e['seeds']) > 1 else ''} "
           + ", ".join(str(s) for s in e["seeds"]) + f" · locked {e['locked']}"
           + (f" · SHA-256 of the MP3 on this site `{mp3[:16]}…`" if mp3 else "")
           + f" · check it with `python scripts/renders.py verify {c.get('lock', c['id'])}`", ""]

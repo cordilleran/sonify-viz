@@ -12,6 +12,7 @@ Pieces:
   master       - sum buses, apply reverb returns, gentle glue compression
 """
 import re
+import os
 import subprocess
 from functools import lru_cache
 from pathlib import Path
@@ -123,11 +124,21 @@ class OneShots:
         return load(p) * vel
 
 
+# Engine generation. "v1" (default) renders every locked piece exactly as locked. "v2" (GW 11-28: "yes to engine
+# fixes") turns on the fixes found in the water-year review for any piece that leaves the choice to the defaults:
+# sustain() equal-power crossfades, glue() at its written speed, reverbs scaled by length with darkened early
+# reflections and equal-power crossfades, and whole bird phrases. Set SONIFY_ENGINE=v2 to render with them.
+ENGINE = os.environ.get("SONIFY_ENGINE", "v1")
+
+
 # ---------------------------------------------------------------- birds ----
 @lru_cache(maxsize=None)
 def bird_phrases(name, min_len=0.6, max_len=4.0, top=12):
     """Decode a Commons bird recording, high-pass it (drop wind/traffic rumble),
-    and cut it into its loudest song phrases. Returns a list of stereo arrays."""
+    and cut it into its loudest song phrases. Returns a list of stereo arrays.
+    Under SONIFY_ENGINE=v2 this hands over to bird_phrases_v2 (whole phrases)."""
+    if ENGINE == "v2":
+        return bird_phrases_v2(name, min_len=min_len, max_len=max(max_len, 6.0), top=top)
     src = next((SAMPLES / "birds").glob(name + ".*"))
     wav = SAMPLES / "birds" / "_decoded" / (name + ".wav")
     wav.parent.mkdir(exist_ok=True)
@@ -160,6 +171,51 @@ def bird_phrases(name, min_len=0.6, max_len=4.0, top=12):
             i += 1
     phrases.sort(key=lambda t: -t[0])
     out = [p / (np.abs(p).max() + 1e-9) for _, p in phrases[:top]]
+    if not out:
+        raise ValueError(f"no phrases found in {name}")
+    return out
+
+
+@lru_cache(maxsize=None)
+def bird_phrases_v2(name, hp=900, min_len=0.6, max_len=6.0, top=12, fade_in=0.2, fade_out=0.5, rms_db=-20.0, merge_s=0.25):
+    """Water-year v2 (2026-11-28; review redesign-wy-v2): like bird_phrases, but each phrase ends where the song ends
+    (v1 ignored the end and cut every phrase to max_len, mid-song); phrases longer than max_len are dropped, not
+    truncated; raised-cosine fades (0.2 s in, 0.5 s out, v1 50 ms linear); ranked by how far the phrase stands above
+    the recording's floor around it (signal to noise, not loudness, so quiet clean takes beat loud noisy ones);
+    levelled by RMS, peak capped at 0.85; high-pass per call site (cranes need their body under 900 Hz)."""
+    src = next((SAMPLES / "birds").glob(name + ".*"))
+    wav = SAMPLES / "birds" / "_decoded" / (name + ".wav")
+    wav.parent.mkdir(exist_ok=True)
+    if not wav.exists():
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-ar", str(SR), "-ac", "2", str(wav)],
+                       check=True)
+    x = sosfilt(butter(4, hp, "highpass", fs=SR, output="sos"), load(wav), axis=0)
+    env = np.convolve(np.abs(x.mean(axis=1)), np.ones(2205) / 2205, mode="same")
+    on = env > np.percentile(env, 80)
+    phrases, i, n, gap_n = [], 0, len(on), int(merge_s * SR)  # merge_s: silences shorter than this join one phrase
+    while i < n:
+        if not on[i]:
+            i += 1
+            continue
+        j, gap = i, 0
+        while j < n and gap < gap_n:
+            gap = 0 if on[j] else gap + 1
+            j += 1
+        a, b = max(0, i - int(0.08 * SR)), min(n, j - gap + int(0.12 * SR))  # end just after the last loud sample
+        if min_len <= (b - a) / SR <= max_len:
+            ctx = np.concatenate([env[max(0, a - SR):a], env[b:b + SR]])
+            floor = np.median(ctx) if len(ctx) else np.percentile(env, 20)
+            seg = x[a:b].copy()
+            fi, fo = min(len(seg) // 3, int(fade_in * SR)), min(len(seg) // 3, int(fade_out * SR))
+            seg[:fi] *= (0.5 - 0.5 * np.cos(np.linspace(0, np.pi, fi)))[:, None]
+            seg[-fo:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fo)))[:, None]
+            phrases.append((env[a:b].mean() / (floor + 1e-9), seg))
+        i = j
+    phrases.sort(key=lambda t: -t[0])
+    out = []
+    for _, p in phrases[:top]:
+        p = p * (10 ** (rms_db / 20) / (np.sqrt((p ** 2).mean()) + 1e-9))
+        out.append(p * min(1.0, 0.85 / (np.abs(p).max() + 1e-9)))
     if not out:
         raise ValueError(f"no phrases found in {name}")
     return out
@@ -198,11 +254,12 @@ class Bus:
         return eq(self.buf, self.hp, self.lp) * self.gain
 
 
-def make_ir(seconds=3.2, bright=0.5, predelay=0.02, seed=7):
+def make_ir(seconds=3.2, bright=0.5, predelay=0.02, seed=7, v=None):
     """Synthetic stereo hall IR: decorrelated noise per channel with a
     frequency-dependent decay (highs die ~3x faster than lows, as in a real
     room), plus a handful of early reflections. `bright` 0..1 sets the
     high-band share - 'snow on the ground' uses a dark, short one."""
+    v = v if v is not None else (2 if ENGINE == "v2" else 1)
     rng = np.random.default_rng(seed)
     n = int(seconds * SR)
     t = np.arange(n) / SR
@@ -215,21 +272,27 @@ def make_ir(seconds=3.2, bright=0.5, predelay=0.02, seed=7):
             t60 = seconds * life * (1.0 if lo is None else (0.5 + 0.5 * bright))
             w = 1.0 if lo is None else (0.4 + 0.8 * bright) * (0.7 if hi is None else 1.0)
             ir[:, c] += b * np.exp(-6.9 * t / t60) * w
+    er = ir if v < 2 else np.zeros_like(ir)  # v1 adds straight into the tail, in the same order, so locks hold
     for k in range(8):
         d = int((predelay + rng.uniform(0.005, 0.07)) * SR)
-        ir[d, rng.integers(2)] += rng.uniform(0.3, 0.8) * (-1) ** k
+        er[d, rng.integers(2)] += rng.uniform(0.3, 0.8) * (-1) ** k
+    if v >= 2:  # v2: early reflections darkened like the tail (v1 left them flat to 22 kHz, even in the dark room)
+        ir += eq(er, lp=1200 + 6000 * bright)
     pd = int(predelay * SR)
     ir = np.concatenate([np.zeros((pd, 2)), ir])[:n]
     fade = np.linspace(1, 0, int(0.2 * SR)) ** 2
     ir[-len(fade):] *= fade[:, None]
-    return ir / np.sqrt((ir ** 2).sum(axis=0).mean())
+    ir = ir / np.sqrt((ir ** 2).sum(axis=0).mean())
+    if v >= 2:  # v2: energy grows with the room's length, so a short dark room is not louder than the hall (v1: equal)
+        ir *= np.sqrt(seconds / 3.5)
+    return ir
 
 
 def convolve_reverb(x, ir):
     return np.stack([fftconvolve(x[:, c], ir[:, c])[: len(x)] for c in range(2)], axis=1)
 
 
-def glue(x, thresh_db=-14, ratio=2.0, attack=0.02, release=0.3):
+def glue(x, thresh_db=-14, ratio=2.0, attack=0.02, release=0.3, hop_fix=None):
     """Very gentle RMS bus compressor, block-based, so the whole mix breathes
     together without any one layer punching through."""
     blk = 1024
@@ -240,7 +303,11 @@ def glue(x, thresh_db=-14, ratio=2.0, attack=0.02, release=0.3):
     gr_db = -over * (1 - 1 / ratio)
     # smooth gain reduction (attack/release one-pole)
     g = np.empty(n)
-    a_c, r_c = np.exp(-1 / (attack * SR)), np.exp(-1 / (release * SR))
+    # v1 stepped per-sample coefficients once per 64-sample hop, so attack and release ran 64x slow (1.28 s, 19.2 s);
+    # hop_fix=True (water-year v2, 2026-11-28) uses the hop length; the default keeps every locked render as it was
+    hop_fix = (ENGINE == "v2") if hop_fix is None else hop_fix
+    k = 64 if hop_fix else 1
+    a_c, r_c = np.exp(-k / (attack * SR)), np.exp(-k / (release * SR))
     cur = 0.0
     for i in range(0, n, 64):  # control-rate smoothing, 64-sample hops
         tgt = gr_db[i]
@@ -250,7 +317,8 @@ def glue(x, thresh_db=-14, ratio=2.0, attack=0.02, release=0.3):
     return x * (10 ** (g / 20))[:, None]
 
 
-def master(buses, irs, out_wav, stems_dir=None, ir_env=None, wet_gain=0.35, free_buses=False, stems_dtype=np.float64):
+def master(buses, irs, out_wav, stems_dir=None, ir_env=None, wet_gain=0.35, free_buses=False, stems_dtype=np.float64,
+           ir_xfade=None, glue_fix=None):
     """ir_env: optional {ir_name: per-sample 0..1 envelope}. Every bus send
     goes to EVERY reverb, and the envelopes crossfade between them - e.g.
     'open' hall vs 'snow' (dark, short) following snow on the ground."""
@@ -271,11 +339,14 @@ def master(buses, irs, out_wav, stems_dir=None, ir_env=None, wet_gain=0.35, free
             Path(stems_dir).mkdir(parents=True, exist_ok=True)
             sf.write(Path(stems_dir) / f"{b.name}.flac", (y / 4).astype(np.float32), SR)
     send_sum = eq(send_sum, hp=180)
+    ir_xfade = ir_xfade or ("power" if ENGINE == "v2" else "linear")
     wet = np.zeros((n, 2))
     for k, ir in irs.items():
         env = ir_env[k][:, None] if ir_env else 1.0 / len(irs)
+        if ir_xfade == "power" and ir_env:  # v2: equal power for uncorrelated reverbs (linear dips 3 dB mid-fade)
+            env = np.sqrt(np.clip(env, 0, 1))
         wet += convolve_reverb(send_sum, ir) * env * wet_gain
-    mix = glue(dry + wet)
+    mix = glue(dry + wet, hop_fix=glue_fix)
     mix = mix / (np.abs(mix).max() + 1e-9) * 0.89
     f = int(3 * SR)
     mix[:f] *= np.linspace(0, 1, f)[:, None]
@@ -313,11 +384,47 @@ def vsco_kit():
     }
 
 
-def sustain(ins, midi, vel, dur, rng, seg=4.5, xf=1.2, release=1.5):
+def sustain(ins, midi, vel, dur, rng, seg=4.5, xf=1.2, release=1.5, xfade=None, attack=0.0):
     """Hold a sampled note longer than its recording by re-articulating
     overlapping takes with crossfades (string sections do exactly this in
     real life - players change bow at different times). Moved here from
-    seasonal.py on 2026-09-27."""
+    seasonal.py on 2026-09-27.
+
+    xfade="v1" (default, every locked render): the old take fades out only after the new one has faded in, so both
+    play at full level for xf seconds every seg seconds (a swell; found 2026-11-28). xfade="power" (water-year v2):
+    each take fades out over the same xf seconds the next fades in, on equal-power curves. attack > 0 fades the
+    first take in over that many seconds (softens the bow attack on an entry); power mode only."""
+    xfade = xfade or ("power" if ENGINE == "v2" else "v1")
+    if xfade != "power":
+        return _sustain_v1(ins, midi, vel, dur, rng, seg, xf, release)
+    n = int((dur + release) * SR)
+    out = np.zeros((n, 2), dtype=np.float32)
+    f = int(xf * SR)
+    t, first = 0.0, True
+    while t < dur:
+        last = t + seg >= dur
+        piece = ins.note(midi, vel, dur=min(seg, dur - t) + (0 if last else xf), release=0.02, rng=rng).copy()
+        if first and attack > 0:
+            fa = min(len(piece), int(attack * SR))
+            piece[:fa] *= np.sin(np.linspace(0, np.pi / 2, fa))[:, None]
+        if not first:
+            fi = min(len(piece), f)
+            piece[:fi] *= np.sin(np.linspace(0, np.pi / 2, fi))[:, None]
+        if not last:
+            fo = min(len(piece), f)
+            piece[-fo:] *= np.cos(np.linspace(0, np.pi / 2, fo))[:, None]
+        a = int(t * SR)
+        piece = piece[: n - a]
+        out[a:a + len(piece)] += piece
+        t += seg
+        first = False
+    r = int(release * SR)
+    out[-r:] *= np.linspace(1, 0, r)[:, None] ** 2
+    return out
+
+
+def _sustain_v1(ins, midi, vel, dur, rng, seg=4.5, xf=1.2, release=1.5):
+    """sustain() as locked through 2026-11-27 (see sustain's docstring for its overlap)."""
     n = int((dur + release) * SR)
     out = np.zeros((n, 2), dtype=np.float32)
     t = 0.0

@@ -12,7 +12,7 @@ details: >-
   from solar geometry, not measured (D). Air, sea and ice are read at one cell per voice.
 origin: ../../../scripts/export_mapping.py
 version:
-  number: 0.1.0
+  number: 0.2.0
 tables:
 - name: voices
   label: The thirteen voices

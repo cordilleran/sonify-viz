@@ -14,7 +14,7 @@ One hydrologic year in two southern British Columbia watersheds, on recorded aco
 
 ## Granby River, water year 2024 {#granby-wy2024}
 
-**v1.0** · WY2024 (water year, 2023-10-01 to 2024-09-30) · [listen](listen.qmd?piece=granby_wy2024)
+**v2.0** · WY2024 (water year, 2023-10-01 to 2024-09-30) · [listen](listen.qmd?piece=granby_wy2024)
 
 *What does a warm El Niño winter sound like on a small mountain river: a year that never fully committed to winter, with broken ice and an early, small freshet?*
 
@@ -34,12 +34,12 @@ One hydrologic year in two southern British Columbia watersheds, on recorded aco
 | Granby River flow | Piano gets denser as flow rises; contrabass holds the root, cello adds a 5th at high flow. | <span class="src R">R</span> |
 | Flow vs. 15-yr normal | Sets the harmony's brightness: below normal leans one mode darker, above normal one brighter. | <span class="src D">D</span> |
 | Burrell Creek flow | Hand drums: tumba, conga, shaker, and a 3-3-2 log-drum figure at the peak. | <span class="src R">R</span> |
-| Ice conditions (WSC flag) | Freeze: falling glockenspiel + bowed cymbal. Frozen: crackle and descending singing-ice chirps. Breakup: cymbal swell and rising harp. | <span class="src R">R</span> |
-| Air temperature, Billings | Colder days make the ice crackle denser; also brightens the harmony across the season. | <span class="src R">R</span> |
+| Ice conditions (WSC flag) | Freeze: a glass ping, with two soft glockenspiel notes when the freeze lasts. Frozen: soft tuned ice ticks, and on the coldest days a slow, low singing-ice glide. Breakup: a low drop and a rising harp. | <span class="src R">R</span> |
+| Air temperature, Billings | Colder days make the ice ticks denser; also brightens the harmony across the season. | <span class="src R">R</span> |
 | Rain | Each rainy day scatters harp notes from the current chord. | <span class="src R">R</span> |
 | Snowfall | Snowfall scatters soft glockenspiel notes, high up. | <span class="src R">R</span> |
 | Snow on ground | Deep snow swaps the reverb to a dark, short room: snow absorbs sound. | <span class="src R">R</span> |
-| Plant productivity (MODIS GPP) | Violins swell with photosynthesis. | <span class="src R">R</span> |
+| Plant productivity (MODIS GPP) | Violins swell with photosynthesis, day by day, with a cello an octave below. | <span class="src R">R</span> |
 | Redband trout spawning | A short rising flute figure. Timing is modelled from temperature and season. | <span class="src S">S</span> |
 | Mountain whitefish spawning | A falling cello pizzicato figure. Timing is modelled. | <span class="src S">S</span> |
 | Day length | With temperature, sets how bright the mode is. | <span class="src D">D</span> |
@@ -59,7 +59,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - The ice record is WSC's "Ice Conditions" data flag, which marks when ice affected the gauge, not an observation of the whole river.
 - Plant productivity is the mean of a 2.3 km block and mixes land covers.
 
-**Reproduce.** `python scripts/pilot_granby_wy2024.py` · seed 2024 · locked 2026-09-27 · SHA-256 of the MP3 on this site `d047773665713d75…` · check it with `python scripts/renders.py verify granby-wy2024`
+**Reproduce.** `SONIFY_ENGINE=v2 python scripts/pilot_granby_wy2024.py --variant v2` · seed 2024 · locked 2026-11-28 · SHA-256 of the MP3 on this site `882c75750b6d78a3…` · check it with `python scripts/renders.py verify granby-wy2024`
 
 **Credits.** Graham Watt, the question, the rivers and records, listening and direction; Claude Code (Anthropic's AI coding agent), music theory, mapping and all of the code; Instruments, VSCO 2 Community Edition (Versilian Studios, CC0); birds from Wikimedia Commons (see samples_manifest.csv).
 
@@ -67,11 +67,13 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
+- v2.0 (2026-11-28): Redesigned after Graham's listen: soft tuned ice ticks and, on the coldest days, a slow, low singing-ice glide replace the crackle and chirps; a glass ping at freeze and a low drop at breakup, scaled by how long the ice lasts; whole bird phrases; daily envelopes in place of two-bar steps, with a cello an octave under the violins. Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. Mastered to -16 LUFS.
+- master 1.1, audio v1.0 (2026-11-28): Mastered to -16 LUFS (with the other tracks), true peak under -1.5 dBTP: a gain, and a true-peak limiter on the loudest attacks; the music is unchanged. Before, the MP3 was a plain encode at -20.7 LUFS.
 - v1.0 (2026-09-25): First published version.
 
 ## Okanagan, water year 2024 {#okanagan-wy2024}
 
-**v1.0** · WY2024 (water year, 2023-10-01 to 2024-09-30) · [listen](listen.qmd?piece=okanagan_wy2024)
+**v2.0** · WY2024 (water year, 2023-10-01 to 2024-09-30) · [listen](listen.qmd?piece=okanagan_wy2024)
 
 *What does it sound like when a drought year on a regulated lake is also the biggest sockeye return in a decade?*
 
@@ -95,13 +97,13 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 | Outflow at Penticton dam | Piano density follows the release. When the dam holds the flow flat, the piano plays strictly, with no variation. | <span class="src R">R</span> |
 | Okanagan River near Oliver | Soft log drums, conga and shaker. | <span class="src R">R</span> |
 | Sockeye passing Wells Dam | Marimba runs climb the chord; more fish means more notes, and the runs start higher as the season goes. | <span class="src R">R</span> |
-| Water temperature at Wells | Above 18 C a violin holds a high note: thermal stress for migrating sockeye. | <span class="src R">R</span> |
+| Water temperature at Wells | Above 18 C two violins rub, low and dark, and follow the water temperature day by day: thermal stress for migrating sockeye. | <span class="src R">R</span> |
 | Sockeye spawning near Oliver | Low, falling cello pizzicato around mid-October, scaled by run size. Timing is modelled. | <span class="src S">S</span> |
-| Air temperature, Summerland | Below -8 C: frost crackle. | <span class="src R">R</span> |
+| Air temperature, Summerland | Below -6 C a bowed-glass tone, Superior's ice voice, holds through each cold spell and grows with the cold. | <span class="src R">R</span> |
 | Rain | Harp notes from the current chord. Rain vs. snow is split by temperature. | <span class="src D">D</span> |
 | Snow | Soft, high glockenspiel. | <span class="src D">D</span> |
 | Humidity (daily min) | Humid days get a long hall reverb; dry days a short, bright room. | <span class="src R">R</span> |
-| Plant productivity (MODIS GPP) | Violins swell with photosynthesis. | <span class="src R">R</span> |
+| Plant productivity (MODIS GPP) | Violins swell with photosynthesis, day by day, with a cello an octave below; the pad breathes with day length. | <span class="src R">R</span> |
 
 Every step from record to sound, with its bounds: [the mapping dictionary](dictionary/okanagan-wy2024-mapping.html) (tables in `tracks/mapping/okanagan-wy2024/`).
 
@@ -118,12 +120,14 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - Summerland's separate rain and snow values are missing on most days, so rain and snow are split from total precipitation by temperature (derived).
 - Lake level is measured from the gauge's local datum, not sea level.
 
-**Reproduce.** `python scripts/pilot_okanagan_wy2024.py` · seed 1997 · locked 2026-09-27 · SHA-256 of the MP3 on this site `f2c2e997c5c33d64…` · check it with `python scripts/renders.py verify okanagan-wy2024`
+**Reproduce.** `SONIFY_ENGINE=v2 python scripts/pilot_okanagan_wy2024.py --variant v2` · seed 1997 · locked 2026-11-28 · SHA-256 of the MP3 on this site `d7127972c2b35e2d…` · check it with `python scripts/renders.py verify okanagan-wy2024`
 
 **Credits.** Graham Watt, the question, the rivers and records, listening and direction; Claude Code (Anthropic's AI coding agent), music theory, mapping and all of the code; Instruments, VSCO 2 Community Edition (Versilian Studios, CC0); birds from Wikimedia Commons (see samples_manifest.csv).
 
 **Changelog.**
 
+- v2.0 (2026-11-28): Redesigned after Graham's listen: frost becomes a bowed-glass tone, Superior Ice Year's ice voice, through each cold spell; heat becomes two violins rubbing low and dark, following the water temperature day by day; longer, whole bird phrases; daily envelopes with a cello an octave under the violins, and a pad that breathes with day length. Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. Mastered to -18 LUFS.
+- master 1.1, audio v1.0 (2026-11-28): Mastered to -18 LUFS (2 dB under the other tracks, to keep the lake's range), true peak under -1.5 dBTP: a gain, and a true-peak limiter on the loudest attacks; the music is unchanged. Before, the MP3 was a plain encode at -23.6 LUFS.
 - v1.0 (2026-09-25): First published version.
 
 # Climate Pair
@@ -132,7 +136,7 @@ Sixty-eight years of the global climate record, one year per bar, heard from the
 
 ## Climate Pair: Pacific {#climate-pair-pacific}
 
-**v2.0** · 1958-2025 (calendar years, 1958-01-01 to 2025-12-31) · [listen](climate.qmd?piece=pacific)
+**v2.1** · 1958-2025 (calendar years, 1958-01-01 to 2025-12-31) · [listen](climate.qmd?piece=pacific)
 
 *Can seventy years of a warming planet be heard as one rising form, with the ocean's own cycles and storms moving through it?*
 
@@ -176,18 +180,19 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - The ocean phases are 3-year means, so their turns sound about two years late.
 - The volcanic cooling shape, the ENSO-to-chord table and every loudness curve are interpretive choices, not measurements.
 
-**Reproduce.** `python scripts/climate_pair.py pacific` · seeds 1958, 99 · locked 2026-09-27 · SHA-256 of the MP3 on this site `314128ee9c53d2ad…` · check it with `python scripts/renders.py verify climate-pair-pacific`
+**Reproduce.** `SONIFY_ENGINE=v2 python scripts/climate_pair.py pacific` · seeds 1958, 99 · locked 2026-11-28 · SHA-256 of the MP3 on this site `ea0ea954867d8691…` · check it with `python scripts/renders.py verify climate-pair-pacific`
 
 **Credits.** Graham Watt, the brief (CO₂, SST, ENSO, PDO and storms; rising, moody without being overly dark), the choice of records, listening and direction; Claude Code (Anthropic's AI coding agent), music theory, mapping and all of the code; Instruments, VSCO 2 Community Edition (Versilian Studios, CC0), plus synthesizers.
 
 **Changelog.**
 
+- v2.1 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged. The compressor change narrows the loudness range a little (7.0 to 5.6 LU).
 - v2.0 (2026-09-25): First published version. The Kettle River replaced the Granby as the valley link (the Granby record has a 1958-66 gap); West Pacific typhoons (IBTrACS) and ocean heat content (IAP) were added; storm levels rebalanced so the rise is heard.
 - v1.0 (2026-09-25): First render, not published.
 
 ## Climate Pair: Atlantic {#climate-pair-atlantic}
 
-**v2.0** · 1958-2025 (calendar years, 1958-01-01 to 2025-12-31) · [listen](climate.qmd?piece=atlantic)
+**v2.1** · 1958-2025 (calendar years, 1958-01-01 to 2025-12-31) · [listen](climate.qmd?piece=atlantic)
 
 *Can seventy years of a warming planet be heard as one rising form, with the ocean's own cycles and storms moving through it?*
 
@@ -232,12 +237,13 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - The ocean phases are 3-year means, so their turns sound about two years late.
 - The volcanic cooling shape, the ENSO-to-chord table and every loudness curve are interpretive choices, not measurements.
 
-**Reproduce.** `python scripts/climate_pair.py atlantic` · seeds 1492, 99 · locked 2026-09-27 · SHA-256 of the MP3 on this site `f5eff1acdd7babad…` · check it with `python scripts/renders.py verify climate-pair-atlantic`
+**Reproduce.** `SONIFY_ENGINE=v2 python scripts/climate_pair.py atlantic` · seeds 1492, 99 · locked 2026-11-28 · SHA-256 of the MP3 on this site `8d51c883a5632b50…` · check it with `python scripts/renders.py verify climate-pair-atlantic`
 
 **Credits.** Graham Watt, the brief for the pair (CO₂, SST, ENSO, PDO and storms; rising, moody without being overly dark), the choice of records, listening and direction; Claude Code (Anthropic's AI coding agent), music theory, mapping and all of the code; Instruments, VSCO 2 Community Edition (Versilian Studios, CC0), plus synthesizers.
 
 **Changelog.**
 
+- v2.1 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged. The compressor change narrows the loudness range a little (5.7 to 4.4 LU).
 - v2.0 (2026-09-25): First published version. Ocean heat content (IAP) and Arctic sea ice (NSIDC) were added; storm levels rebalanced so the rise is heard.
 - v1.0 (2026-09-25): First render, not published.
 
@@ -247,7 +253,7 @@ Thirteen voices on the 100th meridian west, pole to pole, singing one year of da
 
 ## Meridian Chorus, light, air, sea and ice {#meridian-layer2-wide-long}
 
-**v0.1** · 2023-24 (solstice to solstice, 2023-12-22 to 2024-12-21) · [listen](meridian.qmd?piece=meridian_ds2023__layer2-wide-long)
+**v0.2** · 2023-24 (solstice to solstice, 2023-12-22 to 2024-12-21) · [listen](meridian.qmd?piece=meridian_ds2023__layer2-wide-long)
 
 *What does one year sound like along a single line of longitude, from pole to pole, when daylight, air, sea and ice each have a voice?*
 
@@ -280,7 +286,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - Each breath plays the mean over its block of days.
 - The ear hears the season's shape, not the value at any one parallel.
 
-**Reproduce.** `python scripts/meridian.py --variant layer2-wide-long` · seed 2023 · locked 2026-09-28 · SHA-256 of the MP3 on this site `4cddbaa4110b7f0f…` · check it with `python scripts/renders.py verify meridian-chorus-layer2:wide-long`
+**Reproduce.** `SONIFY_ENGINE=v2 python scripts/meridian.py --variant layer2-wide-long` · seed 2023 · locked 2026-11-28 · SHA-256 of the MP3 on this site `d0e8de47b20235cf…` · check it with `python scripts/renders.py verify meridian-chorus-layer2:wide-long`
 
 **Credits.** Graham Watt, the question, the meridian, listening and direction; Claude Code (Anthropic's AI coding agent), mapping, sound design and all of the code; Instruments, VSCO 2 Community Edition (Versilian Studios, CC0); the sung voices are synthesized.
 
@@ -288,11 +294,12 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
+- v0.2 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
 - v0.1 (2026-09-28): First published version (layer 2.1: sea on its own floor, by hemisphere).
 
 ## Meridian Chorus, daylight {#meridian-daylight}
 
-**v0.2** · 2023-24 (solstice to solstice, 2023-12-22 to 2024-12-21) · [listen](meridian.qmd?piece=meridian_ds2023)
+**v0.3** · 2023-24 (solstice to solstice, 2023-12-22 to 2024-12-21) · [listen](meridian.qmd?piece=meridian_ds2023)
 
 *What does a year of daylight sound like along one meridian, when every voice's note lasts as long as its day?*
 
@@ -320,7 +327,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - Everything is computed from solar geometry; nothing is measured.
 - Refraction is a standard constant; local horizons and weather are ignored.
 
-**Reproduce.** `python scripts/meridian.py` · seed 2023 · locked 2026-09-28 · SHA-256 of the MP3 on this site `1431374a3ae741e3…` · check it with `python scripts/renders.py verify meridian-chorus-daylight`
+**Reproduce.** `SONIFY_ENGINE=v2 python scripts/meridian.py` · seed 2023 · locked 2026-11-28 · SHA-256 of the MP3 on this site `de4470912e88b286…` · check it with `python scripts/renders.py verify meridian-chorus-daylight`
 
 **Credits.** Graham Watt, the question, the meridian, listening and direction; Claude Code (Anthropic's AI coding agent), mapping, sound design and all of the code; Instruments, VSCO 2 Community Edition (Versilian Studios, CC0); the sung voices are synthesized.
 
@@ -328,6 +335,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
+- v0.3 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
 - v0.2 (2026-09-27): After a blind two-model review: an even daytime level at every latitude, the pentatonic chord restored, the poles' breathing fixed. Re-locked 2026-09-28 with unchanged audio.
 - v0.1 (2026-09-27): First render.
 
@@ -337,7 +345,7 @@ One winter of ice on Lake Superior, 2025-26, heard region by region from west to
 
 ## Superior Ice Year {#superior-ice}
 
-**v1.0** · 2025-26 (ice season, 2025-11-01 to 2026-06-15) · [listen](superior-ice.qmd?piece=icecover_sup2526__v1)
+**v1.1** · 2025-26 (ice season, 2025-11-01 to 2026-06-15) · [listen](superior-ice.qmd?piece=icecover_sup2526__v1)
 
 *How does one winter of ice move across Lake Superior, region by region, and how does it compare with the lake's recent ordinary year?*
 
@@ -384,7 +392,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - Freeze and breakup events are derived with fixed thresholds (4 points a day, 3 days apart).
 - The ear does not read the map (a listening probe agreed); the page's picture carries space.
 
-**Reproduce.** `python scripts/icecover.py --variant v1` · seed 2026 · locked 2026-09-29 · SHA-256 of the MP3 on this site `837c4a520d286b39…` · check it with `python scripts/renders.py verify icecover-superior-ice:v1`
+**Reproduce.** `SONIFY_ENGINE=v2 python scripts/icecover.py --variant v1` · seed 2026 · locked 2026-11-28 · SHA-256 of the MP3 on this site `4cb7cbe36b5f08dd…` · check it with `python scripts/renders.py verify icecover-superior-ice:v1`
 
 **Credits.** Graham Watt, the question, the lake, listening, and every design choice on the A/B bench; Claude Code (Anthropic's AI coding agent), mapping, sound design and all of the code; Loon and goose recordings, Jonathon Jongsma (CC BY-SA 3.0, Wikimedia Commons); instruments, VSCO 2 Community Edition (CC0).
 
@@ -392,6 +400,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
+- v1.1 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
 - page 1.1, audio v1.0 (2026-09-29): The picture only; the audio is unchanged. The map becomes one Blender render per day under toggleable overlays, with the data as measured behind a line you drag.
 - v1.0 (2026-09-29): The long version as the main track, with the ghost and its coda, a deep-water hum, distance-modelled crackles, staggered events and the pitch-loudness tilt, chosen by GW on an A/B bench. Fixes a v0.2 bug in the ghost's pitch (summed at too low a precision, it stepped between wrong notes, mostly about 2.5 semitones sharp).
 - v0.2 (2026-09-28): After a first listen: fewer, more distant birds; quieter, wetter events; a softer ghost.
@@ -399,7 +408,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 ## Superior Ice Year, shorter {#superior-ice-short}
 
-**v0.2** · 2025-26 (ice season, 2025-11-01 to 2026-06-15) · [listen](superior-ice.qmd?piece=icecover_sup2526)
+**v0.3** · 2025-26 (ice season, 2025-11-01 to 2026-06-15) · [listen](superior-ice.qmd?piece=icecover_sup2526)
 
 *The same winter of ice on Lake Superior, at 1.5 seconds per day, for a shorter listen.*
 
@@ -424,7 +433,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - As Superior Ice Year.
 - This is the v0.2 render; the v1.0 changes are in the main track only.
 
-**Reproduce.** `python scripts/icecover.py` · seed 2026 · locked 2026-09-28 · SHA-256 of the MP3 on this site `d1a4ca0ae26d7641…` · check it with `python scripts/renders.py verify icecover-superior-ice`
+**Reproduce.** `SONIFY_ENGINE=v2 python scripts/icecover.py` · seed 2026 · locked 2026-11-28 · SHA-256 of the MP3 on this site `0aa7d3acaf17ac89…` · check it with `python scripts/renders.py verify icecover-superior-ice`
 
 **Credits.** Graham Watt, the question, the lake and listening; Claude Code (Anthropic's AI coding agent), mapping, sound design and all of the code; Loon and goose recordings, Jonathon Jongsma (CC BY-SA 3.0, Wikimedia Commons); instruments, VSCO 2 Community Edition (CC0).
 
@@ -432,6 +441,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
+- v0.3 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
 - v0.2 (2026-09-28): After a first listen: fewer, more distant birds; quieter, wetter events.
 - v0.1 (2026-09-28): First render.
 
@@ -441,7 +451,7 @@ Four very different water years of interior British Columbia, each a drum voice,
 
 ## Interior Flow, B-side {#regimes-bside}
 
-**v1.0** · WY1988, 1995, 2012, 2018 (four exemplar water years drawn from 1987 to 2018 (not contiguous), 1987-10-01 to 2018-09-30) · [listen](regimes.qmd?piece=bside_regimes)
+**v1.1** · WY1988, 1995, 2012, 2018 (four exemplar water years drawn from 1987 to 2018 (not contiguous), 1987-10-01 to 2018-09-30) · [listen](regimes.qmd?piece=bside_regimes)
 
 *What do four very different water years of interior British Columbia sound like when each one is a drum voice, entering one at a time over the same year of snow, melt and warmth?*
 
@@ -482,12 +492,13 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - Claude Code cannot hear; levels were set by measurement (active level against the mix) and Graham has listened. Whose land the catchments are on is not yet mapped; the territory note is pending.
 - The scripts that derive data/regimes/weekly.json from the Borealis files and the BEC map are not yet in this repository; the weekly table itself is.
 
-**Reproduce.** `python scripts/regimes_bside.py` · seed 124 · locked 2026-09-30 · SHA-256 of the MP3 on this site `26d46a6c69e95eb3…` · check it with `python scripts/renders.py verify regimes-bside`
+**Reproduce.** `SONIFY_ENGINE=v2 python scripts/regimes_bside.py` · seed 124 · locked 2026-11-28 · SHA-256 of the MP3 on this site `568b6ddf2b88df0a…` · check it with `python scripts/renders.py verify regimes-bside`
 
 **Credits.** Graham Watt, the question, the region and direction; Claude Code (Anthropic's AI coding agent), mapping, sound design and all of the code; Data, Borealis (Kovacek, CC BY-SA 4.0); instruments, VSCO 2 Community Edition (CC0).
 
 **Changelog.**
 
+- v1.1 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
 - v1.0 (2026-09-30): First published render.
 
 # Arctic Round
@@ -496,7 +507,7 @@ Forty-eight years of Arctic sea ice, one ice year per bar, as a set of pieces on
 
 ## The Wheel (Arctic Round) {#arctic-wheel}
 
-**v1.0** · Ice years 1979 to 2026 (48 ice years, each from 1 October to 30 September, one bar each, 1978-10-01 to 2026-09-30) · [listen](arctic-round.qmd?piece=arctic_bside_v2)
+**v1.1** · Ice years 1979 to 2026 (48 ice years, each from 1 October to 30 September, one bar each, 1978-10-01 to 2026-09-30) · [listen](arctic-round.qmd?piece=arctic_bside_v2)
 
 *If eight organ notes turn in the same order at the same pace for 48 years, and the Arctic sea ice decides each week how many of them can sound, what does the loss of the ice sound like?*
 
@@ -538,12 +549,13 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - Claude Code cannot hear; levels were set by measurement and Graham has listened.
 - The engine's data file (which holds the PIOMAS series) is not in this repository; `fetch_arctic.py` rebuilds it, so the lock's data hash can only be checked after that step.
 
-**Reproduce.** `python scripts/arctic_bside.py --set organ_gain=6.5 --set bass_gain=1.1 --set name=arctic_bside_v2` · seed 2026 · locked 2026-10-10 · SHA-256 of the MP3 on this site `db431d72105f462f…` · check it with `python scripts/renders.py verify arctic-wheel`
+**Reproduce.** `SONIFY_ENGINE=v2 python scripts/arctic_bside.py --set organ_gain=6.5 --set bass_gain=1.1 --set name=arctic_bside_v2` · seed 2026 · locked 2026-11-28 · SHA-256 of the MP3 on this site `5a6dbaadfe70eccc…` · check it with `python scripts/renders.py verify arctic-wheel`
 
 **Credits.** Graham Watt, the question, the form (a minimalist round) and direction; Claude Code (Anthropic's AI coding agent), mapping, sound design and all of the code; Data, NSIDC Sea Ice Index v4 and PIOMAS v2.1; instruments, VSCO 2 Community Edition (CC0).
 
 **Changelog.**
 
+- v1.1 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
 - page 1.1, audio v1.0 (2026-10-31): Page update, music unchanged: the player moves while the map loads, load progress shows, and the notes fold.
 - v1.0 (2026-10-10): First published render (take 3).
 
@@ -553,7 +565,7 @@ A 15-day weather forecast for Godbout, Quebec, one bar for every six hours, play
 
 ## Godbout Outlook {#godbout-village}
 
-**v1.0** · 16 to 31 October 2026 (a 15-day forecast, 61 steps of six hours, one bar each, 2026-10-16 to 2026-10-31) · [listen](godbout.qmd?piece=godbout_village_v1_2)
+**v1.1** · 16 to 31 October 2026 (a 15-day forecast, 61 steps of six hours, one bar each, 2026-10-16 to 2026-10-31) · [listen](godbout.qmd?piece=godbout_village_v1_2)
 
 *What does a 15-day weather outlook sound like when every six hours of the model run is one bar of a groove, with a storm at each end, snow at one and rain at the other?*
 
@@ -603,12 +615,13 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - The values come from ECMWF's open data; the saved point series is in data/meteogram/ and the extraction script is scripts/fetch_aifs_open.py.
 - Claude Code cannot hear; levels were set by measurement and Graham has listened.
 
-**Reproduce.** `python scripts/meteogram_groove.py data/meteogram/aifs_godbout_village_ecmwf_20261016.json groove-v1-2-village` · seed 1016 · locked 2026-10-17 · SHA-256 of the MP3 on this site `cf8a123a0ac77f81…` · check it with `python scripts/renders.py verify godbout-village`
+**Reproduce.** `SONIFY_ENGINE=v2 python scripts/meteogram_groove.py data/meteogram/aifs_godbout_village_ecmwf_20261016.json groove-v1-2-village --bars 61 --kit-db -6 --crash-db -6 --master-lufs -16` · seed 1016 · locked 2026-11-28 · SHA-256 of the MP3 on this site `bd211081191176ec…` · check it with `python scripts/renders.py verify godbout-village`
 
 **Credits.** Graham Watt, the place, the genre, the question and direction; Claude Code (Anthropic's AI coding agent), mapping, sound design and all of the code; Data, ECMWF AIFS open data (CC BY 4.0); banner, GEBCO 2025; instruments, VSCO 2 Community Edition and Karoryfer Samples Big Rusty Drums, War Tuba and Bear Sax (CC0).
 
 **Changelog.**
 
+- v1.1 (2026-11-28): The drum kit and crash 6 dB lower, mastered to -16 LUFS (it was -18.6), with the engine fixes from the water-year v2 review.
 - v1.0 (2026-10-17): First published render of the Godbout take (groove v1.2: the lead-in, the wrap-out, the Bear Sax, the daylight-curve pulse and the night hand drums), from the 16 October 12 UTC run read at the village.
 
 # 2424/461

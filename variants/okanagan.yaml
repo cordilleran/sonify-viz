@@ -1,0 +1,17 @@
+# Named variants of the Okanagan piece (scripts/pilot_okanagan_wy2024.py), for listening A/Bs and version history.
+# Render one with
+#   python scripts/pilot_okanagan_wy2024.py --variant NAME
+# Keys are the piece's DEFAULTS; anything else is refused. See scripts/variants.py.
+
+v2:
+  note: "Water-year v2 candidate (2026-11-28, redesign-wy-v2): frost as Superior's bowed-glass tone instead of clicks (GW's pick D, 11-28), heat as a low, dark violin rub that follows the water temperature day by day, whole, longer bird phrases with a place per species (the cranes keep their body), daily envelopes instead of two-bar steps (a cello under the pad), the engine fixes, the event layers out of 2-5 kHz, a pad that breathes with day length, and a strictly mechanical piano while the dam holds the flow."
+  engine: v2
+  smooth: v2
+  mix: v2
+  frost: glass
+  heat: dyad
+  birds: v2
+  pad_breath: true
+  dam_strict: v2
+  bird_long: true
+  pad_thick: true

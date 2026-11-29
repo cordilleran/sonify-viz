@@ -17,7 +17,7 @@ details: >-
   from eight anchor points, not basins.
 origin: ../../../scripts/export_mapping.py
 version:
-  number: 1.0.0
+  number: 1.1.0
 tables:
 - name: regions
   label: The eight voices

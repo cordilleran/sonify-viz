@@ -13,7 +13,7 @@ details: Copied by scripts/export_mapping.py from the score JSON of the locked r
   the sub's note is a fixed calendar plan.
 origin: ../../../scripts/export_mapping.py
 version:
-  number: 1.0.0
+  number: 1.1.0
 tables:
 - name: voices
   label: The four year voices
