@@ -40,7 +40,7 @@ export function mount(root, opts) {
   if (!tracks.length) throw new Error("sonify player: no tracks");
   const listeners = {};
   const emit = (ev, d) => (listeners[ev] || []).forEach((f) => f(d));
-  let cur = tracks[0], raf = 0, dragging = false, fromAt = null;   // fromAt: a ?t= start not yet played
+  let cur = tracks[0], raf = 0, dragging = false, fromAt = null, pendingAt = null;   // pendingAt: a seek waiting for metadata   // fromAt: a ?t= start not yet played
   const S = { play: "Play", pause: "Pause", playFrom: "Play from", position: "Position", version: "Version", next: "Next", player: "Player", sep: ": " };
   Object.assign(S, opts.strings || {});
 
@@ -85,6 +85,16 @@ export function mount(root, opts) {
   function valueText(t, d) {
     return opts.valueText ? opts.valueText(t, d) : `${spoken(t)} of ${spoken(d)}`;
   }
+  function seekTo(t) {   // a seek that also works before anything has loaded (preload "none"): it loads metadata, then seeks
+    if (audio.readyState > 0) { audio.currentTime = t; label(); return; }
+    const first = pendingAt == null;   // a drag sends many inputs: load once, seek to the last
+    pendingAt = t;
+    emit("seek", t);
+    if (!first) return;
+    if (audio.preload === "none") audio.preload = "metadata";
+    audio.addEventListener("loadedmetadata", () => { if (pendingAt != null) { audio.currentTime = pendingAt; pendingAt = null; label(); } }, { once: true });
+    audio.load();
+  }
   function seekWhenReady(at) {   // a new src has no metadata yet; setting currentTime then is ignored by some browsers
     if (!at) return;
     if (audio.readyState > 0) audio.currentTime = at;
@@ -114,6 +124,7 @@ export function mount(root, opts) {
   function load(id, { at = 0, autoplay = false } = {}) {
     const t = tracks.find((x) => x.id === id) || tracks[0];
     cur = t;
+    pendingAt = null;
     if (fromAt != null && audio.paused) play.textContent = S.play;   // a ?t= offer belongs to the track it was made for
     fromAt = null;
     setSrc(t.src, t.preload);
@@ -157,7 +168,7 @@ export function mount(root, opts) {
   });
   scrub.addEventListener("pointerdown", () => { dragging = true; });
   addEventListener("pointerup", () => { dragging = false; });
-  scrub.addEventListener("input", () => { audio.currentTime = +scrub.value; label(); });
+  scrub.addEventListener("input", () => seekTo(+scrub.value));
 
   const typing = (e) => e && e !== scrub && (e.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY)$/.test(e.tagName) ||
     e.getAttribute("role") === "button");
@@ -215,7 +226,7 @@ export function mount(root, opts) {
     load,
     play: () => audio.play(),
     pause: () => audio.pause(),
-    seek: (t) => { audio.currentTime = t; },
+    seek: (t) => seekTo(t),
     on: (ev, fn) => ((listeners[ev] ||= []).push(fn), undefined),
   };
 }
