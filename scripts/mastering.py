@@ -1,5 +1,5 @@
 """
-Master a WAV to a loudness target as an MP3 (remaster v1.1, 2026-11-28; plan site-audit-261127/261127-remaster-v1-1-plan.md).
+Master a WAV to a loudness target as an MP3 (remaster v1.1, 2026-11-28).
 
 A plain gain sets the loudness; a true-peak limiter (alimiter on a 4x oversampled signal) holds the ceiling only where
 the gain would clip. Nothing else touches the mix: no compression, no gain riding (single-pass loudnorm rides the gain
@@ -53,11 +53,11 @@ def master_mp3(wav, mp3, lufs, tp=-1.5, bitrate="160k", sr=44100):
     src = measure(wav)
     ceiling = tp - MP3_MARGIN_DB
     gain = lufs - src["lufs"]
-    for _ in range(3):
+    for i in range(3):
         _encode(wav, mp3, gain, ceiling, sr, bitrate)
         out = measure(mp3)
-        if abs(out["lufs"] - lufs) <= 0.2 and out["tp"] <= tp:
-            break
+        if (abs(out["lufs"] - lufs) <= 0.2 and out["tp"] <= tp) or i == 2:
+            break   # after the third pass the report describes the file as encoded, not a fourth pass never made
         gain += lufs - out["lufs"]
         if out["tp"] > tp:
             ceiling -= out["tp"] - tp + 0.1

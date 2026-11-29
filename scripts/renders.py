@@ -145,6 +145,8 @@ def environment():
 
 
 def parse_env(pairs):
+    if any("=" not in x for x in pairs or []):
+        raise SystemExit("--env takes KEY=VALUE, for example --env SONIFY_ENGINE=v2")
     env = dict(x.split("=", 1) for x in pairs or [])
     bad = set(env) - LOCK_ENV
     if bad:
@@ -222,6 +224,8 @@ def loudness(path):
     """Integrated loudness (LUFS) and true peak (dBTP) of a file, by ffmpeg's ebur128 filter."""
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"],
                        capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"ffmpeg could not measure {path}: {r.stderr.strip().splitlines()[-1:]}")
     lufs = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
     peak = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r.stderr)
     return (float(lufs[-1]) if lufs else None), (float(peak[-1]) if peak else None)

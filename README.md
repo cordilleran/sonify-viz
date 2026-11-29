@@ -31,16 +31,17 @@ A learning workbench for turning environmental data into music and pictures. It 
 | `samples_manifest.csv` | sources and licences for every instrument and bird recording |
 | `tests/` | the engine's and the site's tests (`pytest tests`, about twenty seconds, no samples needed); run on every push, including a check that every file a page loads is listed in `_quarto.yml` |
 | `renders.lock.json` | each track's version, seed and content hashes; `python scripts/renders.py verify` re-renders and compares |
-| `tracks/` | one card per published track (version, changelog, records, mapping, credits) and the album list; rendered into `tracks.qmd` by `scripts/export_cards.py` |
+| `tracks/` | one card per published track (version, changelog, records, mapping, credits), the album list and `songbook.yaml` (the listener's cut, in order); rendered into `tracks.qmd` by `scripts/export_cards.py` |
 | `data/parquet/` | the records as tidy parquet tables, with their data dictionaries (`data-dict.yaml`, [data-dict](https://data-dict.tidyverse.org/) format); the site's build validates the data against them |
 | `meridian/`, `superior-ice/`, `flow-regimes/` | the Meridian Chorus, Superior Ice Year and Flow Regimes pages (one HTML file each, no framework), their data and audio; `meridian.qmd`, `superior-ice.qmd` and `regimes.qmd` frame them in the site |
 | `godbout/` | Godbout Outlook (a 15-day AIFS forecast played as a groove): the page, its audio and banner; `godbout.qmd` frames it in the site; the saved forecast table is `data/meteogram/` |
 | `arctic-bside/` | The Wheel (the first piece in the Arctic Round set): the page, its data and audio, with its own README (sources, per-file terms, how to rebuild); `arctic-round.qmd` frames it in the site |
 | `lightning/` | 2424/461: the page, its data (flashes, reanalysis, map layers, relief tiles) and audio; `lightning.qmd` frames it in the site; credits for every source are on the page |
 | `sound-channel-brewer/` | the Sound Channel Brewer (plain ES modules and Web Audio, no framework), with its own README; `series.json` holds the real series, each with its source and licence line, built by `scripts/build_brewer_series.py` from `data/`; `sound-channel-brewer.qmd` frames it in the site |
-| `shared/` | design tokens shared by the pages |
+| `shared/` | what the pages share: design tokens, the one audio player (`player.js`, `player.css`), the frame bridge between a wrapper page and its piece (`embed.js`, `embed-host.js`) and `cards.json`, generated from the cards |
 | `media/` | short sample clips and videos for announcements (`media/brewer-v4/`: the Sound Channel Brewer's presets and three chosen pairs), rendered from the live page |
 | `variants/`, `remixes/` | named variants of a track, and remixes of published tracks (see `CONTRIBUTING.md`) |
+| `CONSTRAINTS.md` | the quality bar every change to the site is checked against (audio unchanged unless relocked, every link resolves, nothing loaded from another site, no withheld values) |
 
 ## Rebuild
 

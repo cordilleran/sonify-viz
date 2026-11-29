@@ -16,7 +16,7 @@ slow:
   bpm: 60
 
 v2:
-  note: "Water-year v2 candidate (2026-11-28, redesign-wy-v2): soft tuned ice ticks while frozen (GW's pick C, 11-28), a slow, low, soft ping for singing ice, Superior's glass ping at freeze and low drop at breakup, gestures scaled by episode length, whole bird phrases with a place per species, daily envelopes instead of two-bar steps (a cello under the pad), the engine fixes, the event layers out of 2-5 kHz, a thinned bar after each peak loop, and snow cover darkening the upper layers."
+  note: "Water-year v2, published 2026-11-28 as version 2.0: soft tuned ice ticks while frozen (Graham's pick from four, 11-28), a slow, low, soft ping for singing ice, Superior's glass ping at freeze and low drop at breakup, gestures scaled by episode length, whole bird phrases with a place per species, daily envelopes instead of two-bar steps (a cello under the pad), the engine fixes, the event layers out of 2-5 kHz, a thinned bar after each peak loop, and snow cover darkening the upper layers."
   engine: v2
   smooth: v2
   mix: v2

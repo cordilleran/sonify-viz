@@ -13,6 +13,7 @@ YAML and never reach the page.
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -109,6 +110,8 @@ def validate(cards, songbook=None, measure=True):
     """-> problems with the card v2 fields and the songbook file (a card the export refuses)."""
     bad = []
     for tid, c in cards.items():
+        if not re.fullmatch(r"[a-z0-9-]+", tid):   # ids go into HTML attributes and URLs unescaped
+            bad.append(f"{tid}: id must be lowercase letters, digits and hyphens")
         kind = c.get("kind")
         if kind not in ITEM_KINDS:
             bad.append(f"{tid}: kind {kind!r} is not one of {sorted(ITEM_KINDS)}")
