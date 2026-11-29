@@ -2,10 +2,10 @@
 //   <iframe class="companion" data-sonify src="piece/index.html?embed" ...></iframe>
 //   <script type="module" src="shared/embed-host.js"></script>
 // It (1) sets the frame's height from the piece's own message, only from that frame; (2) forwards the wrapper's query
-// string (?t=, ?piece=, ?year=) into the frame; (3) passes Space to the frame's player when focus is on the page
+// string (?t=, ?piece=, ?year=, ?mode=, ?focus=) into the frame; (3) passes Space to the frame's player when focus is on the page
 // itself rather than a link, button or field, so Space plays wherever the listener is.
 const frames = [...document.querySelectorAll("iframe[data-sonify]")];
-const PASS = ["t", "piece", "year"];   // the deep-link keys a piece understands; anything else stays on the wrapper
+const PASS = ["t", "piece", "year", "mode", "focus"];   // the deep-link keys a piece understands (Superior: mode, focus); anything else stays on the wrapper
 for (const f of frames) {
   const q = new URLSearchParams(location.search);
   const [base, query = ""] = f.getAttribute("src").split("?");
