@@ -2,7 +2,7 @@
 //
 //   import { mount } from "../shared/player.js";
 //   const player = mount(el, { tracks: [{ id, title, src, duration, preload }], chapters, next, editions, autoAdvance });
-//   player.time()          live currentTime: read it inside the piece's own requestAnimationFrame loop
+//   player.time()          live currentTime (or a seek still waiting for metadata): read it inside the piece's own drawing loop
 //   player.track()         the track playing now
 //   player.load(id, {at})  switch track (keeps nothing else); `at` seconds
 //   player.on(ev, fn)      ev: play | pause | seek | ended | track
@@ -221,7 +221,7 @@ export function mount(root, opts) {
     audio,
     setStrings,
     relabel: () => label(),   // re-read the position after the page has redrawn (with opts.valueText)
-    time: () => audio.currentTime,
+    time: () => (pendingAt != null ? pendingAt : audio.currentTime),   // a seek waiting for metadata already counts
     track: () => cur,
     load,
     play: () => audio.play(),

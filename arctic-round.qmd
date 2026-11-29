@@ -13,7 +13,7 @@ Arctic Round is a collection about the satellite record of Arctic sea ice, Octob
 
 Play it below, or [on its own, full screen](arctic-bside/index.html). Its card, with every record, what to be careful about and how to reproduce it, is on the [Tracks](tracks.qmd#arctic-wheel) page.
 
-<iframe class="companion" id="companion" src="arctic-bside/index.html?embed" title="The Wheel" loading="eager"></iframe>
+<iframe class="companion" id="companion" data-sonify src="arctic-bside/index.html?embed" title="The Wheel" loading="eager"></iframe>
 
 <details class="notes"><summary>About The Wheel</summary>
 
@@ -25,15 +25,10 @@ Eight organ notes turn in the same order at the same pace, one note a week, for 
 
 | Piece | What it is | Status |
 |---|---|---|
-| [The Wheel](#the-wheel) | Cello and organ: eight notes in a fixed order, and the ice decides how many sound. About 13 minutes. | Published, v1.0 |
+| [The Wheel](#the-wheel) | Cello and organ: eight notes in a fixed order, and the ice decides how many sound. About 13 minutes. | Published (the version is on its card) |
 
 </details>
 
 More pieces on the same record will join the set here. The Wheel leaves the warming record out; a later piece will carry it.
 
-<script>
-window.addEventListener('message', (e) => {
-  if (e.source !== document.getElementById('companion').contentWindow) return;   // only our own frame may resize it
-  if (e.data && typeof e.data.wyrHeight === 'number') document.getElementById('companion').style.height = (e.data.wyrHeight + 8) + 'px';
-});
-</script>
+<script type="module" src="shared/embed-host.js"></script>
