@@ -419,7 +419,7 @@ import "../shared/embed.js";
 const FR = {"play": "Lecture", "pause": "Pause", "playFrom": "Lecture à partir de", "position": "Position", "version": "Version", "next": "Ensuite", "player": "Lecteur", "sep": " : "};
 const EN = { play: "Play", pause: "Pause", playFrom: "Play from", position: "Position", version: "Version", next: "Next", player: "Player", sep: ": " };
 const au = document.getElementById("au");
-const player = mount(document.getElementById("player"), { audio: au, label: "Godbout Outlook", next: {"title": "Granby River, water year 2024", "href": "../water-year.html"},
+const player = mount(document.getElementById("player"), { audio: au, label: "Godbout Outlook", next: {"title": "Granby River, water year 2024", "href": "../listen.html?piece=granby_wy2024"},
   tracks: [{ id: "village", title: "Godbout Outlook", src: au.getAttribute("src"), duration: 138.4 || undefined, preload: "metadata" }] });
 const lang = (l) => player.setStrings(l === "fr" ? FR : EN);
 lang(document.documentElement.lang);

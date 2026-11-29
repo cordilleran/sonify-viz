@@ -5,7 +5,18 @@
 import { mount } from "./player.js";
 
 const root = document.querySelector(".sb");
-const data = await (await fetch(new URL("./cards.json", import.meta.url))).json();
+let data = null;
+try {
+  const res = await fetch(new URL("./cards.json", import.meta.url));
+  if (!res.ok) throw new Error(res.status);
+  data = await res.json();
+} catch (err) {   // say so, and leave each row's title link to its piece
+  console.error(err);
+  root.querySelector("#sb-player").textContent = "The player could not load. Each title below opens its piece.";
+}
+if (data) start();
+
+function start() {
 const rows = [...root.querySelectorAll(".sb-row")];
 const cut = [...root.querySelectorAll(".sb-cut-rows .sb-row")].map((r) => r.dataset.id);
 const rowOf = Object.fromEntries(rows.map((r) => [r.dataset.id, r]));
@@ -16,7 +27,7 @@ const top = new URLSearchParams(location.search).get("top");
 if (top === "b") root.dataset.top = "b";
 
 const player = mount(root.querySelector("#sb-player"), {
-  label: "The listener's cut",
+  label: "The listener's cut", skip: true,   // the page follows 'track', so the media keys may skip
   tracks: ids.map((id) => ({ id, title: data.tracks[id].title, src: data.tracks[id].src,
                              duration: data.tracks[id].duration, preload: "none" })),
 });
@@ -47,9 +58,8 @@ const plate = root.querySelector(".sb-plate");
 function showPlate(id) {
   const row = rowOf[id], c = data.tracks[id], n = cut.indexOf(id);
   const big = plate.querySelector(".sb-big"), small = row.querySelector(".sb-ring");
-  big.innerHTML = small.innerHTML.replace(/class="arc" d="[^"]*"/, 'class="arc" d=""');   // same mark, drawn large
-  big.setAttribute("viewBox", small.getAttribute("viewBox"));
-  big.dataset.r = small.dataset.r; big.dataset.c = small.dataset.c;
+  big.innerHTML = small.innerHTML;   // the same mark: both are drawn in the same 44-unit box, the plate's shown larger
+  big.querySelector(".arc")?.setAttribute("d", "");
   plate.querySelector(".sb-plate-n").textContent = n >= 0 ? `${n + 1} of ${cut.length}` : "Long side";
   plate.querySelector(".sb-plate-t").textContent = c.title;
   plate.querySelector(".sb-plate-p").textContent = c.place;
@@ -97,3 +107,4 @@ root.querySelector(".sb-cut").addEventListener("click", () => {
   player.load(cut[0], { autoplay: true });
 });
 mark();
+}

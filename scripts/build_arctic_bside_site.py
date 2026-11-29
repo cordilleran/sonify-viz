@@ -45,7 +45,7 @@ CARDS = json.loads((WB / "shared" / "cards.json").read_text()) if (WB / "shared"
 nxt = CARDS["next"].get("arctic-wheel")   # the Wheel closes the cut, so usually none
 html = (PAGE / "app.html").read_text().replace("__ASSETS__", json.dumps(assets)).replace("__MODE__", "bside")
 html = html.replace("__PLAYER_IMPORT__", 'import { mount } from "../shared/player.js";\nimport "../shared/embed.js";')
-html = html.replace("__NEXT__", json.dumps({"title": nxt["title"], "href": "../" + nxt["href"]}) if nxt else "null")
+html = html.replace("__NEXT__", json.dumps({"title": nxt["title"], "href": "../" + nxt["href"]}).replace("</", "<\\/") if nxt else "null")
 html = html.replace("<!--__SV_RETURN__-->", '<nav class="sv-return" aria-label="Site"><a href="../index.html">← sonify-viz</a><a href="../tracks.html#arctic-wheel">Track card</a></nav>')
 html = html.replace('<link rel="stylesheet"', '<link rel="stylesheet" href="../shared/tokens.css">\n<link rel="stylesheet" href="../shared/player.css">\n<link rel="stylesheet"', 1)
 gfont = [ln for ln in html.splitlines() if "fonts.googleapis.com" in ln]

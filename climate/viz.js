@@ -59,10 +59,21 @@
   // The shared player (shared/player.js) adopts this <audio>: it removes the native controls and adds the site's
   // transport (Space, the position bar, Media Session). Until it mounts, the native controls are the fallback.
   let player = null;
+  const asked = new URLSearchParams(location.search).get("piece") === "atlantic" ? "atlantic" : "pacific";
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const spoken = (t) => {   // the position bar speaks the month and year heard, then the time into the piece
+    const x = Math.round(t || 0), mm = Math.floor(x / 60), ss = x % 60, d = D[heard];
+    const at = (mm ? `${mm} minute${mm === 1 ? "" : "s"} ` : "") + `${ss} second${ss === 1 ? "" : "s"} in`;
+    if (!d) return at;
+    const m = Math.max(0, Math.min(d.years * 12 - 1, Math.floor(t / d.bar * 12)));
+    return `${MONTHS[m % 12]} ${d.y0 + Math.floor(m / 12)}, ${at}`;
+  };
   const playerP = import("../shared/player.js").then(({ mount }) => {
-    player = mount(root.querySelector(".cviz-player"), { audio, label: "Climate Pair",
-      tracks: BASINS.map(b => ({ id: b, title: b[0].toUpperCase() + b.slice(1), src: AUDIO(b), duration: 490, preload: "metadata" })) });
-  }).catch(() => {});
+    // the basin asked for comes first, so a ?t= offer applies to it
+    player = mount(root.querySelector(".cviz-player"), { audio, label: "Climate Pair", valueText: spoken,
+      tracks: [...BASINS].sort((a, b) => (b === asked) - (a === asked))
+        .map(b => ({ id: b, title: b[0].toUpperCase() + b.slice(1), src: AUDIO(b), duration: 490, preload: "metadata" })) });
+  }).catch((err) => { console.error(err); audio.controls = true; });   // keep the native player if the shared one fails
   const strip = root.querySelector(".cviz-strip");
   const both = root.querySelector(".cviz-both input");
   const cap = root.querySelector(".cviz-caption");
@@ -492,7 +503,7 @@
     // deep links: ?piece=atlantic&year=1998&both=1
     const q = new URLSearchParams(location.search), yr = parseInt(q.get("year"), 10);
     both.checked = q.get("both") === "1";
-    choose(q.get("piece") === "atlantic" ? "atlantic" : "pacific");
+    choose(asked);
     if (yr >= 1958 && yr <= 2025) {
       started = true;
       setT((yr - 1958 + 0.99) * 7);

@@ -27,4 +27,6 @@ long_sides:
   - meridian-layer2-wide-long
 instruments:
   - lightning-2424-461
+tools:   # not tracks: no card, so the title and line are here
+  - {title: Sound Channel Brewer, href: sound-channel-brewer.html, about: choose data-to-sound mappings by ear}
 drums: [godbout-village, regimes-bside]   # never adjacent in the cut (the thinning line joins when it has a card)
