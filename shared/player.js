@@ -109,6 +109,8 @@ export function mount(root, opts) {
   function load(id, { at = 0, autoplay = false } = {}) {
     const t = tracks.find((x) => x.id === id) || tracks[0];
     cur = t;
+    if (fromAt != null && audio.paused) play.textContent = S.play;   // a ?t= offer belongs to the track it was made for
+    fromAt = null;
     setSrc(t.src, t.preload);
     title.textContent = tracks.length > 1 ? t.title : "";
     if (at && audio.preload === "none") audio.preload = "metadata";
