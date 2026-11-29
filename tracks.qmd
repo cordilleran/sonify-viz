@@ -253,7 +253,7 @@ Thirteen voices on the 100th meridian west, pole to pole, singing one year of da
 
 ## Meridian Chorus, light, air, sea and ice {#meridian-layer2-wide-long}
 
-**v0.2** · being revised · 2023-24 (solstice to solstice, 2023-12-22 to 2024-12-21) · [listen](meridian.html?piece=meridian_ds2023__layer2-wide-long)
+**v0.3** · being revised · 2023-24 (solstice to solstice, 2023-12-22 to 2024-12-21) · [listen](meridian.html?piece=meridian_ds2023__layer2-wide-long)
 
 *What does one year sound like along a single line of longitude, from pole to pole, when daylight, air, sea and ice each have a voice?*
 
@@ -274,7 +274,7 @@ Thirteen voices on the 100th meridian west, pole to pole, singing one year of da
 | air | daily maximum air temperature | the organ's registration: cold is one dark rank, warm adds the octave and opens the tone | <span class="src D">D</span> |
 | night air | daily minimum air temperature | the in-breath: a warm night adds a lower, fuller band | <span class="src D">D</span> |
 | sea | sea surface temperature at the ocean voices | contrabass and cello on a floor below the chorus, D1 to A3, day and night | <span class="src R">R</span> |
-| ice | sea-ice concentration at the four polar voices | a lid on the sea voice and a high glass shimmer | <span class="src R">R</span> |
+| ice | sea-ice concentration at the four polar voices | it muffles the sea voice, darker and quieter as the cover grows, and a high glass glints now and then, stronger the denser the ice | <span class="src R">R</span> |
 
 Every step from record to sound, with its bounds: [the mapping dictionary](dictionary/meridian-layer2-wide-long-mapping.html) (tables in `tracks/mapping/meridian-layer2-wide-long/`).
 
@@ -286,7 +286,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - Each breath plays the mean over its block of days.
 - The ear hears the season's shape, not the value at any one parallel.
 
-**Reproduce.** `SONIFY_ENGINE=v2 python scripts/meridian.py --variant layer2-wide-long` · seed 2023 · locked 2026-11-28 · SHA-256 of the MP3 on this site `d0e8de47b20235cf…` · check it with `python scripts/renders.py verify meridian-chorus-layer2:wide-long`
+**Reproduce.** `SONIFY_ENGINE=v2 python scripts/meridian.py --variant layer2-wide-long` · seed 2023 · locked 2026-11-28 · SHA-256 of the MP3 on this site `dd8a22ad811816ec…` · check it with `python scripts/renders.py verify meridian-chorus-layer2:wide-long`
 
 **Credits.** Graham Watt, the question, the meridian, listening and direction; Claude Code (Anthropic's AI coding agent), mapping, sound design and all of the code; Instruments, VSCO 2 Community Edition (Versilian Studios, CC0); the sung voices are synthesized.
 
@@ -294,6 +294,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
+- v0.3 (2026-11-28): Retuned for depth after Graham's listen. The North Pole's high A and its glass an octave above had fused into a held ringing tone through the northern summer: the top sky voices are now ear-weighted (the high A 7 dB down), and the glass glints now and then, a fifth or a fourth off its voice's note. Sea ice now muffles the sea rather than silencing it, so the floor's two deepest notes sound under the polar ice, and each sea note has a sine at its own fundamental. The hall is darker and longer. Below 60 Hz the mix gains about 13 dB.
 - v0.2 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
 - v0.1 (2026-09-28): First published version (layer 2.1: sea on its own floor, by hemisphere).
 
