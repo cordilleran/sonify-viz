@@ -403,7 +403,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 - v1.1 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
 - page 1.1, audio v1.0 (2026-09-29): The picture only; the audio is unchanged. The map becomes one Blender render per day under toggleable overlays, with the data as measured behind a line you drag.
-- v1.0 (2026-09-29): The long version as the main track, with the ghost and its coda, a deep-water hum, distance-modelled crackles, staggered events and the pitch-loudness tilt, chosen by GW on an A/B bench. Fixes a v0.2 bug in the ghost's pitch (summed at too low a precision, it stepped between wrong notes, mostly about 2.5 semitones sharp).
+- v1.0 (2026-09-29): The long version as the main track, with the ghost and its coda, a deep-water hum, distance-modelled crackles, staggered events and the pitch-loudness tilt, chosen by Graham on an A/B bench. Fixes a v0.2 bug in the ghost's pitch (summed at too low a precision, it stepped between wrong notes, mostly about 2.5 semitones sharp).
 - v0.2 (2026-09-28): After a first listen: fewer, more distant birds; quieter, wetter events; a softer ghost.
 - v0.1 (2026-09-28): First render.
 

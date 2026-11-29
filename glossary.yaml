@@ -48,6 +48,12 @@
 - term: voice leading
   domain: music
   definition: Moving each note of one chord to a nearby note of the next, so the parts move smoothly.
+- term: pentatonic
+  domain: music
+  definition: A five-note scale with no half steps, so any of its notes can sound together without clashing. Meridian Chorus and Superior Ice Year use D major pentatonic, and The Wheel C minor pentatonic.
+- term: B-side
+  domain: music
+  definition: A second take on a piece's data, arranged in another style. Flow Regimes is a drum-led B-side on the interior British Columbia water year, and The thinning line a drum-line B-side of The Wheel.
 
 - term: ACE
   domain: water and climate
@@ -163,3 +169,12 @@
 - term: variant
   domain: making
   definition: A published track rendered with a few settings changed (such as a frozen mode or no percussion), to hear what a layer contributes.
+- term: listener's cut
+  domain: making
+  definition: The home page's running order, from a two-minute weather groove to thirteen minutes of Arctic ice. Each piece plays straight into the next; the order lives in one file, `tracks/songbook.yaml`.
+- term: long side
+  domain: making
+  definition: A fuller take, or the other half of a pair, kept off the listener's cut. On the home page it plays once and stops.
+- term: track card
+  domain: making
+  definition: One file per published track holding its version, changelog, records, mapping and credits. The Tracks page, the home page and the album headers are generated from the cards.

@@ -5,7 +5,7 @@ toc: true
 ---
 
 ::: {.eyebrow}
-Co-written, GW and Claude Code
+Co-written, Graham and Claude Code
 :::
 
 This site is a learning project. It is a first scaffold for hearing environmental data, not a finished instrument, a validated method or expert composition. I made it working with **Claude Code**, which did most of the coding and development, and assistance in strategy for selecting, transforming and sonifying spatiotemporal data.
