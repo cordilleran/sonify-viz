@@ -33,11 +33,11 @@ export function mount(root, opts) {
   if (!tracks.length) throw new Error("sonify player: no tracks");
   const listeners = {};
   const emit = (ev, d) => (listeners[ev] || []).forEach((f) => f(d));
-  let cur = tracks[0], raf = 0;
+  let cur = tracks[0], raf = 0, dragging = false;
 
   const audio = el("audio", { preload: "none" });
   const box = el("div", { class: "sv-player", role: "group", "aria-label": opts.label || "Player" });
-  const play = el("button", { class: "sv-play", type: "button", "aria-pressed": "false" }, "Play");
+  const play = el("button", { class: "sv-play", type: "button" }, "Play");   // the label changes, so no aria-pressed
   const title = el("span", { class: "sv-title" });
   const scrub = el("input", { class: "sv-scrub", type: "range", min: "0", step: "0.1", value: "0", "aria-label": "Position" });
   const ticks = el("div", { class: "sv-ticks", "aria-hidden": "true" });
@@ -46,16 +46,18 @@ export function mount(root, opts) {
   bar.append(scrub, ticks);
   box.append(play, title, bar, clock, audio);
 
-  let edSel = null;
+  let edSel = null, edPrev = 0;
   if (opts.editions && opts.editions.length > 1) {
     edSel = el("select", { class: "sv-edition", "aria-label": "Version" });
     opts.editions.forEach((e, i) => edSel.append(el("option", { value: String(i) }, e.label + (i === 0 ? " (latest)" : ""))));
     edSel.addEventListener("change", () => {
-      const e = opts.editions[+edSel.value], keep = e.same_timeline && opts.editions[0].same_timeline;
+      const e = opts.editions[+edSel.value], prev = opts.editions[edPrev];
+      const keep = !!(e.same_timeline && prev.same_timeline);
       const at = keep ? audio.currentTime : 0, was = !audio.paused;
+      edPrev = +edSel.value;
       setSrc(e.src, e.preload);
-      audio.currentTime = at;
-      if (was) audio.play();
+      seekWhenReady(at);
+      if (was) audio.play().catch(() => {});
       note.textContent = keep ? "" : "This version has its own timeline, so it starts from the beginning.";
     });
     box.append(edSel);
@@ -70,6 +72,11 @@ export function mount(root, opts) {
   }
   root.append(box);
 
+  function seekWhenReady(at) {   // a new src has no metadata yet; setting currentTime then is ignored by some browsers
+    if (!at) return;
+    if (audio.readyState > 0) audio.currentTime = at;
+    else audio.addEventListener("loadedmetadata", () => { audio.currentTime = at; label(); }, { once: true });
+  }
   function setSrc(src, preload) {
     audio.preload = preload || "metadata";
     audio.src = src;
@@ -77,6 +84,7 @@ export function mount(root, opts) {
   function label() {
     const d = audio.duration && isFinite(audio.duration) ? audio.duration : cur.duration;
     scrub.max = String(d || 0);
+    if (!dragging) scrub.value = String(audio.currentTime);
     clock.textContent = `${fmt(audio.currentTime)} / ${fmt(Math.round(d))}`;
     scrub.setAttribute("aria-valuetext", `${spoken(audio.currentTime)} of ${spoken(d)}`);
   }
@@ -95,26 +103,27 @@ export function mount(root, opts) {
     cur = t;
     setSrc(t.src, t.preload);
     title.textContent = tracks.length > 1 ? t.title : "";
-    if (at) audio.currentTime = at;
+    if (at && audio.preload === "none") audio.preload = "metadata";
+    seekWhenReady(at);
     drawTicks();
     label();
     emit("track", t);
     if (autoplay) audio.play().catch(() => {});
   }
   function loop() {
-    scrub.value = String(audio.currentTime);
+    if (!dragging) scrub.value = String(audio.currentTime);
     clock.textContent = `${fmt(audio.currentTime)} / ${fmt(Math.round(audio.duration || cur.duration))}`;
     raf = requestAnimationFrame(loop);
   }
 
   play.addEventListener("click", () => (audio.paused ? audio.play().catch(() => {}) : audio.pause()));
   audio.addEventListener("play", () => {
-    play.textContent = "Pause"; play.setAttribute("aria-pressed", "true");
+    play.textContent = "Pause";
     cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
     emit("play", cur);
   });
   audio.addEventListener("pause", () => {
-    play.textContent = "Play"; play.setAttribute("aria-pressed", "false");
+    play.textContent = "Play";
     cancelAnimationFrame(raf); raf = 0; label();
     emit("pause", cur);
   });
@@ -131,16 +140,19 @@ export function mount(root, opts) {
     if (!raf) return;
     scrub.setAttribute("aria-valuetext", `${spoken(audio.currentTime)} of ${spoken(audio.duration || cur.duration)}`);
   });
+  scrub.addEventListener("pointerdown", () => { dragging = true; });
+  addEventListener("pointerup", () => { dragging = false; });
   scrub.addEventListener("input", () => { audio.currentTime = +scrub.value; label(); });
 
-  const typing = (e) => e && (e.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.tagName)) && e !== scrub;
+  const typing = (e) => e && e !== scrub && (e.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY)$/.test(e.tagName) ||
+    e.getAttribute("role") === "button");
   document.addEventListener("keydown", (e) => {
     if (e.code !== "Space" || e.repeat || e.ctrlKey || e.metaKey || e.altKey || typing(document.activeElement)) return;
     e.preventDefault();
     play.click();
   });
   window.addEventListener("message", (e) => {   // the wrapper page passes Space on (shared/embed-host.js)
-    if (e.source === window.parent && e.data && e.data.sonify === "toggle") play.click();
+    if (e.source === window.parent && e.origin === location.origin && e.data && e.data.sonify === "toggle") play.click();
   });
 
   if ("mediaSession" in navigator) {

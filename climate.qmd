@@ -13,7 +13,7 @@ toc: true
 Two pieces built from the global climate record since the Keeling curve began in 1958. One bar is one year: seven seconds, four beats for the seasons, twelve pulses for the months. The things that only rise, like carbon dioxide, ocean heat and sea-surface temperature, live in the low drone and the strings, and the whole mix gets about 4 dB louder from the first decade to the last. Storms are the deep drums. ENSO sets the chords. The two pieces share their global layers and differ in their ocean.
 
 ::: {.callout-note appearance="simple"}
-**Status: a sketch.** These pieces were built and balanced by measurement and checked with the plots below; they have not yet been revised by ear. Version 2.1 (November 2026) changed only the engine's compressor and reverb. Graham chose the data and gave direction; the musical choices are Claude Code's. See [How this was made](about.qmd).
+**Status: a sketch.** These pieces were built and balanced by measurement and checked with the plots below; they have not yet been revised by ear. Version 2.1 (November 2026) changed only the engine: how sustained notes cross, the compressor's speed and the reverb. The arrangement is unchanged. Graham chose the data and gave direction; the musical choices are Claude Code's. See [How this was made](about.qmd).
 :::
 
 ::: {.grid}

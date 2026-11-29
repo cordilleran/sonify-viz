@@ -118,8 +118,8 @@ import "../shared/embed.js";
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;   // no pulse on the rings if asked
   const player = mount($("#player"), {
     label: "Flow Regimes",
-    tracks: [{ id: "regimes-bside", title: "Flow Regimes", src: "bside_regimes.mp3", duration: 522, preload: "metadata" }],
-    next: { title: "Superior Ice Year, short cut", href: "../superior-ice.html?piece=icecover_sup2526" },
+    tracks: [{ id: "regimes-bside", title: "Flow Regimes", src: "bside_regimes.mp3", duration: 522, preload: "none" }],   // over 10 MB: nothing loads until Play (CONSTRAINTS 11)
+    next: { title: "Superior Ice Year, shorter", href: "../superior-ice.html?piece=icecover_sup2526" },
   });
   const au = player.audio;   // read-only here: the drawing reads player.time() and au.paused
   let S;

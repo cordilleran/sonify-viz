@@ -129,6 +129,8 @@ class OneShots:
 # sustain() equal-power crossfades, glue() at its written speed, reverbs scaled by length with darkened early
 # reflections and equal-power crossfades, and whole bird phrases. Set SONIFY_ENGINE=v2 to render with them.
 ENGINE = os.environ.get("SONIFY_ENGINE", "v1")
+if ENGINE not in ("v1", "v2"):   # a typo would otherwise render v1 silently
+    raise SystemExit(f"SONIFY_ENGINE must be v1 or v2, not {ENGINE!r}")
 
 
 # ---------------------------------------------------------------- birds ----
