@@ -38,6 +38,7 @@ The Atlantic Multidecadal Oscillation sets the mode, and winter wind follows the
 </noscript>
 :::
 
+<link rel="stylesheet" href="shared/player.css">
 <script src="climate/viz.js" defer></script>
 
 **How to read the spiral.** Each ring is a year: 1958 at the centre, 2025 at the edge, January at the top, running clockwise. The ring is drawn as you hear it.

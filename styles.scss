@@ -121,3 +121,13 @@ iframe.companion { width: 100%; border: 0; display: block; min-height: 900px; ba
 .sv-locked:hover, .sv-locked:focus-visible { color: $river; }
 .status { font: 600 .66rem/1 $font-family-monospace; letter-spacing: .1em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid $line; color: $muted; }
 .status.ready { color: #8fc6b8; border-color: #2f7f95; } .status.revise { color: $sun; } .status.sketch { border-style: dashed; }
+
+// the shared player (shared/player.js, player.css) on Quarto pages: the pieces get these from shared/tokens.css
+.sv-player {
+  --body: "Atkinson Hyperlegible", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --fs-small: 12px; --fs-meta: 13px; --line2: #{$line}; --muted: #{$muted}; --faint: #{$muted}; --focus: #{$river}; --accent: #{$river};
+  button { appearance: none; border: 1px solid $line; background: transparent; color: $text; padding: 9px 18px; border-radius: 999px; font: 15px var(--body); cursor: pointer; min-height: 44px; }
+  button:hover, button:focus-visible { border-color: $river; }
+  input[type=range] { flex: 1; min-width: 200px; accent-color: $river; height: 44px; margin: 0; cursor: pointer; }
+}
+.cviz-player audio[controls] { width: 100%; margin: .5rem 0; }   // the fallback until the player mounts
