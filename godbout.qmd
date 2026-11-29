@@ -33,7 +33,7 @@ Every chart reads out its bar on hover or tap. [The card](tracks.qmd#godbout-vil
 </details>
 :::
 
-<iframe class="companion" id="companion" src="godbout/index.html?embed" title="Godbout Outlook" loading="eager"></iframe>
+<iframe class="companion" id="companion" data-sonify src="godbout/index.html?embed" title="Godbout Outlook" loading="eager"></iframe>
 
 <script>
 // The page inside the frame is French first, with an English switch; this wrapper follows its choice (same site, so the same saved setting).
@@ -67,8 +67,8 @@ document.querySelectorAll('[data-wl]').forEach((b) => b.addEventListener('click'
 }));
 window.addEventListener('message', (e) => {
   const f = document.getElementById('companion');
-  if (!f || e.source !== f.contentWindow) return;   // only our own frame may resize it
-  if (e.data && typeof e.data.wyrHeight === 'number') f.style.height = (e.data.wyrHeight + 8) + 'px';
+  if (!f || e.source !== f.contentWindow) return;   // only our own frame; its height is set by shared/embed-host.js
   if (e.data && (e.data.wyrLang === 'fr' || e.data.wyrLang === 'en')) setWrapLang(e.data.wyrLang);
 });
 </script>
+<script type="module" src="shared/embed-host.js"></script>

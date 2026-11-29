@@ -7,6 +7,11 @@
 //   player.load(id, {at})  switch track (keeps nothing else); `at` seconds
 //   player.on(ev, fn)      ev: play | pause | seek | ended | track
 //   player.audio           the <audio> element, for pieces that need it (Web Audio analysers); do not drive it directly
+//   player.setStrings(s)   relabel the controls (a page with a language switch)
+//
+// opts.audio adopts an <audio> element already in the page (its native controls are removed), so a page whose own
+// script was written against that element keeps working. opts.strings: { play, pause, playFrom, position, version,
+// next, player, sep } in the page's language (sep: ": ", or " : " in French); English by default.
 //
 // Wraps a native <audio>, so the browser still decodes, seeks and handles media keys. Space plays and pauses unless
 // focus is in a text field or on a button (a button handles Space itself). No animation loop runs while paused.
@@ -33,13 +38,16 @@ export function mount(root, opts) {
   if (!tracks.length) throw new Error("sonify player: no tracks");
   const listeners = {};
   const emit = (ev, d) => (listeners[ev] || []).forEach((f) => f(d));
-  let cur = tracks[0], raf = 0, dragging = false;
+  let cur = tracks[0], raf = 0, dragging = false, fromAt = null;   // fromAt: a ?t= start not yet played
+  const S = { play: "Play", pause: "Pause", playFrom: "Play from", position: "Position", version: "Version", next: "Next", player: "Player", sep: ": " };
+  Object.assign(S, opts.strings || {});
 
-  const audio = el("audio", { preload: "none" });
-  const box = el("div", { class: "sv-player", role: "group", "aria-label": opts.label || "Player" });
-  const play = el("button", { class: "sv-play", type: "button" }, "Play");   // the label changes, so no aria-pressed
+  const audio = opts.audio || el("audio", { preload: "none" });
+  audio.removeAttribute("controls");
+  const box = el("div", { class: "sv-player", role: "group", "aria-label": opts.label || S.player });
+  const play = el("button", { class: "sv-play", type: "button" }, S.play);   // the label changes, so no aria-pressed
   const title = el("span", { class: "sv-title" });
-  const scrub = el("input", { class: "sv-scrub", type: "range", min: "0", step: "0.1", value: "0", "aria-label": "Position" });
+  const scrub = el("input", { class: "sv-scrub", type: "range", min: "0", step: "0.1", value: "0", "aria-label": S.position });
   const ticks = el("div", { class: "sv-ticks", "aria-hidden": "true" });
   const bar = el("div", { class: "sv-bar" });
   const clock = el("span", { class: "sv-time" });
@@ -48,7 +56,7 @@ export function mount(root, opts) {
 
   let edSel = null, edPrev = 0;
   if (opts.editions && opts.editions.length > 1) {
-    edSel = el("select", { class: "sv-edition", "aria-label": "Version" });
+    edSel = el("select", { class: "sv-edition", "aria-label": S.version });
     opts.editions.forEach((e, i) => edSel.append(el("option", { value: String(i) }, e.label + (i === 0 ? " (latest)" : ""))));
     edSel.addEventListener("change", () => {
       const e = opts.editions[+edSel.value], prev = opts.editions[edPrev];
@@ -67,7 +75,7 @@ export function mount(root, opts) {
 
   let nextLink = null;
   if (opts.next) {
-    nextLink = el("a", { class: "sv-next", href: opts.next.href, target: "_top" }, `Next: ${opts.next.title} →`);
+    nextLink = el("a", { class: "sv-next", href: opts.next.href, target: "_top" }, `${S.next}${S.sep}${opts.next.title} →`);
     box.append(nextLink);
   }
   root.append(box);
@@ -118,12 +126,12 @@ export function mount(root, opts) {
 
   play.addEventListener("click", () => (audio.paused ? audio.play().catch(() => {}) : audio.pause()));
   audio.addEventListener("play", () => {
-    play.textContent = "Pause";
+    play.textContent = S.pause;
     cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
     emit("play", cur);
   });
   audio.addEventListener("pause", () => {
-    play.textContent = "Play";
+    play.textContent = S.play;
     cancelAnimationFrame(raf); raf = 0; label();
     emit("pause", cur);
   });
@@ -177,12 +185,22 @@ export function mount(root, opts) {
       const go = () => { audio.currentTime = at; label(); };
       audio.readyState > 0 ? go() : audio.addEventListener("loadedmetadata", go, { once: true });
       if (audio.preload === "none") audio.preload = "metadata";
-      play.textContent = `Play from ${fmt(at)}`;
-      audio.addEventListener("play", () => { if (play.textContent !== "Pause") play.textContent = "Pause"; }, { once: true });
+      fromAt = at;
+      play.textContent = `${S.playFrom} ${fmt(at)}`;
+      audio.addEventListener("play", () => { fromAt = null; play.textContent = S.pause; }, { once: true });
     }
+  }
+  function setStrings(s) {
+    Object.assign(S, s);
+    play.textContent = !audio.paused ? S.pause : fromAt != null ? `${S.playFrom} ${fmt(fromAt)}` : S.play;
+    box.setAttribute("aria-label", opts.label || S.player);
+    scrub.setAttribute("aria-label", S.position);
+    if (edSel) edSel.setAttribute("aria-label", S.version);
+    if (nextLink) nextLink.textContent = `${S.next}${S.sep}${opts.next.title} →`;
   }
   return {
     audio,
+    setStrings,
     time: () => audio.currentTime,
     track: () => cur,
     load,
