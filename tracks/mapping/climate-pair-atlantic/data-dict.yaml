@@ -22,7 +22,7 @@ details: >
   storm hits, volcanoes, the monthly ENSO pulse (harp) and the winter wind from the North Atlantic Oscillation.
 origin: ../../../scripts/export_mapping.py
 version:
-  number: 2.0.0
+  number: 2.1.0
 
 tables:
   - name: years

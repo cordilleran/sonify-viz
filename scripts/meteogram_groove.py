@@ -51,6 +51,10 @@ ap.add_argument("--bpm", type=float, default=126)
 ap.add_argument("--bars", type=int, default=61)
 ap.add_argument("--event-hpa", type=float, default=6.0)
 ap.add_argument("--no-night", dest="night", action="store_false", help="leave out the night hand-drum layer (v1.1 sound)")
+ap.add_argument("--kit-db", type=float, default=0.0, help="trim the storm kit (dB); v1.1 rebalance candidate 2026-11-28")
+ap.add_argument("--crash-db", type=float, default=0.0, help="trim the crash cymbals (dB)")
+ap.add_argument("--master-lufs", type=float, default=None,
+                help="master the MP3 with mastering.py (gain + true-peak limiter) to this loudness; v1.0 used single-pass loudnorm")
 A = ap.parse_args()
 
 OUT = LIGHT_OUT / "meteogram"  # under SONIFICATION_LIGHT, so renders.py can lock the outputs
@@ -182,7 +186,7 @@ def main():
     nb = len(H)
     n = int((LEAD + nb * BAR + OUTRO + 7) * SR)
     B = {
-        "kit": Bus("kit", n, gain=2.6, hp=35, send=0.1),
+        "kit": Bus("kit", n, gain=2.6 * 10 ** (A.kit_db / 20), hp=35, send=0.1),
         "perc": Bus("perc", n, gain=5.0, hp=120, send=0.2),
         "hi": Bus("hi", n, gain=4.5, hp=500, send=0.35),
         "mallet": Bus("mallet", n, gain=2.0, hp=150, send=0.3),
@@ -191,7 +195,7 @@ def main():
         "drone": Bus("drone", n, gain=0.5, hp=40, lp=1400, send=0.4),
         "bass": Bus("bass", n, gain=0.45, hp=30, send=0.05),
         "timp": Bus("timp", n, gain=2.5, hp=30, send=0.3),
-        "cym": Bus("cym", n, gain=3.5, hp=300, send=0.25),
+        "cym": Bus("cym", n, gain=3.5 * 10 ** (A.crash_db / 20), hp=300, send=0.25),
         "sax": Bus("sax", n, gain=0.45, hp=28, send=0.2),
     }
     meta = json.loads(Path(A.data).read_text()).get("point", {})
@@ -389,7 +393,11 @@ def main():
     wav = HEAVY / f"{A.name}.wav"
     mix, stems = master(list(B.values()), {"hall": make_ir(2.4, bright=0.5, seed=1016)}, wav)
     mp3 = OUT / f"{A.name}.mp3"
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-b:a", "160k", str(mp3)], check=True)  # noqa: S603,S607  fixed argument list, no shell
+    if A.master_lufs is not None:
+        from mastering import master_mp3
+        print("master:", json.dumps(master_mp3(wav, mp3, A.master_lufs)))
+    else:
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(wav), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-b:a", "160k", str(mp3)], check=True)  # noqa: S603,S607  fixed argument list, no shell
     score["duration_s"] = round(len(mix) / SR, 1)
     (OUT / f"{A.name}_score.json").write_text(json.dumps(score))
     fr = int(0.5 * SR)

@@ -2,7 +2,7 @@ id: okanagan-wy2024
 title: Okanagan, water year 2024
 album: water-year
 script: pilot_okanagan_wy2024.py
-args: []
+args: ["--variant", "v2"]
 question: >
   What does it sound like when a drought year on a regulated lake is also
   the biggest sockeye return in a decade?
@@ -42,6 +42,8 @@ credits:
 lineage: {parent: null, variants: [], remixes: []}
 changelog:
   - {version: "1.0", date: 2026-09-25, change: First published version.}
+  - {version: "1.0", master: "1.1", date: 2026-11-28, change: "Mastered to -18 LUFS (2 dB under the other tracks, to keep the lake's range), true peak under -1.5 dBTP: a gain, and a true-peak limiter on the loudest attacks; the music is unchanged. Before, the MP3 was a plain encode at -23.6 LUFS."}
+  - {version: "2.0", date: 2026-11-28, change: "Redesigned after Graham's listen: frost becomes a bowed-glass tone, Superior Ice Year's ice voice, through each cold spell; heat becomes two violins rubbing low and dark, following the water temperature day by day; longer, whole bird phrases; daily envelopes with a cello an octave under the violins, and a pad that breathes with day length. Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. Mastered to -18 LUFS."}
 todo:
   - Graham to write the territory line.
   - Graham to confirm or rewrite the question.

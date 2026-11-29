@@ -2,7 +2,7 @@ id: granby-wy2024
 title: Granby River, water year 2024
 album: water-year
 script: pilot_granby_wy2024.py
-args: []
+args: ["--variant", "v2"]
 question: >
   What does a warm El Niño winter sound like on a small mountain river: a
   year that never fully committed to winter, with broken ice and an early,
@@ -44,6 +44,8 @@ lineage:
   remixes: []
 changelog:
   - {version: "1.0", date: 2026-09-25, change: First published version.}
+  - {version: "1.0", master: "1.1", date: 2026-11-28, change: "Mastered to -16 LUFS (with the other tracks), true peak under -1.5 dBTP: a gain, and a true-peak limiter on the loudest attacks; the music is unchanged. Before, the MP3 was a plain encode at -20.7 LUFS."}
+  - {version: "2.0", date: 2026-11-28, change: "Redesigned after Graham's listen: soft tuned ice ticks and, on the coldest days, a slow, low singing-ice glide replace the crackle and chirps; a glass ping at freeze and a low drop at breakup, scaled by how long the ice lasts; whole bird phrases; daily envelopes in place of two-bar steps, with a cello an octave under the violins. Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. Mastered to -16 LUFS."}
 todo:
   - Graham to write the territory line.
   - Graham to confirm or rewrite the question (drafted from the piece's notes).

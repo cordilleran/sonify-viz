@@ -51,6 +51,7 @@ lineage: {parent: null, variants: [], remixes: []}
 changelog:
   - {version: "1.0", date: 2026-09-25, change: "First render, not published."}
   - {version: "2.0", date: 2026-09-25, change: "First published version. Ocean heat content (IAP) and Arctic sea ice (NSIDC) were added; storm levels rebalanced so the rise is heard."}
+  - {version: "2.1", date: 2026-11-28, change: "Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged. The compressor change narrows the loudness range a little (5.7 to 4.4 LU)."}
 todo:
   - Graham to confirm or rewrite the question (drafted by Claude Code from the brief).
   - Territory is left empty for a global piece unless Graham wants a line.

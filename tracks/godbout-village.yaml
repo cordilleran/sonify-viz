@@ -4,7 +4,7 @@ site_mp3: godbout/godbout_village_v1_2.mp3
 title: Godbout Outlook
 album: godbout
 script: meteogram_groove.py
-args: ["data/meteogram/aifs_godbout_village_ecmwf_20261016.json", "groove-v1-2-village"]
+args: ["data/meteogram/aifs_godbout_village_ecmwf_20261016.json", "groove-v1-2-village", "--bars", "61", "--kit-db", "-6", "--crash-db", "-6", "--master-lufs", "-16"]
 question: >
   What does a 15-day weather outlook sound like when every six hours of the model run is one bar of a groove, with a
   storm at each end, snow at one and rain at the other?
@@ -63,3 +63,4 @@ lineage:
   remixes: []
 changelog:
   - {version: "1.0", date: 2026-10-17, change: "First published render of the Godbout take (groove v1.2: the lead-in, the wrap-out, the Bear Sax, the daylight-curve pulse and the night hand drums), from the 16 October 12 UTC run read at the village."}
+  - {version: "1.1", date: 2026-11-28, change: "The drum kit and crash 6 dB lower, mastered to -16 LUFS (it was -18.6), with the engine fixes from the water-year v2 review."}

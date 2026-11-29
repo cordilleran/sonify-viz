@@ -25,7 +25,7 @@ details: >
   days" is a centred moving average with the ends held.
 origin: ../../../scripts/export_mapping.py
 version:
-  number: 1.0.0
+  number: 2.0.0
 
 tables:
   - name: days

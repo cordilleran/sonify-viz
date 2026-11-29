@@ -37,3 +37,4 @@ lineage:
 changelog:
   - {version: "0.1", date: 2026-09-28, change: First render.}
   - {version: "0.2", date: 2026-09-28, change: "After a first listen: fewer, more distant birds; quieter, wetter events."}
+  - {version: "0.3", date: 2026-11-28, change: "Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged."}

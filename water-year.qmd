@@ -8,7 +8,7 @@ toc: false
 Water year 2024 · October 1, 2023 to September 30, 2024
 :::
 
-These are two pieces of music built from river gauges, weather stations, satellite plant-productivity data and fish counts. Every three days of data becomes one bar of music. Rising flow thickens the piano. Ice forming on the river brings in a falling glockenspiel and a bowed cymbal. Sockeye passing a dam climb the marimba. Nothing is a simple value-to-pitch beep: slow signals set the harmony, and faster ones set rhythm, texture and short motifs.
+These are two pieces of music built from river gauges, weather stations, satellite plant-productivity data and fish counts. Every three days of data becomes one bar of music. Rising flow thickens the piano. Ice forming on the river rings a glass ping, and frozen days tick softly. Sockeye passing a dam climb the marimba. Nothing is a simple value-to-pitch beep: slow signals set the harmony, and faster ones set rhythm, texture and short motifs.
 
 [Listen with the synced visual →](listen.qmd){.cta}
 
