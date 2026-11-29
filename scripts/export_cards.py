@@ -25,9 +25,16 @@ ROOT = Path(__file__).resolve().parent.parent
 TRACKS = ROOT / "tracks"
 LOCK = ROOT / "renders.lock.json"
 OUT = (ROOT / "site" if (ROOT / "site").is_dir() else ROOT) / "tracks.qmd"  # vault layout, or the repo's
-LISTEN = {"water-year": "listen.qmd?piece={name}", "climate-pair": "climate.qmd?piece={basin}",
-          "meridian": "meridian.qmd", "superior-ice": "superior-ice.qmd", "flow-regimes": "regimes.qmd", "arctic-round": "arctic-round.qmd", "godbout": "godbout.qmd"}
+# .html, not .qmd: Quarto rewrites a .qmd link only when it has no query string, so "listen.qmd?piece=" broke (baseline 11-28)
+LISTEN = {"water-year": "listen.html?piece={name}", "climate-pair": "climate.html?piece={basin}",
+          "meridian": "meridian.html", "superior-ice": "superior-ice.html", "flow-regimes": "regimes.html", "arctic-round": "arctic-round.html", "godbout": "godbout.html"}
 
+
+# card v2 (songbook spec §4.1, 2026-11-28): what an item is, how ready it is, and the cycle its ring draws
+ITEM_KINDS = {"track", "cut", "take", "b-side", "remix", "interactive"}
+STATUS = {"ready": "ready", "revise": "being revised", "sketch": "a sketch"}
+RINGS = {"year", "week", "day", "none"}
+SONGBOOK = TRACKS / "songbook.yaml"
 
 KINDS = {"remix": "a remix of", "cut": "a shorter cut of", "layer": "a second layer built on", "take": "another take on",
          "variant": "a variant of"}
@@ -78,6 +85,56 @@ def load_cards():
     albums = yaml.safe_load((TRACKS / "albums.yaml").read_text())
     cards = {p.stem: yaml.safe_load(p.read_text()) for p in sorted(TRACKS.glob("*.yaml")) if p.name not in ("albums.yaml", "songbook.yaml")}
     return albums, cards
+
+
+def audio_version(c):
+    """The music's version: the last changelog row (export_cards never stores it twice, SB14)."""
+    return str(c["changelog"][-1]["version"])
+
+
+def page_version(c):
+    """The page's version, if a page-only change came after the music's last change; else None."""
+    last = c["changelog"][-1]
+    return str(last["page"]) if last.get("page") else None
+
+
+def mp3_seconds(path):
+    import subprocess
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True)
+    return float(out.stdout.strip()) if out.returncode == 0 and out.stdout.strip() else None
+
+
+def validate(cards, songbook=None, measure=True):
+    """-> problems with the card v2 fields and the songbook file (a card the export refuses)."""
+    bad = []
+    for tid, c in cards.items():
+        kind = c.get("kind")
+        if kind not in ITEM_KINDS:
+            bad.append(f"{tid}: kind {kind!r} is not one of {sorted(ITEM_KINDS)}")
+        if c.get("status") not in STATUS:
+            bad.append(f"{tid}: status {c.get('status')!r} is not one of {sorted(STATUS)}")
+        if (c.get("ring") or {}).get("cycle") not in RINGS:
+            bad.append(f"{tid}: ring cycle must be one of {sorted(RINGS)}")
+        for k in ("place_short", "key"):
+            if not isinstance(c.get(k), str) or not c[k].strip():
+                bad.append(f"{tid}: {k} missing")
+        if kind != "interactive":
+            d = c.get("duration_s")
+            if not isinstance(d, (int, float)):
+                bad.append(f"{tid}: duration_s missing")
+            elif measure and card_mp3(c) and (ROOT / card_mp3(c)).exists():
+                s = mp3_seconds(ROOT / card_mp3(c))
+                if s is not None and abs(s - d) > 1.0:
+                    bad.append(f"{tid}: duration_s {d} but the MP3 is {s:.1f} s")
+    if songbook:
+        ids = set(cards)
+        listed = [x["id"] for x in songbook["cut"]] + songbook.get("long_sides", []) + songbook.get("instruments", [])
+        bad += [f"songbook: no card {i}" for i in listed if i not in ids]
+        cut = [x["id"] for x in songbook["cut"]]
+        drums = set(songbook.get("drums", []))
+        bad += [f"songbook: drum pieces {a} and {b} are adjacent in the cut" for a, b in zip(cut, cut[1:]) if a in drums and b in drums]
+    return bad
 
 
 def check(cards, lock):
@@ -132,7 +189,7 @@ def instrument_md(c):
     """A card for an instrument (kind: interactive): no locked render, so the reproduce line points at the page."""
     y = c["year"]
     L = [f"## {c['title']} {{#{c['id']}}}", "",
-         f"**v{c['changelog'][-1]['version']}** · an instrument, played live in your browser · {y['label']} ({y['framing']}) · [play it]({c['page']})", "",
+         f"**v{c['changelog'][-1]['version']}** · {STATUS[c['status']]} · an instrument, played live in your browser · {y['label']} ({y['framing']}) · [play it]({c['page']})", "",
          f"*{c['question'].strip()}*", "", f"**Place.** {c['place'].strip()}", ""]
     L += territory_md(c)
     L += ["**Records.**", ""] + [f"- {r}" for r in c["records"]] + [""]
@@ -165,7 +222,8 @@ def card_md(c, e, album):
         import hashlib
         mp3 = hashlib.sha256((ROOT / "listen" / f"{name}.mp3").read_bytes()).hexdigest()
     L = [f"## {c['title']} {{#{c['id']}}}", "",
-         f"**v{e['version']}** · {y['label']} ({y['framing']}, {y['from']} to {y['to']}) · [listen]({listen})", "",
+         f"**v{e['version']}**" + (f" (page {page_version(c)})" if page_version(c) else "") + f" · {STATUS[c['status']]} · "
+         f"{y['label']} ({y['framing']}, {y['from']} to {y['to']}) · [listen]({listen})", "",
          f"*{c['question'].strip()}*", "",
          f"**Place.** {c['place'].strip()}", ""]
     L += territory_md(c)
@@ -193,7 +251,7 @@ def card_md(c, e, album):
 def render():
     albums, cards = load_cards()
     lock = json.loads(LOCK.read_text())
-    bad = check(cards, lock)
+    bad = check(cards, lock) + validate(cards, yaml.safe_load(SONGBOOK.read_text()) if SONGBOOK.exists() else None)
     if bad:
         raise SystemExit("cards and lock disagree:\n  " + "\n  ".join(bad))
     L = ["---", 'title: "Tracks"',
@@ -213,6 +271,121 @@ def render():
     return "\n".join(L) + "\n", sum(len(a["tracks"]) for a in albums)
 
 
+# ---- the songbook frame (spec §4.2, 2026-11-28): one header band per album, and the player's data ----
+GEN = (ROOT / "site" if (ROOT / "site").is_dir() else ROOT) / "_generated"
+CARDS_JSON = ROOT / "shared" / "cards.json"
+PAGES = {"water-year": "water-year.html", "climate-pair": "climate.html", "meridian": "meridian.html",
+         "superior-ice": "superior-ice.html", "flow-regimes": "regimes.html", "arctic-round": "arctic-round.html",
+         "godbout": "godbout.html", "lightning": "lightning.html"}
+
+
+def clock(s):
+    s = int(round(s))
+    return f"{s // 60}:{s % 60:02d}"
+
+
+def tags(c):
+    """The provenance tags a card's sounds carry, in the order R D S M A."""
+    if c["mapping"] == "companion":
+        used = {lane[4] for lane in EC.LANES[c["script"].replace("pilot_", "").replace(".py", "")]}
+    else:
+        used = {m["tag"] for m in c["mapping"]}
+    return [x for x in "RDSMA" if x in used]
+
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def header_html(album, cards):
+    """The header band for one album: one row per track, static and true for every track on the page. `{base}` is
+    the path to the site root (empty on a wrapper page, ../ in a piece folder), filled in where it is stamped."""
+    rows = []
+    for tid in album["tracks"]:
+        c = cards[tid]
+        meta = []
+        if c.get("kind") == "interactive":
+            meta.append("instrument, played live")
+        else:
+            meta.append(clock(c["duration_s"]))
+        meta.append(c["key"])
+        if c.get("tempo_bpm"):
+            meta.append(f"{c['tempo_bpm']} bpm")
+        meta.append(f"v{audio_version(c)}" + (f" · page {page_version(c)}" if page_version(c) else ""))
+        tg = "".join(f'<span class="src {x}" title="{esc(TAG_WORDS[x])}">{x}</span>' for x in tags(c))
+        locked = "" if c.get("kind") == "interactive" else \
+            f' <a class="sv-locked" href="{{base}}tracks.html#{c["id"]}" title="Locked: the card says how to rebuild it byte for byte">locked ✓</a>'
+        rows.append(f'<li data-track="{c["id"]}"><span class="sv-t">{esc(c["title"])}</span> '
+                    f'<span class="sv-m">{esc(" · ".join(meta))}</span> <span class="status {c["status"]}">{STATUS[c["status"]]}</span> '
+                    f'<span class="sv-tags">{tg}</span>{locked}</li>')
+    return (f'<div class="sv-header" data-album="{album["id"]}">\n<ul class="sv-tracks" aria-label="Tracks on this page">\n'
+            + "\n".join(rows) + "\n</ul>\n</div>\n")
+
+
+TAG_WORDS = {"R": "retrieved: a measured record", "D": "derived from a record", "S": "simulated", "M": "model output",
+             "A": "arranged by the composer"}
+
+
+def frame_outputs(albums, cards):
+    """-> {path: text} for the header bands and cards.json (written by main, checked by the tests)."""
+    out = {}
+    for a in albums:
+        h = header_html(a, cards)
+        out[GEN / f"header-{a['id']}.md"] = "```{=html}\n" + h.replace("{base}", "") + "```\n"
+        out[GEN / f"header-{a['id']}.html"] = h   # the stamping source for standalone pages ({base} left in)
+    sb = yaml.safe_load(SONGBOOK.read_text()) if SONGBOOK.exists() else {"cut": []}
+    cut = [x["id"] for x in sb["cut"]]
+    album_of = {tid: a["id"] for a in albums for tid in a["tracks"]}
+
+    def href(tid):
+        c = cards[tid]
+        page = PAGES[album_of[tid]]
+        return page + (f"?piece={Path(c['site_mp3']).stem}" if c.get("site_mp3") and album_of[tid] in ("superior-ice", "meridian") else "")
+    tracks = {}
+    for tid, c in cards.items():
+        if c.get("kind") == "interactive":
+            continue
+        mp3 = card_mp3(c)
+        size = (ROOT / mp3).stat().st_size if (ROOT / mp3).exists() else 0
+        tracks[tid] = {"title": c["title"], "src": mp3, "duration": c["duration_s"], "album": album_of[tid],
+                       "page": href(tid), "status": c["status"], "place": c["place_short"],
+                       "preload": "none" if size > 10_000_000 else "metadata"}
+    nxt = {a: {"id": b, "title": cards[b]["title"], "href": href(b)} for a, b in zip(cut, cut[1:])}
+    out[CARDS_JSON] = json.dumps({"generated_by": "scripts/export_cards.py", "tracks": tracks, "cut": cut, "next": nxt},
+                                 indent=1, ensure_ascii=False) + "\n"
+    return out
+
+
+# standalone piece pages carry the same header band between these markers, stamped from the album's fragment
+# (spec §4.2, SB6). Sources only: built pages (the Wheel, Godbout) get it through their builders.
+STAMP = {"flow-regimes/index.html": "flow-regimes", "listen/index.html": "water-year", "meridian/index.html": "meridian",
+         "superior-ice/index.html": "superior-ice", "godbout/template.html": "godbout", "arctic/page/app.html": "arctic-round",
+         "lightning/app/index.html": "lightning"}
+MARK0, MARK1 = "<!-- sonify:header (generated by scripts/export_cards.py from the cards; do not edit) -->", "<!-- /sonify:header -->"
+
+
+def stamped(text, fragment):
+    """-> text with the region between the markers replaced, or None if the page has no markers yet."""
+    i, j = text.find(MARK0), text.find(MARK1)
+    if i < 0 or j < i:
+        return None
+    return text[:i + len(MARK0)] + "\n" + fragment.replace("{base}", "../") + text[j:]
+
+
+def stamp_pages(albums, cards):
+    """-> {path: new text} for every source page that has markers."""
+    by_id = {a["id"]: a for a in albums}
+    out = {}
+    for rel, album in STAMP.items():
+        p = ROOT / rel
+        if not p.exists():
+            continue
+        new = stamped(p.read_text(), header_html(by_id[album], cards))
+        if new is not None:
+            out[p] = new
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="Write the Tracks page from tracks/*.yaml, or check a published tree.")
     ap.add_argument("--check-published", metavar="REPO", help="fail if any MP3 under REPO has no track card (publish_site.sh)")
@@ -225,6 +398,14 @@ def main():
         return
     text, n = render()
     OUT.write_text(text)
+    albums, cards = load_cards()
+    for path, body in frame_outputs(albums, cards).items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(body)
+    for path, body in stamp_pages(albums, cards).items():
+        if path.read_text() != body:
+            path.write_text(body)
+            print(f"stamped {path.relative_to(ROOT)}")
     print(f"{OUT.relative_to(ROOT)}: {n} cards")
 
 

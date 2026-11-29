@@ -81,6 +81,7 @@ project:
     - arctic-bside/assets/ice_weekly.txt
     - arctic-bside/assets/terrain_3411.png
     - shared/*
+    - LICENSE-media
 
 website:
   title: "sonify-viz"

@@ -3,6 +3,13 @@ lock: godbout-village
 site_mp3: godbout/godbout_village_v1_2.mp3
 title: Godbout Outlook
 album: godbout
+kind: track
+status: ready
+duration_s: 138.4
+key: "D Dorian and Aeolian"
+tempo_bpm: 126
+place_short: "Godbout, Quebec"
+ring: {cycle: day}
 script: meteogram_groove.py
 args: ["data/meteogram/aifs_godbout_village_ecmwf_20261016.json", "groove-v1-2-village", "--bars", "61", "--kit-db", "-6", "--crash-db", "-6", "--master-lufs", "-16"]
 question: >

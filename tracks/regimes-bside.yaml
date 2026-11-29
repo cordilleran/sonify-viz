@@ -1,8 +1,15 @@
 id: regimes-bside
 lock: regimes-bside
 site_mp3: flow-regimes/bside_regimes.mp3
-title: Interior Flow, B-side
+title: Flow Regimes
 album: flow-regimes
+kind: track
+status: ready
+duration_s: 522.0
+key: "D Aeolian"
+tempo_bpm: 124
+place_short: "Interior British Columbia"
+ring: {cycle: year}
 script: regimes_bside.py
 args: []
 question: >

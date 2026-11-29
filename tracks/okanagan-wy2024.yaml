@@ -1,6 +1,13 @@
 id: okanagan-wy2024
 title: Okanagan, water year 2024
 album: water-year
+kind: track
+status: ready
+duration_s: 469.5
+key: "F"
+tempo_bpm: 64
+place_short: "Okanagan Lake, British Columbia"
+ring: {cycle: year}
 script: pilot_okanagan_wy2024.py
 args: ["--variant", "v2"]
 question: >

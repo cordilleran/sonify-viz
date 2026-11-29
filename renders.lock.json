@@ -45,6 +45,12 @@
     "locked": "2026-10-10",
     "version": "1.0"
    },
+   "published": {
+    "lufs": -16.7,
+    "path": "arctic-bside/assets/arctic_bside_v2.mp3",
+    "sha256": "5a6dbaadfe70ecccc56f43e2449633e29fef4751fa75a5097f91e4852c1aeb96",
+    "true_peak_db": -3.0
+   },
    "samples": {
     "files": 22,
     "sha256": "a9e94fad4e9f98b1b9caac5e09fbf6737f496349ec3a002250e5d95504bfcd97"
@@ -110,6 +116,12 @@
    "previous": {
     "locked": "2026-09-27",
     "version": "2.0"
+   },
+   "published": {
+    "lufs": -14.9,
+    "path": "audio/climate_atlantic_1958_2025.mp3",
+    "sha256": "8d51c883a5632b5048e1e8b6075c39f901ebf9c329083c065193d53832d2cbe3",
+    "true_peak_db": -1.7
    },
    "samples": {
     "files": 92,
@@ -178,6 +190,12 @@
     "locked": "2026-09-27",
     "version": "2.0"
    },
+   "published": {
+    "lufs": -15.1,
+    "path": "audio/climate_pacific_1958_2025.mp3",
+    "sha256": "ea0ea954867d8691d4e5e625669217c58255e7a5f7874af0cbb706518476839d",
+    "true_peak_db": -1.8
+   },
    "samples": {
     "files": 94,
     "sha256": "bccd7be2f83cc2e50819c7ec0ef43fa2cdb16b35fd441dd434745a3ca1835ef2"
@@ -237,6 +255,12 @@
    "previous": {
     "locked": "2026-10-17",
     "version": "1.0"
+   },
+   "published": {
+    "lufs": -16.0,
+    "path": "godbout/godbout_village_v1_2.mp3",
+    "sha256": "bd211081191176ec27e638b00933f5825b0492cdc26d418a93dcfb5294fcf64b",
+    "true_peak_db": -2.0
    },
    "samples": {
     "files": 287,
@@ -299,6 +323,12 @@
    "previous": {
     "locked": "2026-09-27",
     "version": "1.0"
+   },
+   "published": {
+    "lufs": -16.0,
+    "path": "listen/granby_wy2024.mp3",
+    "sha256": "882c75750b6d78a3514a95a20e1f2cb527b08596362574928192291c3562afc6",
+    "true_peak_db": -2.2
    },
    "samples": {
     "files": 103,
@@ -414,6 +444,12 @@
    "previous": {
     "locked": "2026-09-28",
     "version": "0.2"
+   },
+   "published": {
+    "lufs": -15.9,
+    "path": "superior-ice/icecover_sup2526.mp3",
+    "sha256": "0aa7d3acaf17ac89a55f10ceefde53da659163d18e24cbd530a51418b3c37131",
+    "true_peak_db": -0.9
    },
    "samples": {
     "files": 18,
@@ -626,6 +662,12 @@
     "locked": "2026-09-29",
     "version": "1.0"
    },
+   "published": {
+    "lufs": -16.3,
+    "path": "superior-ice/icecover_sup2526__v1.mp3",
+    "sha256": "4cb7cbe36b5f08dddd18d931874f8dacd9821845e0c90281d98b94019f1942ed",
+    "true_peak_db": -0.6
+   },
    "samples": {
     "files": 18,
     "sha256": "6ca9c16cada43f64fd27a749c013219116856b9f28b232bb3a583bbead0dad37"
@@ -677,6 +719,12 @@
    "previous": {
     "locked": "2026-09-28",
     "version": "0.2"
+   },
+   "published": {
+    "lufs": -16.4,
+    "path": "meridian/meridian_ds2023.mp3",
+    "sha256": "de4470912e88b2863fec18d9d7c0c00a1062a25771a7e7545c962ef6d50ba184",
+    "true_peak_db": -2.7
    },
    "samples": {
     "files": 26,
@@ -804,6 +852,12 @@
     "locked": "2026-09-28",
     "version": "0.1"
    },
+   "published": {
+    "lufs": -16.6,
+    "path": "meridian/meridian_ds2023__layer2-wide-long.mp3",
+    "sha256": "d0e8de47b20235cfa9e90576e627f384deeb780badba1c7f3cdd9954264dcb2b",
+    "true_peak_db": -3.8
+   },
    "samples": {
     "files": 21,
     "sha256": "d8b68a870541233efe37e3bcd57ebf6d2fef9c9681aa5e92115d748471d7c953"
@@ -868,6 +922,12 @@
     "locked": "2026-09-27",
     "version": "1.0"
    },
+   "published": {
+    "lufs": -18.0,
+    "path": "listen/okanagan_wy2024.mp3",
+    "sha256": "d7127972c2b35e2d3406d10fd324402e585fdb89f9dee3f7f4613be1f5dbe0ec",
+    "true_peak_db": -2.1
+   },
    "samples": {
     "files": 86,
     "sha256": "f109b92e2dfa391f90b868fd43fc061590c231516c5dbbea91d4dc513a52223f"
@@ -916,6 +976,12 @@
    "previous": {
     "locked": "2026-09-30",
     "version": "1.0"
+   },
+   "published": {
+    "lufs": -15.8,
+    "path": "flow-regimes/bside_regimes.mp3",
+    "sha256": "568b6ddf2b88df0a4b6a4d5b33890a8c31f714bfee110d4c74d58ddb540a79a9",
+    "true_peak_db": -0.4
    },
    "samples": {
     "files": 37,

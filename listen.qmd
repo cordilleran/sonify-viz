@@ -4,6 +4,8 @@ toc: false
 page-layout: full
 ---
 
+{{< include _generated/header-water-year.md >}}
+
 Press play and the year fills in clockwise from October. Each ring is one record, and it glows when its instrument is sounding. Hover over a ring or the score to read any day's value, and click to jump to that moment; the panel beside the rings shows every record's value on the day you're hearing. Link straight to a piece with `?piece=okanagan_wy2024`. The page also works [on its own, full screen](listen/index.html).
 
 <iframe class="companion" id="companion" src="listen/index.html?embed" title="Water Year Rings listening companion" loading="eager"></iframe>

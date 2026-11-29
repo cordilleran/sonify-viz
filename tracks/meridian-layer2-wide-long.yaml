@@ -3,6 +3,13 @@ lock: meridian-chorus-layer2:wide-long
 site_mp3: meridian/meridian_ds2023__layer2-wide-long.mp3
 title: Meridian Chorus, light, air, sea and ice
 album: meridian
+kind: track
+status: revise
+duration_s: 983.0
+key: "D major pentatonic"
+tempo_bpm: null
+place_short: "100th meridian west, pole to pole"
+ring: {cycle: year}
 script: meridian.py
 args: [--variant, layer2-wide-long]
 question: >

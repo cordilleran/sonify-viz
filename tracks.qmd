@@ -14,7 +14,7 @@ One hydrologic year in two southern British Columbia watersheds, on recorded aco
 
 ## Granby River, water year 2024 {#granby-wy2024}
 
-**v2.0** · WY2024 (water year, 2023-10-01 to 2024-09-30) · [listen](listen.qmd?piece=granby_wy2024)
+**v2.0** · ready · WY2024 (water year, 2023-10-01 to 2024-09-30) · [listen](listen.html?piece=granby_wy2024)
 
 *What does a warm El Niño winter sound like on a small mountain river: a year that never fully committed to winter, with broken ice and an early, small freshet?*
 
@@ -73,7 +73,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 ## Okanagan, water year 2024 {#okanagan-wy2024}
 
-**v2.0** · WY2024 (water year, 2023-10-01 to 2024-09-30) · [listen](listen.qmd?piece=okanagan_wy2024)
+**v2.0** · ready · WY2024 (water year, 2023-10-01 to 2024-09-30) · [listen](listen.html?piece=okanagan_wy2024)
 
 *What does it sound like when a drought year on a regulated lake is also the biggest sockeye return in a decade?*
 
@@ -136,7 +136,7 @@ Sixty-eight years of the global climate record, one year per bar, heard from the
 
 ## Climate Pair: Pacific {#climate-pair-pacific}
 
-**v2.1** · 1958-2025 (calendar years, 1958-01-01 to 2025-12-31) · [listen](climate.qmd?piece=pacific)
+**v2.1** · a sketch · 1958-2025 (calendar years, 1958-01-01 to 2025-12-31) · [listen](climate.html?piece=pacific)
 
 *Can seventy years of a warming planet be heard as one rising form, with the ocean's own cycles and storms moving through it?*
 
@@ -192,7 +192,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 ## Climate Pair: Atlantic {#climate-pair-atlantic}
 
-**v2.1** · 1958-2025 (calendar years, 1958-01-01 to 2025-12-31) · [listen](climate.qmd?piece=atlantic)
+**v2.1** · a sketch · 1958-2025 (calendar years, 1958-01-01 to 2025-12-31) · [listen](climate.html?piece=atlantic)
 
 *Can seventy years of a warming planet be heard as one rising form, with the ocean's own cycles and storms moving through it?*
 
@@ -253,7 +253,7 @@ Thirteen voices on the 100th meridian west, pole to pole, singing one year of da
 
 ## Meridian Chorus, light, air, sea and ice {#meridian-layer2-wide-long}
 
-**v0.2** · 2023-24 (solstice to solstice, 2023-12-22 to 2024-12-21) · [listen](meridian.qmd?piece=meridian_ds2023__layer2-wide-long)
+**v0.2** · being revised · 2023-24 (solstice to solstice, 2023-12-22 to 2024-12-21) · [listen](meridian.html?piece=meridian_ds2023__layer2-wide-long)
 
 *What does one year sound like along a single line of longitude, from pole to pole, when daylight, air, sea and ice each have a voice?*
 
@@ -299,7 +299,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 ## Meridian Chorus, daylight {#meridian-daylight}
 
-**v0.3** · 2023-24 (solstice to solstice, 2023-12-22 to 2024-12-21) · [listen](meridian.qmd?piece=meridian_ds2023)
+**v0.3** · being revised · 2023-24 (solstice to solstice, 2023-12-22 to 2024-12-21) · [listen](meridian.html?piece=meridian_ds2023)
 
 *What does a year of daylight sound like along one meridian, when every voice's note lasts as long as its day?*
 
@@ -345,7 +345,7 @@ One winter of ice on Lake Superior, 2025-26, heard region by region from west to
 
 ## Superior Ice Year {#superior-ice}
 
-**v1.1** · 2025-26 (ice season, 2025-11-01 to 2026-06-15) · [listen](superior-ice.qmd?piece=icecover_sup2526__v1)
+**v1.1** · ready · 2025-26 (ice season, 2025-11-01 to 2026-06-15) · [listen](superior-ice.html?piece=icecover_sup2526__v1)
 
 *How does one winter of ice move across Lake Superior, region by region, and how does it compare with the lake's recent ordinary year?*
 
@@ -408,7 +408,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 ## Superior Ice Year, shorter {#superior-ice-short}
 
-**v0.3** · 2025-26 (ice season, 2025-11-01 to 2026-06-15) · [listen](superior-ice.qmd?piece=icecover_sup2526)
+**v0.3** · ready · 2025-26 (ice season, 2025-11-01 to 2026-06-15) · [listen](superior-ice.html?piece=icecover_sup2526)
 
 *The same winter of ice on Lake Superior, at 1.5 seconds per day, for a shorter listen.*
 
@@ -449,9 +449,9 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 Four very different water years of interior British Columbia, each a drum voice, entering one at a time. [The album's page](regimes.qmd).
 
-## Interior Flow, B-side {#regimes-bside}
+## Flow Regimes {#regimes-bside}
 
-**v1.1** · WY1988, 1995, 2012, 2018 (four exemplar water years drawn from 1987 to 2018 (not contiguous), 1987-10-01 to 2018-09-30) · [listen](regimes.qmd?piece=bside_regimes)
+**v1.1** · ready · WY1988, 1995, 2012, 2018 (four exemplar water years drawn from 1987 to 2018 (not contiguous), 1987-10-01 to 2018-09-30) · [listen](regimes.html?piece=bside_regimes)
 
 *What do four very different water years of interior British Columbia sound like when each one is a drum voice, entering one at a time over the same year of snow, melt and warmth?*
 
@@ -507,7 +507,7 @@ Forty-eight years of Arctic sea ice, one ice year per bar, as a set of pieces on
 
 ## The Wheel (Arctic Round) {#arctic-wheel}
 
-**v1.1** · Ice years 1979 to 2026 (48 ice years, each from 1 October to 30 September, one bar each, 1978-10-01 to 2026-09-30) · [listen](arctic-round.qmd?piece=arctic_bside_v2)
+**v1.1** · ready · Ice years 1979 to 2026 (48 ice years, each from 1 October to 30 September, one bar each, 1978-10-01 to 2026-09-30) · [listen](arctic-round.html?piece=arctic_bside_v2)
 
 *If eight organ notes turn in the same order at the same pace for 48 years, and the Arctic sea ice decides each week how many of them can sound, what does the loss of the ice sound like?*
 
@@ -565,7 +565,7 @@ A 15-day weather forecast for Godbout, Quebec, one bar for every six hours, play
 
 ## Godbout Outlook {#godbout-village}
 
-**v1.1** · 16 to 31 October 2026 (a 15-day forecast, 61 steps of six hours, one bar each, 2026-10-16 to 2026-10-31) · [listen](godbout.qmd?piece=godbout_village_v1_2)
+**v1.1** · ready · 16 to 31 October 2026 (a 15-day forecast, 61 steps of six hours, one bar each, 2026-10-16 to 2026-10-31) · [listen](godbout.html?piece=godbout_village_v1_2)
 
 *What does a 15-day weather outlook sound like when every six hours of the model run is one bar of a groove, with a storm at each end, snow at one and rain at the other?*
 
@@ -630,7 +630,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 ## 2424/461 {#lightning-2424-461}
 
-**v1.0** · an instrument, played live in your browser · 30 June 2021 (461 minutes of one storm, played in about 8 minutes or scrubbed by hand) · [play it](lightning.qmd)
+**v1.0** · ready · an instrument, played live in your browser · 30 June 2021 (461 minutes of one storm, played in about 8 minutes or scrubbed by hand) · [play it](lightning.qmd)
 
 *What does an afternoon of lightning sound like from where you stand: each flash a drum that arrives late and dull from far away, with the air around you (temperature, pressure, wind) as the other voices?*
 

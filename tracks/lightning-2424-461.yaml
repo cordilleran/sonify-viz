@@ -2,6 +2,11 @@ id: lightning-2424-461
 kind: interactive   # an instrument, not a render: the sound is made live in the browser, so there is no locked MP3
 title: "2424/461"
 album: lightning
+status: ready
+key: "D"
+tempo_bpm: null
+place_short: "Cariboo and Chilcotin, British Columbia"
+ring: {cycle: none}
 page: lightning.qmd
 question: >
   What does an afternoon of lightning sound like from where you stand: each flash a drum that arrives late and dull
