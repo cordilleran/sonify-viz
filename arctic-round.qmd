@@ -26,6 +26,7 @@ Eight organ notes turn in the same order at the same pace, one note a week, for 
 | Piece | What it is | Status |
 |---|---|---|
 | [The Wheel](#the-wheel) | Cello and organ: eight notes in a fixed order, and the ice decides how many sound. About 13 minutes. | Published (the version is on its card) |
+| [The thinning line](thinning-line.qmd) | Drums and brass: ten drummers, one a sea, each silent when its ice is gone. About 13 and a half minutes. | Published (the version is on its card) |
 
 </details>
 

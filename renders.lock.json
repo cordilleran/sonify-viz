@@ -992,6 +992,58 @@
     124
    ],
    "version": "1.1"
+  },
+  "thinning-line": {
+   "args": [
+    "drumline",
+    "--prelude",
+    "roll"
+   ],
+   "code": {
+    "arctic_genre_full.py": "65ca3a72001a31d61e5e70257d7d977a63bf3aea412acdb97aae9b05e948e770",
+    "dsp_core.py": "d29ae14afe5f34d8d9ee1f889733705a9b4eeaba2746d3199923006d2ef12574",
+    "harmony.py": "6e2883b89b9c74fd303fb784732288761b3813dcde9d4424125277fa330a51be",
+    "mastering.py": "dca1046f6d25ebf8073cf26a32e5b52e485463234add89261f82fba6bc1c44a0",
+    "meteogram_kit.py": "c43f989670760a23c859847da6bf1ffb941625a9aaf46e5b806d98df739f19c4",
+    "records.py": "1833058e8c8312c45187ee777100eea62dceda42de9e2fde09857a8b9a76cf73",
+    "sampler.py": "6dd78e59dfe90b87a64d9f964828eb716a679d10abbeacff2dc8f54f9badae50",
+    "seasonal.py": "d4183072da6926df366ea19a6ffeaee358cb2a76f82229334e65d369006344d5",
+    "solar.py": "6341f24e8c7669588e16ef1d4cd258702b034109ffa9c65ed90aa29eb83fb5ae",
+    "synth.py": "1ad1c282fe61ec1233fac7ca29011ad9d7994db95bf460fe6870ad67bd7b4d2f",
+    "timegrid.py": "ba48353bf8a03e0b24fbd07b89be928eb6fefa9ba81f3adb800fa5fcf4b05a70"
+   },
+   "data": {
+    "data/arctic/arctic_daily.json": "5823329cee8f391c44b1525fe015a623241bccadfc6e68b0342ea255cda0f138"
+   },
+   "environment": {
+    "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2+esm5 Copyright (c) 2000-2025 the FFmpeg developers",
+    "numpy": "2.5.3",
+    "python": "3.13.13",
+    "scipy": "1.18.1",
+    "soundfile": "0.14.0"
+   },
+   "locked": "2026-12-01",
+   "outputs": {
+    "heavy/arctic/genre/arctic_genre_drumline_full_v3.mp3": "ed76592091125b275471b7bb303efc543d9a2a545db039699719faafe61b83bb",
+    "heavy/arctic/genre/arctic_genre_drumline_full_v3.wav": "aa6a8aeff96fcdacc4f1d9040405523a8abbb43b7cdbab695f53c1db045f615c",
+    "heavy/arctic/genre/arctic_genre_drumline_full_v3_events.json": "e79c81ab00cbf33bf4410d2e11c845fa684508397511a03c86d79dd164036d42",
+    "heavy/arctic/genre/arctic_genre_drumline_full_v3_score.json": "faee6e61311177d7a34150773d0cac49026115c73540aa832a4fc76ba7fec5d4"
+   },
+   "published": {
+    "lufs": -17.3,
+    "path": "arctic-line/arctic-genre-drumline-full-v3.mp3",
+    "sha256": "ed76592091125b275471b7bb303efc543d9a2a545db039699719faafe61b83bb",
+    "true_peak_db": -1.3
+   },
+   "samples": {
+    "files": 45,
+    "sha256": "c078464712211d5a499e6650222f2f542a45f86c5444acd19fac67eb6d53731b"
+   },
+   "script": "arctic_genre_full.py",
+   "seeds": [
+    2026
+   ],
+   "version": "1.0"
   }
  }
 }

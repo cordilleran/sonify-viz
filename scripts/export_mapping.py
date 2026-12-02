@@ -35,7 +35,8 @@ def locked_score(track, suffix="_score.json"):
     import dsp_core  # the same LIGHT_OUT the renders wrote to
     e = json.loads(LOCK.read_text())["tracks"][track]
     rel = next(k for k in e["outputs"] if k.endswith(suffix))
-    p = dsp_core.LIGHT_OUT / rel.partition("/")[2]
+    kind, _, sub = rel.partition("/")
+    p = (dsp_core.HEAVY_OUT if kind == "heavy" else dsp_core.LIGHT_OUT) / sub
     if hashlib.sha256(p.read_bytes()).hexdigest() != e["outputs"][rel]:
         raise SystemExit(f"{track}: {p.name} differs from the locked render; re-render or re-lock first")
     return json.loads(p.read_text()), e["version"]
@@ -170,6 +171,15 @@ def arctic_wheel(track):
                                                   ("vol_mean_1000km3", f), ("bass_gate", f), ("cello_index_start", i32)])}
 
 
+def thinning_line(track):
+    """The score of the locked take of The thinning line: what each ice year did."""
+    sc, version = locked_score(track)
+    f, i32 = pa.float64(), pa.int32()
+    rows = [{**r, "ice_year": r["y"], "vol_mean_1000km3": r["vol"], "floor_gate": r["gate"]} for r in sc["rows"]]
+    return version, {"years": table(rows, [("ice_year", i32), ("played", i32), ("dropped", i32), ("lead_notes", i32), ("seas_iced_oct", i32),
+                                           ("vol_mean_1000km3", f), ("floor_gate", f)])}
+
+
 def godbout_groove(track):
     """The score of the locked Godbout render: what the forecast gave each bar and what the groove did with it (the page's inline data adds the 850 hPa temperature and the 700 hPa direction)."""
     sc, version = locked_score(track)
@@ -193,6 +203,7 @@ TRACKS = {"granby-wy2024": ("granby-wy2024", water_year), "okanagan-wy2024": ("o
           "superior-ice": ("icecover-superior-ice:v1", superior_ice),
           "superior-ice-short": ("icecover-superior-ice", superior_ice),
           "regimes-bside": ("regimes-bside", regimes_bside), "arctic-wheel": ("arctic-wheel", arctic_wheel),
+          "thinning-line": ("thinning-line", thinning_line),
           "godbout-village": ("godbout-village", godbout_groove), "godbout-baie-comeau": ("godbout-baie-comeau", godbout_groove)}
 # a take that is locked only in the vault (the Baie-Comeau take is not published) has no entry in the published lock file: skip it there
 _LOCKED = json.loads(LOCK.read_text())["tracks"]

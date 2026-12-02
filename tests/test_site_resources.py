@@ -36,3 +36,11 @@ def test_files_a_standalone_page_loads_are_listed():
             if not _listed(target):
                 unlisted.append(f"{page} loads {target}")
     assert not unlisted, "not in _quarto.yml resources, so the deployed page would 404: " + "; ".join(unlisted)
+
+
+def test_a_cards_own_page_is_rendered():
+    """A card with `page:` links to it from the songbook; a page left out of `render` would 404 (The thinning line, 1 Dec 2026)."""
+    q = yaml.safe_load(QUARTO.read_text())["project"]["render"]
+    cards = [yaml.safe_load(p.read_text()) for p in (ROOT / "tracks").glob("*.yaml") if p.name not in ("albums.yaml", "songbook.yaml")]
+    missing = [c["id"] for c in cards if c.get("page") and c.get("kind") != "interactive" and c["page"].replace(".html", ".qmd") not in q]
+    assert not missing, f"page not in _quarto.yml render: {missing}"
