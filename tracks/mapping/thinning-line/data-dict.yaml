@@ -1,0 +1,82 @@
+$version: 0.1.0
+$learn_more: https://data-dict.tidyverse.org/
+name: thinning-line-mapping
+label: The thinning line (a take on The Wheel) - mapping
+description: 'What each of the 48 ice years did in The thinning line, as one table with one row per ice year (1 October to 30
+  September, one 16-second bar): the wheel''s drums that sounded and were dropped, the trumpet notes, the seas with a drummer
+  when the year starts, the mean ice volume and the level of the bass drum.'
+details: Copied by scripts/export_mapping.py from the score JSON of the locked render (renders.lock.json), and only if its
+  SHA-256 matches the lock. The values are the piece's own, not recomputed (scripts/arctic_genre_full.py). The wheel and the
+  drummers follow sea ice extent from the NSIDC Sea Ice Index, Version 4 (R, then D). The floor and pad follow ice volume from
+  PIOMAS v2.1, which is a model (M); only the ice year's mean volume appears here, and the monthly series is not republished.
+origin: ../../../scripts/export_mapping.py
+version:
+  number: 1.0.0
+tables:
+- name: years
+  source:
+    parquet: years.parquet
+  columns:
+  - name: ice_year
+    type: number(ordinal)
+    constraints:
+    - primary_key
+    description: The ice year, named for the year it ends in (ice year 1979 runs from 1 October 1978 to 30 September 1979).
+    range:
+    - 1979
+    - 2026
+  - name: played
+    type: number(quantity)
+    constraints:
+    - required
+    units: notes
+    description: The wheel's drum hits in the year (of 52 weekly pulses) (D).
+    range:
+    - 38
+    - 47
+  - name: dropped
+    type: number(quantity)
+    constraints:
+    - required
+    units: notes
+    description: The weekly pulses whose drum is silent because the ice is too small (D).
+    range:
+    - 5
+    - 14
+  - name: lead_notes
+    type: number(quantity)
+    constraints:
+    - required
+    units: notes
+    description: Trumpet notes in the year, from open water above 30 % (D).
+    range:
+    - 7
+    - 14
+  - name: seas_iced_oct
+    type: number(quantity)
+    constraints:
+    - required
+    units: seas
+    description: 'Seas, of ten, with a drummer in the year''s first week (early October): at least 15 % of their own maximum
+      (D).'
+    range:
+    - 4
+    - 10
+  - name: vol_mean_1000km3
+    type: number(quantity)
+    constraints:
+    - required
+    units: thousand km3
+    description: Mean sea ice volume over the ice year, from PIOMAS v2.1 (M, a model). March to September 2026 repeats 2025.
+    range:
+    - 12.6
+    - 27.2
+  - name: floor_gate
+    type: number(quantity)
+    constraints:
+    - required
+    units: 0 to 1
+    description: Level of the bass drum and the low C, 0 at a mean volume of 14 thousand km3 or less, 1 at 24 or more (M).
+    range:
+    - 0.0
+    - 1.0

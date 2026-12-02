@@ -371,6 +371,7 @@ def main(argv=None):
     (OUT / f"{name}_score.json").write_text(json.dumps(score, indent=1))
     (OUT / f"{name}_events.json").write_text(json.dumps({"name": name, "fields": ["t", "voice", "value", "vel"], "bar_s": bar_s, "prelude_s": off, "years": [b["y"] for b in bars],
         "chords": [c[0] for c in CHORDS] if meute else None, "seas": {s: SEAS[s] for s in SEAS} if not meute else None, "events": EV}, separators=(",", ":")))
+    print(f"seeds: {a.seed}")                                        # read by renders.py lock
     print(name, f"{n / SR / 60:.1f} min", "peak", round(peak, 3), "checks", "OK" if ok else "FAIL")
     for r in rows[::6] + [rows[-1]]:
         print(" ", r)

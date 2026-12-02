@@ -175,7 +175,7 @@ def uncarded(root):
     """-> MP3s the site plays that no track card describes (a publish check: every published track has a card)."""
     root = Path(root)
     claimed = {card_mp3(c) for c in load_cards()[1].values()}
-    played = [str(f.relative_to(root)) for d in ("listen", "audio", "meridian", "superior-ice", "flow-regimes", "godbout", "arctic-bside/assets") for f in sorted((root / d).glob("*.mp3"))
+    played = [str(f.relative_to(root)) for d in ("listen", "audio", "meridian", "superior-ice", "flow-regimes", "godbout", "arctic-bside/assets", "arctic-line") for f in sorted((root / d).glob("*.mp3"))
               if not f.name.endswith("_rollcall.mp3")]   # orientation files (a legend in sound), not tracks
     return [f for f in played if f not in claimed]
 
@@ -216,7 +216,9 @@ def instrument_md(c):
 def card_md(c, e, album):
     name = c["script"].replace("pilot_", "").replace(".py", "")
     listen = LISTEN[album].format(name=name, basin=(c["args"] or [""])[0])
-    if c.get("site_mp3") and "?" not in listen:   # a piece page with several renders: open this card's render
+    if c.get("page"):   # a track with a page of its own inside an album
+        listen = c["page"]
+    elif c.get("site_mp3") and "?" not in listen:   # a piece page with several renders: open this card's render
         listen += "?piece=" + Path(c["site_mp3"]).stem
     y = c["year"]
     # hash the MP3 this site actually plays: the site copy the render wrote (Climate Pair), or the
@@ -348,6 +350,8 @@ def frame_outputs(albums, cards):
         c = cards[tid]
         page = PAGES[album_of[tid]]
         album = album_of[tid]
+        if c.get("page") and c.get("kind") != "interactive":   # a track with a page of its own inside an album
+            return c["page"]
         if album == "water-year":   # the companion page, which plays one river and follows ?t=; the album page has two players
             return f"listen.html?piece={Path(card_mp3(c)).stem}"
         if album == "climate-pair":   # climate/viz.js reads ?piece=atlantic (Pacific is the default)

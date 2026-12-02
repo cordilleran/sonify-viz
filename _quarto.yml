@@ -16,6 +16,7 @@ project:
     - superior-ice.qmd
     - regimes.qmd
     - arctic-round.qmd
+    - thinning-line.qmd
     - godbout.qmd
     - lightning.qmd
     - sound-channel-brewer.qmd
@@ -81,6 +82,7 @@ project:
     - arctic-bside/assets/ice_weekly.txt
     - arctic-bside/assets/terrain_3411.png
     - shared/*
+    - arctic-line/*.mp3
     - LICENSE-media
 
 website:

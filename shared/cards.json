@@ -110,6 +110,16 @@
    "status": "ready",
    "place": "Lake Superior",
    "preload": "none"
+  },
+  "thinning-line": {
+   "title": "The thinning line (Arctic Round)",
+   "src": "arctic-line/arctic-genre-drumline-full-v3.mp3",
+   "duration": 813.0,
+   "album": "arctic-round",
+   "page": "thinning-line.html",
+   "status": "ready",
+   "place": "Arctic seas",
+   "preload": "none"
   }
  },
  "cut": [

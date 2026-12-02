@@ -504,7 +504,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 # Arctic Round
 
-Forty-eight years of Arctic sea ice, one ice year per bar, as a set of pieces on one record and one clock. The Wheel is the first published. [The album's page](arctic-round.qmd).
+Forty-eight years of Arctic sea ice, one ice year per bar, as a set of pieces on one record and one clock. The set holds The Wheel and its drum-line take, The thinning line. [The album's page](arctic-round.qmd).
 
 ## The Wheel (Arctic Round) {#arctic-wheel}
 
@@ -559,6 +559,66 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 - v1.1 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
 - page 1.1, audio v1.0 (2026-10-31): Page update, music unchanged: the player moves while the map loads, load progress shows, and the notes fold.
 - v1.0 (2026-10-10): First published render (take 3).
+
+## The thinning line (Arctic Round) {#thinning-line}
+
+**v1.0** · ready · Ice years 1979 to 2026 (48 ice years, each from 1 October to 30 September, one 16-second bar each, 1978-10-01 to 2026-09-30) · [listen](thinning-line.html)
+
+*If ten drummers stand on ten Arctic seas and each plays only while its own sea holds ice, what does the loss of the ice sound like, sea by sea, over 48 years?*
+
+**Place.** Ten seas of the Arctic Ocean and its margins, as NSIDC's Sea Ice Index divides them: Beaufort, Chukchi, East Siberian, Laptev, Kara, Barents, Greenland, Baffin, the Canadian Archipelago and the Central Arctic.
+
+**Territory** (drafted, not reviewed by the Nations or peoples named). The sea ice of the Arctic Ocean is part of the homeland of Inuit and of other Indigenous peoples of the Arctic. The piece uses no Inuit knowledge and no Inuit data; the full acknowledgement is on The Wheel's page, and the Inuit Circumpolar Council and SIKU have not reviewed it.
+
+**Records.**
+
+- Sea ice extent, daily, for the whole Arctic and for each sea, NSIDC Sea Ice Index, Version 4 (G02135; Fetterer and others, doi 10.7265/a98x-0f50) (R; before mid-1987 every other day, and 2 December 1987 to 13 January 1988 is filled by interpolation)
+- Sea ice volume, monthly, PIOMAS v2.1, Polar Science Center, University of Washington (Zhang and Rothrock 2003; Schweiger and others 2011) (M, a model; fetched by the script and not republished here)
+- Instruments, VSCO 2 Community Edition (CC0)
+
+| Layer | Data | What you hear | |
+|---|---|---|---|
+| ten sea drummers | each sea's weekly extent, as a share of its own highest | one tuned snare a sea, 2 to 9 hits in 16 (a Euclidean pattern), more with more ice; panned by longitude, Pacific seas near and Atlantic seas further back | <span class="src D">D</span> |
+| silence | the same share, below 15 % | the sea's drummer stops | <span class="src D">D</span> |
+| looseness | open water: in the drummer's own sea, and over the whole Arctic for the wheel | timing spreads as the water opens (a seeded random offset) | <span class="src D">D</span> |
+| wheel | total extent, weekly, smoothed over three weeks | The Wheel's eight slots as eight drums, timpani to triangle; the outer drums drop first | <span class="src D">D</span> |
+| trumpet | open water over the whole Arctic, above 30 % | a lead that climbs the wheel's scale as the water opens | <span class="src D">D</span> |
+| trombone | open water, above 55 % | a deeper line under the trumpet, faint at first and full by about 85 % | <span class="src D">D</span> |
+| pad | ice volume (PIOMAS), sampled six times a year | one note every two months: low while the ice is thick, climbing as it thins; it swells with the year's extent | <span class="src M">M</span> |
+| floor | the ice year's mean volume | a bass drum on every beat and a low C, full above 24 thousand km³ and silent below 14 | <span class="src M">M</span> |
+| room | total extent | the reverb moves from a short, dark room (ice) to a long, bright one (open water) | <span class="src D">D</span> |
+| rubato | week-to-week change in extent | weeks press in freeze-up and drag in melt; every bar stays exactly 16 seconds | <span class="src D">D</span> |
+| prelude | the 1979 to 1988 average year | 28 seconds: the floor, the wheel, then each drummer in turn around the pole at its own average ice | <span class="src D">D</span> |
+| tambourine | none | a fixed shake once a measure | <span class="src A">A</span> |
+
+Every step from record to sound, with its bounds: [the mapping dictionary](dictionary/thinning-line-mapping.html) (tables in `tracks/mapping/thinning-line/`).
+
+**Harmony.** C minor pentatonic throughout. 120 beats a minute, eight measures of 4/4 to each ice year, with the 52 weekly pulses on the nearest of the year's 128 sixteenths. A 28-second prelude and a coda of six October days, in which the drummers are silent, the wheel restarts thin and the pad holds an open fifth; 13 min 33 s.
+
+**Simulated, not observed.**
+
+- Ice volume is a model (PIOMAS), not a measurement; the pad, the bass drum and the low C follow it.
+- PIOMAS for March to September 2026 repeats 2025.
+- The timing offsets are random draws from a fixed seed; only their spread comes from the data.
+
+**Be careful about.**
+
+- Each sea's 15 % cut is against its own highest extent from 1979 to 2026, a local measure; it is not NSIDC's 15 % concentration edge.
+- Extent says where ice is, not how thick; thickness reaches the sound only through the modelled volume.
+- The week-long averages and the three-week smoothing hide daily change, and warming and CO2 are not in this piece.
+- The tambourine, the chosen thresholds and the drum given to each slot are composition, not data.
+- It was rendered on engine v1, before the 28 November fixes to the other pieces, and is kept as published.
+- The engine's data file (which holds the PIOMAS series) is not in this repository; `fetch_arctic.py` rebuilds it, so the lock's data hash can only be checked after that step.
+
+**Reproduce.** `python scripts/arctic_genre_full.py drumline --prelude roll` · seed 2026 · locked 2026-12-01 · SHA-256 of the MP3 on this site `ed76592091125b27…` · check it with `python scripts/renders.py verify thinning-line`
+
+**Credits.** Graham Watt for the question, the voices and direction; Claude Code for mapping, sound design and all of the code; reviewed by Claude Fable 5.2 and Gemini; Data, NSIDC Sea Ice Index v4 and PIOMAS v2.1; instruments, VSCO 2 Community Edition (CC0); Instrumentation inspired by the brass-and-drums energy of the band Meute, with no samples, recordings or transcriptions of their music; not affiliated with or endorsed by them.
+
+**Lineage.** Another take on [arctic-wheel](#arctic-wheel).
+
+**Changelog.**
+
+- v1.0 (2026-12-01): First card. The audio is the take published on the 30 Day Map Challenge, Day 25 (25 November 2026), unchanged.
 
 # Godbout Outlook
 

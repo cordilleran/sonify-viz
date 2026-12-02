@@ -21,6 +21,7 @@ cut:
     note: The closer. Forty-eight years of Arctic sea ice, one bar a year. It ends unresolved.
 long_sides:
   - okanagan-wy2024
+  - thinning-line
   - climate-pair-pacific
   - climate-pair-atlantic
   - superior-ice
@@ -29,4 +30,4 @@ instruments:
   - lightning-2424-461
 tools:   # not tracks: no card, so the title and line are here
   - {title: Sound Channel Brewer, href: sound-channel-brewer.html, about: choose data-to-sound mappings by ear}
-drums: [godbout-village, regimes-bside]   # never adjacent in the cut (the thinning line joins when it has a card)
+drums: [godbout-village, regimes-bside, thinning-line]   # never adjacent in the cut

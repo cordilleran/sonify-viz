@@ -1,0 +1,23 @@
+---
+title: "The thinning line"
+subtitle: "A drum line on the Arctic seas, 1979 to 2026"
+toc: false
+---
+
+Ten drummers stand on ten Arctic seas. Each plays while its sea holds ice and falls silent as the ice goes, so the music is a map you hear: where the ice is, week by week, for 48 years. It is a take on [The Wheel](arctic-round.qmd), with the same record and the same clock.
+
+```{=html}
+<link rel="stylesheet" href="shared/player.css">
+<div id="player"></div>
+<noscript><audio controls preload="none" src="arctic-line/arctic-genre-drumline-full-v3.mp3"></audio></noscript>
+<script type="module">
+import { mount } from "./shared/player.js";
+const data = await (await fetch("shared/cards.json")).json();
+const t = data.tracks["thinning-line"];
+mount(document.getElementById("player"), { label: "The thinning line", tracks: [{ id: "thinning-line", ...t }] });
+</script>
+```
+
+[Watch it on the map](https://cordilleran.github.io/MapChallenge2026/day25/drumline.html): the drummers, the score and the sea-ice record on the same clock, from the [30 Day Map Challenge, Day 25](https://cordilleran.github.io/MapChallenge2026/day-25.html). [Its card](tracks.qmd#thinning-line) lists every record, what drives each sound, what to be careful about and how to rebuild it.
+
+The music opens with 28 seconds built from the average year of 1979 to 1988, each drummer joining in turn. A trumpet enters when more than 30 % of the Arctic is open water, and a trombone joins above 55 %. It closes with six October days: no drummers, the wheel restarting thin, and an open fifth.

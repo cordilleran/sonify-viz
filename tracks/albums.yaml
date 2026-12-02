@@ -27,8 +27,8 @@
 - id: arctic-round
   title: Arctic Round
   page: arctic-round.qmd
-  about: Forty-eight years of Arctic sea ice, one ice year per bar, as a set of pieces on one record and one clock. The Wheel is the first published.
-  tracks: [arctic-wheel]
+  about: Forty-eight years of Arctic sea ice, one ice year per bar, as a set of pieces on one record and one clock. The set holds The Wheel and its drum-line take, The thinning line.
+  tracks: [arctic-wheel, thinning-line]
 - id: godbout
   title: Godbout Outlook
   page: godbout.qmd
