@@ -131,3 +131,24 @@ def test_wrappers_type_no_tempo():
     for f in ["water-year", "listen", "climate", "meridian", "superior-ice", "regimes", "arctic-round", "godbout"]:
         text = (EX.OUT.parent / f"{f}.qmd").read_text()
         assert not re.search(r"\b\d{2,3} ?bpm\b", text), f
+
+
+def test_kept_editions_are_checked():
+    # M7 (spec §4.7): a kept edition needs a changelog row, a version folder beside the track, and its own bytes
+    import copy
+    _, cards = EX.load_cards()
+    kept = {k: c for k, c in cards.items() if c.get("editions")}
+    assert kept, "the Water Year pair keeps v1.1 (SB24)"
+    for c in kept.values():
+        ed = EX.editions_of(c)
+        assert ed["editions"][0]["src"] == EX.card_mp3(c) and ed["editions"][0]["label"].startswith("v")
+        assert ed["changed"] == c["changelog"][-1]["change"]
+    tid, c = next(iter(kept.items()))
+    bad = copy.deepcopy(c)
+    bad["editions"][0].update(version="0.9", src="elsewhere/x.mp3")
+    probs = EX.validate({tid: bad}, measure=False)
+    assert any("no changelog row" in p for p in probs) and any("version folder" in p for p in probs)
+    if (EX.ROOT / c["editions"][0]["src"]).exists():
+        bad = copy.deepcopy(c)
+        bad["editions"][0]["sha256"] = "0" * 64
+        assert any("does not match its sha256" in p for p in EX.validate({tid: bad}, measure=False))

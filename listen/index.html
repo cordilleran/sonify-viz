@@ -225,6 +225,23 @@ const player = mount(document.getElementById('player'), {label: 'Water Year Ring
            {id: 'okanagan_wy2024', title: 'Okanagan', src: 'okanagan_wy2024.mp3', duration: 469.5, preload: 'metadata'}].sort((a, b) => (b.id === start0) - (a.id === start0)),
   next: {title: 'Flow Regimes', href: '../regimes.html'}});
 const audio = player.audio;   // read-only here: the drawing reads audio.currentTime
+// Kept editions (spec §4.7): the cards give each river its version menu. Each edition's score JSON sits beside its MP3,
+// so the ring, the readout and the voices follow the version that is sounding. Paths in cards.json are from the site root.
+const siteRoot = new URL('../', location.href);
+fetch(new URL('shared/cards.json', siteRoot)).then(r => r.json()).then(({tracks}) => {
+  for (const id of NAMES0) {
+    const card = Object.values(tracks).find(c => c.src === 'listen/' + id + '.mp3');
+    if (card && card.editions) player.setEditions(id, {changed: card.changed,
+      editions: card.editions.map(e => ({...e, src: new URL(e.src, siteRoot).href, preload: 'metadata'}))});
+  }
+}).catch(() => {});   // without the cards the page still plays the latest edition
+player.on('edition', async ({track, edition}) => {
+  const key = edition.src.replace(/\.mp3$/, '.json');
+  try { if (!cache[key]) cache[key] = await (await fetch(key)).json(); } catch (e) { return; }
+  if (player.track() !== track) return;
+  D = cache[key]; particles = []; lastEvent = -1; lastMode = -1; lastT = -1;
+  buildPanels(); sizeRing(); sizeScore(); frame(true);
+});
 let D = null, cache = {}, ringDim = null, ringLit = null, particles = [], lastT = -1, playing = false;
 
 function spell(keyName, modeIdx, deg){
@@ -543,7 +560,7 @@ async function load(name){
   audio.pause(); playing = false; particles = []; lastEvent = -1; lastMode = -1; lastT = -1;
   document.querySelectorAll('.piece').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.name === name)));
   if (!cache[name]) cache[name] = await (await fetch(name + '.json')).json();
-  D = cache[name]; if (player.track().id !== name) player.load(name);
+  D = cache[name]; if (player.track().id !== name || !audio.src.endsWith('/listen/' + name + '.mp3')) player.load(name);   // a kept edition returns to the latest
   buildPanels(); sizeRing(); sizeScore(); frame(true);
   try { localStorage.setItem('wyr-piece', name); } catch (e) {}
   try { const u = new URL(location.href); u.searchParams.set('piece', name); history.replaceState(null, '', u); } catch (e) {}

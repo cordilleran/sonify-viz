@@ -40,12 +40,21 @@ A drought year on the lake, which rose only 0.7 m. It was also the biggest socke
 <script type="module">
 // The shared player adopts each piece's <audio> (its native controls stay as the fallback until then). Starting one
 // pauses the other, and Space goes to the one last played.
+// A track with kept editions (the cards, through shared/cards.json) gets a version menu: v2 and the v1.1 it replaced.
 import { mount } from "./shared/player.js";
+const mounted = [];
 for (const box of document.querySelectorAll(".wy-player")) {
   const au = box.querySelector("audio");
-  mount(box, { audio: au, label: box.dataset.title,
-    tracks: [{ id: box.dataset.id, title: box.dataset.title, src: au.getAttribute("src"), duration: +box.dataset.duration, preload: "none" }] });
+  const src = au.getAttribute("src");
+  mounted.push([src, box.dataset.id, mount(box, { audio: au, label: box.dataset.title,
+    tracks: [{ id: box.dataset.id, title: box.dataset.title, src, duration: +box.dataset.duration, preload: "none" }] })]);
 }
+fetch("shared/cards.json").then((r) => r.json()).then(({ tracks }) => {
+  for (const [src, id, player] of mounted) {
+    const card = Object.values(tracks).find((c) => c.src === src);
+    if (card && card.editions) player.setEditions(id, { editions: card.editions.map((e) => ({ ...e, preload: "none" })), changed: card.changed });
+  }
+}).catch(() => {});   // without the cards the page still plays the latest edition
 </script>
 
 ## How to read this site

@@ -100,6 +100,25 @@ def page_version(c):
     return str(last["page"]) if last.get("page") else None
 
 
+def short(v):
+    """A public version number: "2.0" reads "2", "1.1" stays (spec §4.6)."""
+    v = str(v)
+    return v[:-2] if v.endswith(".0") else v
+
+
+def editions_of(c):
+    """-> the player's edition list for a card with kept editions (spec §4.7, M7), latest first; else None. Each kept
+    edition names its version, the site path of a byte copy, its SHA-256, and whether it shares the latest's timeline.
+    The latest is labelled from the changelog (SB14), and `changed` is the latest row's text, for the "what changed" fold."""
+    kept = c.get("editions") or []
+    if not kept:
+        return None
+    last = c["changelog"][-1]
+    eds = [{"label": "v" + short(last["version"]), "src": card_mp3(c), "same_timeline": True}]
+    eds += [{"label": "v" + short(e["version"]), "src": e["src"], "same_timeline": bool(e.get("same_timeline"))} for e in kept]
+    return {"editions": eds, "changed": last["change"]}
+
+
 def mp3_seconds(path):
     import subprocess
     out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
@@ -134,6 +153,21 @@ def validate(cards, songbook=None, measure=None):
                 s = mp3_seconds(ROOT / card_mp3(c))
                 if s is not None and abs(s - d) > 1.0:
                     bad.append(f"{tid}: duration_s {d} but the MP3 is {s:.1f} s")
+        rows = {str(x.get("master") or x["version"]) for x in c.get("changelog", [])}
+        for e in c.get("editions") or []:   # kept editions (M7): a changelog row, a byte copy that is still the same bytes
+            if str(e.get("version")) not in rows:
+                bad.append(f"{tid}: edition v{e.get('version')} has no changelog row")
+            if not str(e.get("src", "")).startswith(str(Path(card_mp3(c) or "").parent) + "/v"):
+                bad.append(f"{tid}: edition {e.get('src')} must sit in a version folder next to the track (<piece>/vX.Y/)")
+            f = ROOT / str(e.get("src", ""))
+            if f.exists():
+                import hashlib
+                if hashlib.sha256(f.read_bytes()).hexdigest() != e.get("sha256"):
+                    bad.append(f"{tid}: edition {e['src']} does not match its sha256")
+                if measure and e.get("same_timeline"):
+                    s = mp3_seconds(f)
+                    if s is not None and abs(s - c["duration_s"]) > 1.0:
+                        bad.append(f"{tid}: edition {e['src']} is {s:.1f} s, so it does not share the timeline")
     if songbook:
         ids = set(cards)
         listed = [x["id"] for x in songbook["cut"]] + songbook.get("long_sides", []) + songbook.get("instruments", [])
@@ -174,8 +208,9 @@ def card_mp3(c):
 def uncarded(root):
     """-> MP3s the site plays that no track card describes (a publish check: every published track has a card)."""
     root = Path(root)
-    claimed = {card_mp3(c) for c in load_cards()[1].values()}
-    played = [str(f.relative_to(root)) for d in ("listen", "audio", "meridian", "superior-ice", "flow-regimes", "godbout", "arctic-bside/assets", "arctic-line") for f in sorted((root / d).glob("*.mp3"))
+    cards = load_cards()[1].values()
+    claimed = {card_mp3(c) for c in cards} | {e["src"] for c in cards for e in c.get("editions") or []}
+    played = [str(f.relative_to(root)) for d in ("listen", *sorted(str(p.relative_to(root)) for p in root.glob("listen/v*/")), "audio", "meridian", "superior-ice", "flow-regimes", "godbout", "arctic-bside/assets", "arctic-line") for f in sorted((root / d).glob("*.mp3"))
               if not f.name.endswith("_rollcall.mp3")]   # orientation files (a legend in sound), not tracks
     return [f for f in played if f not in claimed]
 
@@ -366,6 +401,8 @@ def frame_outputs(albums, cards):
         tracks[tid] = {"title": c["title"], "src": mp3, "duration": c["duration_s"], "album": album_of[tid],
                        "page": href(tid), "status": c["status"], "place": c["place_short"],
                        "preload": "none" if size > 10_000_000 else "metadata"}
+        if editions_of(c):
+            tracks[tid].update(editions_of(c))
     nxt = {a: {"id": b, "title": cards[b]["title"], "href": href(b)} for a, b in zip(cut, cut[1:])}
     out[GEN / "songbook.md"] = "```{=html}\n" + songbook_html(sb, cards, tracks, album_of) + "```\n"
     out[CARDS_JSON] = json.dumps({"generated_by": "scripts/export_cards.py", "tracks": tracks, "cut": cut, "next": nxt},

@@ -31,6 +31,10 @@ project:
     - listen/granby_wy2024.mp3
     - listen/okanagan_wy2024.json
     - listen/okanagan_wy2024.mp3
+    - listen/v1.1/granby_wy2024.json   # the kept v1.1 editions (songbook M7, SB24)
+    - listen/v1.1/granby_wy2024.mp3
+    - listen/v1.1/okanagan_wy2024.json
+    - listen/v1.1/okanagan_wy2024.mp3
     - figs/granby_wy2024_check.png
     - figs/okanagan_wy2024_check.png
     - figs/climate_pacific_1958_2025_check.png

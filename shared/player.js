@@ -5,7 +5,8 @@
 //   player.time()          live currentTime (or a seek still waiting for metadata): read it inside the piece's own drawing loop
 //   player.track()         the track playing now
 //   player.load(id, {at})  switch track (keeps nothing else); `at` seconds
-//   player.on(ev, fn)      ev: play | pause | seek | ended | track
+//   player.on(ev, fn)      ev: play | pause | seek | ended | track | edition
+//   player.setEditions(id, {editions, changed})   give a track its editions (from cards.json, spec §4.7)
 //   player.audio           the <audio> element, for pieces that need it (Web Audio analysers); do not drive it directly
 //   player.setStrings(s)   relabel the controls (a page with a language switch)
 //   player.relabel()       refresh the position bar's spoken value (after the page redraws, with opts.valueText)
@@ -14,6 +15,9 @@
 // script was written against that element keeps working. opts.strings: { play, pause, playFrom, position, version,
 // next, player, sep } in the page's language (sep: ": ", or " : " in French); English by default. opts.valueText(t, d)
 // returns the position bar's spoken value, for a page whose own clock is not minutes and seconds (Meridian: a date).
+// Editions (M7): a track's `editions` ([{label, src, same_timeline}], latest first) and `changed` (the latest's changelog
+// text) show a version menu and a "what changed" fold while that track is loaded; opts.editions applies to every track.
+// Where both editions share a timeline the switch keeps the playhead; otherwise it starts at 0:00 and says why.
 //
 // Wraps a native <audio>, so the browser still decodes, seeks and handles media keys. Space plays and pauses unless
 // focus is in a text field or on a button (a button handles Space itself). No animation loop runs while paused.
@@ -45,7 +49,8 @@ export function mount(root, opts) {
   const listeners = {};
   const emit = (ev, d) => (listeners[ev] || []).forEach((f) => f(d));
   let cur = tracks[0], raf = 0, dragging = false, fromAt = null, pendingAt = null;   // pendingAt: a seek waiting for metadata   // fromAt: a ?t= start not yet played
-  const S = { play: "Play", pause: "Pause", playFrom: "Play from", position: "Position", version: "Version", next: "Next", player: "Player", sep: ": " };
+  const S = { play: "Play", pause: "Pause", playFrom: "Play from", position: "Position", version: "Version", next: "Next", player: "Player", sep: ": ",
+    latest: "latest", changed: "What changed", ownTimeline: "This version has its own timeline, so it starts from the beginning." };
   Object.assign(S, opts.strings || {});
 
   const audio = opts.audio || el("audio", { preload: "none" });
@@ -60,24 +65,39 @@ export function mount(root, opts) {
   bar.append(scrub, ticks);
   box.append(play, title, bar, clock, audio);
 
-  let edSel = null, edPrev = 0;
-  if (opts.editions && opts.editions.length > 1) {
-    edSel = el("select", { class: "sv-edition", "aria-label": S.version });
-    opts.editions.forEach((e, i) => edSel.append(el("option", { value: String(i) }, e.label + (i === 0 ? " (latest)" : ""))));
-    edSel.addEventListener("change", () => {
-      const e = opts.editions[+edSel.value], prev = opts.editions[edPrev];
-      const keep = !!(e.same_timeline && prev.same_timeline);
-      const at = keep ? audio.currentTime : 0, was = !audio.paused;
-      edPrev = +edSel.value;
-      setSrc(e.src, e.preload);
-      seekWhenReady(at);
-      if (was) audio.play().catch(() => {});
-      note.textContent = keep ? "" : "This version has its own timeline, so it starts from the beginning.";
-    });
-    box.append(edSel);
+  const edSel = el("select", { class: "sv-edition", "aria-label": S.version, hidden: "" });
+  const fold = el("details", { class: "sv-changed", hidden: "" });
+  const foldSum = el("summary", {}, S.changed || "What changed");
+  const foldText = el("p");
+  fold.append(foldSum, foldText);
+  let eds = null, edPrev = 0;
+  edSel.addEventListener("change", () => {
+    const e = eds[+edSel.value], prev = eds[edPrev];
+    const keep = !!(e.same_timeline && prev.same_timeline);
+    const at = keep ? audio.currentTime : 0, was = !audio.paused;
+    edPrev = +edSel.value;
+    pendingAt = null;
+    setSrc(e.src, e.preload || cur.preload);
+    if (keep && at) { if (audio.preload === "none") audio.preload = "metadata"; seekWhenReady(at); }
+    if (was) audio.play().catch(() => {});
+    note.textContent = keep ? "" : S.ownTimeline;
+    label();
+    emit("edition", { track: cur, edition: e, index: edPrev });
+  });
+  function showEditions() {   // the menu and fold belong to the track loaded now
+    eds = (cur.editions && cur.editions.length > 1) ? cur.editions : (opts.editions && opts.editions.length > 1 ? opts.editions : null);
+    edPrev = 0;
+    edSel.replaceChildren();
+    if (eds) eds.forEach((e, i) => edSel.append(el("option", { value: String(i) }, e.label + (i === 0 ? ` (${S.latest})` : ""))));
+    edSel.hidden = !eds;
+    const changed = eds && (cur.changed || opts.changed);
+    fold.hidden = !changed;
+    foldText.textContent = changed || "";
+    if (!eds) note.textContent = "";
   }
+  box.append(edSel);
   const note = el("span", { class: "sv-note", "aria-live": "polite" });
-  box.append(note);
+  box.append(note, fold);
 
   let nextLink = null;
   if (opts.next) {
@@ -132,6 +152,7 @@ export function mount(root, opts) {
     if (fromAt != null && audio.paused) play.textContent = S.play;   // a ?t= offer belongs to the track it was made for
     fromAt = null;
     setSrc(t.src, t.preload);
+    showEditions();
     title.textContent = tracks.length > 1 ? t.title : "";
     if (at && audio.preload === "none") audio.preload = "metadata";
     seekWhenReady(at);
@@ -229,7 +250,9 @@ export function mount(root, opts) {
     play.textContent = !audio.paused ? S.pause : fromAt != null ? `${S.playFrom} ${fmt(fromAt)}` : S.play;
     box.setAttribute("aria-label", opts.label || S.player);
     scrub.setAttribute("aria-label", S.position);
-    if (edSel) edSel.setAttribute("aria-label", S.version);
+    edSel.setAttribute("aria-label", S.version);
+    foldSum.textContent = S.changed;
+    if (eds) eds.forEach((e, i) => { edSel.options[i].textContent = e.label + (i === 0 ? ` (${S.latest})` : ""); });
     if (nextLink) nextLink.textContent = `${S.next}${S.sep}${opts.next.title} →`;
   }
   return {
@@ -239,6 +262,12 @@ export function mount(root, opts) {
     time: () => (pendingAt != null ? pendingAt : audio.currentTime),   // a seek waiting for metadata already counts
     track: () => cur,
     load,
+    setEditions(id, ed) {   // a page that reads cards.json after mounting gives a track its editions this way
+      const t = tracks.find((x) => x.id === id);
+      if (!t || !ed) return;
+      t.editions = ed.editions; t.changed = ed.changed;
+      if (t === cur && !edPrev) showEditions();
+    },
     play: () => audio.play(),
     pause: () => audio.pause(),
     seek: (t) => seekTo(t),

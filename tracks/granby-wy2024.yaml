@@ -49,6 +49,8 @@ lineage:
   parent: null
   variants: [frozen, no-perc, slow]
   remixes: []
+editions:   # earlier editions kept on the site, byte copies of the locked files (songbook SB24); the current MP3 is the latest
+  - {version: "1.1", src: listen/v1.1/granby_wy2024.mp3, sha256: 0b4a9fd40d8bd91aaa4df4ec02aa668a54dc61f6c22c1239e5a0141796e0ce49, same_timeline: true}
 changelog:
   - {version: "1.0", date: 2026-09-25, change: First published version.}
   - {version: "1.0", master: "1.1", date: 2026-11-28, change: "Mastered to -16 LUFS (with the other tracks), true peak under -1.5 dBTP: a gain, and a true-peak limiter on the loudest attacks; the music is unchanged. Before, the MP3 was a plain encode at -20.7 LUFS."}
