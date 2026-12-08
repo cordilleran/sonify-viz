@@ -1,10 +1,10 @@
 """
-Write the Pieces menu of the site's navbar (site/_quarto.yml) from tracks/albums.yaml and
+Write the Pieces menu of the site's navbar (_quarto.yml) from tracks/albums.yaml and
 tracks/songbook.yaml, so a new album appears in the navigation without a hand edit (2026-10-01).
 Menu 1 of songbook M10 (SB31, 2026-12-07): one grouped menu. Start here (the listener's cut on the
 home page), the albums (in the cut's order, then the rest), the instruments and tools, and reference.
 
-  python export_nav.py
+  python scripts/export_nav.py
 
 Only the lines between the `nav:pieces` markers are replaced. tests/test_nav.py checks
 that the file is current, so an album added without running this fails the tests.
@@ -25,11 +25,11 @@ REFERENCE = [("Tracks", "tracks.qmd"), ("Methods & code", "methods.qmd"), ("Glos
 
 
 def albums():
-    return yaml.safe_load((ROOT / "tracks" / "albums.yaml").read_text())
+    return yaml.safe_load((ROOT / "tracks" / "albums.yaml").read_text(encoding="utf-8"))
 
 
 def songbook():
-    return yaml.safe_load((ROOT / "tracks" / "songbook.yaml").read_text())
+    return yaml.safe_load((ROOT / "tracks" / "songbook.yaml").read_text(encoding="utf-8"))
 
 
 def block():
@@ -41,10 +41,14 @@ def block():
         a = album_of[t]
         if a["id"] not in instruments and a not in order:
             order.append(a)
-    item = lambda text, href: f"{INDENT}- href: {href}\n{INDENT}  text: {json.dumps(text, ensure_ascii=False)}"
-    head = lambda text: f"{INDENT}- text: {json.dumps(text, ensure_ascii=False)}"   # an item with no link is a header in Quarto's menus
+    def item(text, href):
+        return f"{INDENT}- href: {href}\n{INDENT}  text: {json.dumps(text, ensure_ascii=False)}"
+
+    def head(text):   # an item with no link is a header in Quarto's menus
+        return f"{INDENT}- text: {json.dumps(text, ensure_ascii=False)}"
+
     rule = f"{INDENT}- text: \"---\""
-    minutes = round(sum(yaml.safe_load((ROOT / "tracks" / f"{x['id']}.yaml").read_text())["duration_s"] for x in sb["cut"]) / 60)
+    minutes = round(sum(yaml.safe_load((ROOT / "tracks" / f"{x['id']}.yaml").read_text(encoding="utf-8"))["duration_s"] for x in sb["cut"]) / 60)
     lines = [head("Start here"), item(f"{sb['title']} · {minutes} min", "index.qmd"), rule, head("Albums")]
     for a in order:
         lines.append(item(a["title"], a["page"]))
@@ -65,5 +69,5 @@ def render(text):
 
 
 if __name__ == "__main__":
-    QUARTO.write_text(render(QUARTO.read_text()))
+    QUARTO.write_text(render(QUARTO.read_text(encoding="utf-8")), encoding="utf-8")
     print(f"{QUARTO.name}: the Pieces menu, {len(albums())} albums")

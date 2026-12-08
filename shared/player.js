@@ -232,7 +232,8 @@ export function mount(root, opts) {
       set("previoustrack", multi ? () => { const i = tracks.indexOf(cur); if (i > 0) load(tracks[i - 1].id, { autoplay: !audio.paused }); } : null);
       if (window.MediaMetadata) ms.metadata = new MediaMetadata({ title: cur.title, artist: "sonify-viz" });
     };
-    if (target() === me) claim();
+    const other = [...document.querySelectorAll("audio")].some((a) => a !== audio && !a.paused);   // the mini player, after a page swap
+    if (target() === me && !other) claim();
     audio.addEventListener("play", claim);
   }
 

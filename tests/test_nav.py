@@ -3,13 +3,13 @@ import export_nav as EN
 
 
 def test_pieces_menu_is_current():
-    text = EN.QUARTO.read_text()
+    text = EN.QUARTO.read_text(encoding="utf-8")
     assert EN.render(text) == text, "run scripts/export_nav.py"
 
 
 def test_every_album_page_is_in_the_menu():
     for a in EN.albums():
-        assert f"href: {a['page']}" in EN.QUARTO.read_text(), a["id"]
+        assert f"href: {a['page']}" in EN.QUARTO.read_text(encoding="utf-8"), a["id"]
 
 
 def test_menu_groups_and_tools():
@@ -21,4 +21,4 @@ def test_menu_groups_and_tools():
     for x in sb.get("tools", []):
         assert x["href"].replace(".html", ".qmd") in block
     assert block.index("index.qmd") < block.index("Albums")
-    assert "text: Tools" not in EN.QUARTO.read_text()
+    assert "text: Tools" not in EN.QUARTO.read_text(encoding="utf-8")

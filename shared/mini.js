@@ -15,6 +15,7 @@
 
 const BASE = new URL("../", import.meta.url);   // the site root (this file is shared/mini.js)
 const KEY = "sv-mini";
+const store = (f) => { try { return f(sessionStorage); } catch (e) { return null; } };   // storage can be refused (cookies blocked)
 const fmt = (s) => { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; };
 
@@ -55,30 +56,39 @@ function titleOf(a) {
 function show(a) {
   const c = cardOf(a.currentSrc || a.src);
   title.textContent = titleOf(a);
-  if (c) { const u = new URL(c.page, BASE); if (a.currentTime >= 1) u.searchParams.set("t", String(Math.floor(a.currentTime))); title.href = u.href; }
-  else title.removeAttribute("href");
+  linkTo(a, c);
   title.title = c ? "Open this piece at this moment" : "";
   box.hidden = false;
   document.body.classList.add("sv-mini-on");
 }
+function linkTo(a, c = cardOf(a.currentSrc || a.src)) {   // the title opens the piece at this moment
+  if (!c) { title.removeAttribute("href"); return; }
+  const u = new URL(c.page, BASE), t = Math.floor(a === audio && pendingAt != null ? pendingAt : a.currentTime);
+  if (t >= 1) u.searchParams.set("t", String(t));
+  if (title.href !== u.href) title.href = u.href;
+}
 let tick = 0;
+let pendingAt = null;   // a time to seek to once the new file's metadata is in (a new src resets readyState at once)
+audio.addEventListener("loadedmetadata", () => { if (pendingAt != null) { audio.currentTime = pendingAt; pendingAt = null; draw(); } });
 function draw() {
   const a = owner;
   if (!a) return;
   const playing = !a.paused;
   if (resumeAt == null) play.textContent = playing ? "Pause" : "Play";
   play.setAttribute("aria-label", `${resumeAt != null ? play.textContent : playing ? "Pause" : "Play"}: ${title.textContent}`);
-  clock.textContent = `${fmt(a.currentTime)} / ${fmt(a.duration || cardOf(a.currentSrc)?.duration)}`;
+  const at = a === audio && pendingAt != null ? pendingAt : a.currentTime;
+  clock.textContent = `${fmt(at)} / ${fmt(a.duration || cardOf(a.currentSrc)?.duration)}`;
+  linkTo(a);
   clearTimeout(tick);
-  if (playing) tick = setTimeout(() => { draw(); if (owner && title.href) show(owner); }, 500);   // twice a second: no animation loop
+  if (playing) tick = setTimeout(draw, 500);   // twice a second for a page's or a frame's player (no animation loop)
 }
 function onPlay(e) {
   const a = e.target;
   if (!a || !/^(AUDIO|VIDEO)$/.test(a.tagName || "")) return;   // not instanceof: a frame's elements have its own constructors
   owner = a;
   resumeAt = null;
-  if (a === audio) { for (const o of allAudio()) if (!o.paused) o.pause(); }   // one sound at a time
-  else if (!audio.paused) audio.pause();
+  if (a !== audio) pendingAt = null;   // the mini player's pending seek is moot once another sound starts
+  for (const o of [audio, ...allAudio()]) if (o !== a && !o.paused) o.pause();   // one sound at a time
   show(a);
   draw();
 }
@@ -98,7 +108,7 @@ function hookFrames() {
   for (const f of document.querySelectorAll("iframe")) {
     const h = () => { try { hook(f.contentDocument); } catch (e) { /* not ours */ } };
     h();
-    if (!f.__svMini) { f.__svMini = true; f.addEventListener("load", () => { try { f.contentDocument.__svMini = false; } catch (e) { /* not ours */ } h(); }); }
+    if (!f.__svMini) { f.__svMini = true; f.addEventListener("load", h); }   // a newly loaded frame has a new document, not yet hooked
   }
 }
 
@@ -110,27 +120,29 @@ play.addEventListener("click", () => {
 stop.addEventListener("click", () => {
   for (const a of [audio, ...allAudio()]) if (!a.paused) a.pause();
   audio.removeAttribute("src"); audio.load();
-  owner = null; resumeAt = null;
+  owner = null; resumeAt = null; pendingAt = null;
   box.hidden = true;
   document.body.classList.remove("sv-mini-on");
-  sessionStorage.removeItem(KEY);
+  store((s) => s.removeItem(KEY));
   live.textContent = "Player closed";
 });
 audio.addEventListener("timeupdate", () => { if (owner === audio) draw(); });
-audio.addEventListener("ended", () => {   // the cut runs on (SB31)
+function playNext() {   // the cut runs on (SB31)
   const c = cardOf(audio.currentSrc), nx = c && cards?.next?.[c.id];
   if (!nx) return;
+  pendingAt = null;
   audio.src = new URL(cards.tracks[nx.id].src, BASE).href;
   audio.play().catch(() => {});
   live.textContent = `Next in the cut: ${cards.tracks[nx.id].title}`;
-});
+}
+audio.addEventListener("ended", playNext);
 if ("mediaSession" in navigator) {   // the lock screen follows the mini player while it plays (SB18)
   audio.addEventListener("play", () => {
     const ms = navigator.mediaSession, set = (k, f) => { try { ms.setActionHandler(k, f); } catch (e) { /* unsupported */ } };
     set("play", () => audio.play());
     set("pause", () => audio.pause());
     const c = cardOf(audio.currentSrc), nx = c && cards?.next?.[c.id];
-    set("nexttrack", nx ? () => { audio.currentTime = audio.duration || 1e9; } : null);
+    set("nexttrack", nx ? playNext : null);
     set("previoustrack", null);
     if (window.MediaMetadata) ms.metadata = new MediaMetadata({ title: title.textContent, artist: "sonify-viz" });
   });
@@ -149,9 +161,7 @@ document.addEventListener("keydown", (e) => {
 function carry(a, autoplay) {   // put a page's sound into the mini player at the same moment
   audio.src = a.currentSrc || a.src;
   audio.preload = "metadata";
-  const at = a.currentTime;
-  if (audio.readyState > 0) audio.currentTime = at;
-  else audio.addEventListener("loadedmetadata", () => { audio.currentTime = at; draw(); }, { once: true });
+  pendingAt = a.currentTime;
   owner = audio;
   show(audio);
   if (autoplay) { const o = a; audio.play().then(() => o.pause()).catch(() => {}); }
@@ -160,20 +170,19 @@ function carry(a, autoplay) {   // put a page's sound into the mini player at th
 addEventListener("pagehide", () => {
   const a = owner;
   if (!a || !(a.currentSrc || a.src) || (a.paused && a.currentTime < 1 && resumeAt == null)) return;
-  sessionStorage.setItem(KEY, JSON.stringify({ src: a.currentSrc || a.src, t: resumeAt ?? a.currentTime, playing: !a.paused || resumeAt != null }));
+  store((s) => s.setItem(KEY, JSON.stringify({ src: a.currentSrc || a.src, t: resumeAt ?? a.currentTime, playing: !a.paused || resumeAt != null })));
 });
 async function resume() {
   let st = null;
-  try { st = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { /* ignore */ }
-  sessionStorage.removeItem(KEY);
+  try { st = JSON.parse(store((s) => s.getItem(KEY)) || "null"); } catch (e) { /* ignore */ }
+  store((s) => s.removeItem(KEY));
   if (!st?.src) return;
   await cardsReady;
   audio.src = st.src;
   audio.preload = "metadata";
-  audio.addEventListener("loadedmetadata", () => { audio.currentTime = st.t; draw(); }, { once: true });
+  pendingAt = st.t;
   owner = audio;
   show(audio);
-  clock.textContent = fmt(st.t);
   if (!st.playing) return draw();
   try { await audio.play(); }
   catch (e) {   // this browser wants a press on each page it was not clicked into
@@ -206,7 +215,8 @@ function afterBody(doc) {   // Quarto's per-page set-up (anchors, code copy, cro
   const src = doc.getElementById("quarto-html-after-body")?.textContent || "";
   const open = 'window.document.addEventListener("DOMContentLoaded", function (event) {';
   const body = src.trim();
-  if (!body.startsWith(open) || !body.endsWith("});")) return;
+  if (!body) return;
+  if (!body.startsWith(open) || !body.endsWith("});")) { console.warn("mini.js: Quarto's after-body script has a new shape; page set-up skipped"); return; }
   const s = document.createElement("script");
   s.textContent = `(function (event) {${body.slice(open.length, -3)}})(new Event("DOMContentLoaded"));`;
   document.getElementById("quarto-html-after-body")?.replaceWith(Object.assign(s, { id: "quarto-html-after-body" }));
@@ -226,9 +236,11 @@ async function go(href, push) {
   if (owner && owner !== audio && owner.isConnected !== false && (owner.currentSrc || owner.src)) {
     const was = !owner.paused;
     if (was || owner.currentTime >= 1) carry(owner, was);
+    else { owner = null; box.hidden = true; document.body.classList.remove("sv-mini-on"); }   // nothing worth keeping
   }
   for (const a of allAudio()) if (!a.paused) a.pause();   // nothing left playing in the page being swapped out
   if (push) history.pushState({ sv: 1 }, "", u.href);
+  here = u.pathname + u.search;
   for (const l of doc.head.querySelectorAll("link[rel=stylesheet]")) {   // a page's own stylesheet, if it has one the others lack
     if (![...document.head.querySelectorAll("link[rel=stylesheet]")].some((m) => m.href === l.href)) document.head.append(document.importNode(l, true));
   }
@@ -242,12 +254,14 @@ async function go(href, push) {
   for (const s of fresh.querySelectorAll("script")) rerun(s, swapN);
   afterBody(doc);
   for (const l of document.querySelectorAll("#quarto-header .nav-link, #quarto-header .dropdown-item")) {
-    const on = l.href && l.href.split("#")[0] === u.href.split("#")[0];
+    const lu = l.href ? new URL(l.href) : null;
+    const on = !!lu && lu.origin === u.origin && lu.pathname.replace(/\/$/, "/index.html") === u.pathname.replace(/\/$/, "/index.html");
     l.classList.toggle("active", on);
     on ? l.setAttribute("aria-current", "page") : l.removeAttribute("aria-current");
   }
   document.querySelectorAll("#quarto-header .dropdown-menu.show, #quarto-header .dropdown-toggle.show").forEach((m) => m.classList.remove("show"));
   document.getElementById("navbarCollapse")?.classList.remove("show");
+  document.querySelectorAll("#quarto-header [aria-expanded='true']").forEach((t) => t.setAttribute("aria-expanded", "false"));
   const target = u.hash && document.getElementById(decodeURIComponent(u.hash.slice(1)));
   if (target) target.scrollIntoView();
   else if (push) scrollTo(0, 0);
@@ -263,7 +277,11 @@ document.addEventListener("click", (e) => {
   go(a.href, true);
 });
 history.scrollRestoration = "manual";
-addEventListener("popstate", () => go(location.href, false));
+let here = location.pathname + location.search;   // Back over an in-page #link stays native: no refetch
+addEventListener("popstate", () => {
+  if (location.pathname + location.search === here) return;
+  go(location.href, false);
+});
 
 // ---- start ----
 const nav = document.querySelector("#quarto-header nav .container-fluid") || document.querySelector("#quarto-header nav");
