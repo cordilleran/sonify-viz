@@ -21,6 +21,8 @@ project:
     - lightning.qmd
     - sound-channel-brewer.qmd
     - tracks.qmd
+    - changelog.qmd
+    - remixes.qmd
     - glossary.qmd
     - about.qmd
     - accessibility.qmd
@@ -134,6 +136,10 @@ website:
           - text: "Reference"
           - href: tracks.qmd
             text: "Tracks"
+          - href: changelog.qmd
+            text: "Changelog"
+          - href: remixes.qmd
+            text: "Remixes"
           - href: methods.qmd
             text: "Methods & code"
           - href: glossary.qmd

@@ -184,3 +184,6 @@ iframe.companion { width: 100%; border: 0; display: block; min-height: 900px; ba
 
 // the Pieces menu's group headers (songbook M10 menu 1): the theme's dimmed grey failed contrast; no capitals (interface text rule)
 .navbar .dropdown-header { color: $muted; text-transform: none; letter-spacing: .02em; font-family: $font-family-monospace; font-size: .8rem; padding-top: .6rem; }
+
+// code comments: the nord highlight grey failed contrast on the code background (axe, remixes page, 12-07)
+div.sourceCode code span.co, pre code span.co { color: $muted; }

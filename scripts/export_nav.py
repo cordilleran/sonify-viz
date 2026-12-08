@@ -21,7 +21,8 @@ START, END = "# nav:pieces start", "# nav:pieces end"
 INDENT = " " * 10
 # companions that sit under their album in the menu
 COMPANIONS = {"water-year": [("Water Year: listen with the rings", "listen.qmd")]}
-REFERENCE = [("Tracks", "tracks.qmd"), ("Methods & code", "methods.qmd"), ("Glossary", "glossary.qmd")]
+REFERENCE = [("Tracks", "tracks.qmd"), ("Changelog", "changelog.qmd"), ("Remixes", "remixes.qmd"), ("Methods & code", "methods.qmd"),
+             ("Glossary", "glossary.qmd")]
 
 
 def albums():

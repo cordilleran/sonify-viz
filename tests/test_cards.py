@@ -155,3 +155,22 @@ def test_kept_editions_are_checked():
         bad = copy.deepcopy(c)
         bad["editions"][0]["sha256"] = "0" * 64
         assert any("does not match its sha256" in p for p in EX.validate({tid: bad}, measure=False))
+
+
+def test_changelog_and_remixes_pages():
+    # M6 (spec §4.5): every changelog row of every card is on the changelog page, newest day first; both pages are
+    # rendered and in the menu; the remixes page says "None yet" until a card is a remix
+    albums, cards = EX.load_cards()
+    page = EX.changelog_qmd(cards)
+    assert page.count("\n- [") == sum(len(c["changelog"]) for c in cards.values())
+    months = [line[3:] for line in page.splitlines() if line.startswith("## ")]
+    keys = [(int(m.split()[1]), EX.MONTHS.index(m.split()[0])) for m in months]
+    assert keys == sorted(keys, reverse=True) and len(set(keys)) == len(keys)
+    remixes = [c for c in cards.values() if (c.get("lineage") or {}).get("kind") == "remix"]
+    assert ("None yet" in EX.remixes_qmd(cards)) == (not remixes)
+    fake = dict(cards, x_remix={"id": "x-remix", "title": "A made-up remix", "lineage": {"kind": "remix", "parent": "granby-wy2024"}})
+    page = EX.remixes_qmd(fake)
+    assert "None yet" not in page and "[A made-up remix](tracks.qmd#x-remix), a remix of [" in page
+    quarto = (EX.SITE / "_quarto.yml").read_text(encoding="utf-8")
+    for name in ("changelog.qmd", "remixes.qmd"):
+        assert f"- {name}" in quarto and f"href: {name}" in quarto
