@@ -74,7 +74,10 @@ export function mount(root, opts) {
   edSel.addEventListener("change", () => {
     const e = eds[+edSel.value], prev = eds[edPrev];
     const keep = !!(e.same_timeline && prev.same_timeline);
-    const at = keep ? audio.currentTime : 0, was = !audio.paused;
+    // a seek or ?t= offer still waiting for metadata counts as the playhead (preload "none" pages)
+    const now = pendingAt != null ? pendingAt : (fromAt != null && audio.readyState < 1 ? fromAt : audio.currentTime);
+    const at = keep ? now : 0, was = !audio.paused;
+    if (!keep && fromAt != null) { fromAt = null; if (!was) play.textContent = S.play; }
     edPrev = +edSel.value;
     pendingAt = null;
     setSrc(e.src, e.preload || cur.preload);
@@ -92,8 +95,9 @@ export function mount(root, opts) {
     edSel.hidden = !eds;
     const changed = eds && (cur.changed || opts.changed);
     fold.hidden = !changed;
+    fold.open = false;
     foldText.textContent = changed || "";
-    if (!eds) note.textContent = "";
+    note.textContent = "";
   }
   box.append(edSel);
   const note = el("span", { class: "sv-note", "aria-live": "polite" });

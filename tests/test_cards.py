@@ -148,6 +148,9 @@ def test_kept_editions_are_checked():
     bad["editions"][0].update(version="0.9", src="elsewhere/x.mp3")
     probs = EX.validate({tid: bad}, measure=False)
     assert any("no changelog row" in p for p in probs) and any("version folder" in p for p in probs)
+    bad = copy.deepcopy(c)
+    bad["editions"][0]["src"] = ""
+    assert any("is missing" in p for p in EX.validate({tid: bad}, measure=False))   # an empty path is not the folder
     if (EX.ROOT / c["editions"][0]["src"]).exists():
         bad = copy.deepcopy(c)
         bad["editions"][0]["sha256"] = "0" * 64

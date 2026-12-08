@@ -235,10 +235,14 @@ fetch(new URL('shared/cards.json', siteRoot)).then(r => r.json()).then(({tracks}
       editions: card.editions.map(e => ({...e, src: new URL(e.src, siteRoot).href, preload: 'metadata'}))});
   }
 }).catch(() => {});   // without the cards the page still plays the latest edition
+const scoreUrl = src => new URL(src.replace(/\.mp3$/, '.json'), location.href).href;   // one cache key per score, whichever edition
 player.on('edition', async ({track, edition}) => {
-  const key = edition.src.replace(/\.mp3$/, '.json');
-  try { if (!cache[key]) cache[key] = await (await fetch(key)).json(); } catch (e) { return; }
-  if (player.track() !== track) return;
+  const key = scoreUrl(edition.src);
+  if (!cache[key]) {
+    try { const r = await fetch(key); if (!r.ok) throw new Error(r.status); cache[key] = await r.json(); }
+    catch (e) { console.error('score for this version did not load', e); return; }   // the picture keeps the score it has
+  }
+  if (player.track() !== track || audio.src !== new URL(edition.src, location.href).href) return;   // a later switch won
   D = cache[key]; particles = []; lastEvent = -1; lastMode = -1; lastT = -1;
   buildPanels(); sizeRing(); sizeScore(); frame(true);
 });
@@ -559,8 +563,9 @@ function loop(){ frame(); if (playing) requestAnimationFrame(loop); }
 async function load(name){
   audio.pause(); playing = false; particles = []; lastEvent = -1; lastMode = -1; lastT = -1;
   document.querySelectorAll('.piece').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.name === name)));
-  if (!cache[name]) cache[name] = await (await fetch(name + '.json')).json();
-  D = cache[name]; if (player.track().id !== name || !audio.src.endsWith('/listen/' + name + '.mp3')) player.load(name);   // a kept edition returns to the latest
+  const key = scoreUrl(name + '.mp3');
+  if (!cache[key]) cache[key] = await (await fetch(key)).json();
+  D = cache[key]; if (player.track().id !== name || !audio.src.endsWith('/listen/' + name + '.mp3')) player.load(name);   // a kept edition returns to the latest
   buildPanels(); sizeRing(); sizeScore(); frame(true);
   try { localStorage.setItem('wyr-piece', name); } catch (e) {}
   try { const u = new URL(location.href); u.searchParams.set('piece', name); history.replaceState(null, '', u); } catch (e) {}

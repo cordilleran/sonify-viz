@@ -25,7 +25,7 @@ The home page is a songbook: the listener's cut plays six pieces in order, about
 | Path | Contents |
 |---|---|
 | `index.qmd`, `listen.qmd`, `methods.qmd`, `styles.scss`, `_quarto.yml` | Quarto website source; GitHub Actions renders and publishes it |
-| `listen/` | the Water Year Rings listening companion (one HTML file, no framework), its data, audio and self-hosted fonts |
+| `listen/` | the Water Year Rings listening companion (one HTML file, no framework), its data, audio and self-hosted fonts; `listen/v1.1/` keeps the v1.1 masters and scores as an earlier edition, named on each card under `editions` and offered by the player's version menu |
 | `audio/`, `climate/` | the Climate Pair audio, its generated listening guides, and the spiral visualizer (`viz.js`, one canvas script, no framework, with its data `viz_*.json`) |
 | `scripts/` | the Python pipeline: data pulls (including `fetch_aifs_open.py`, ECMWF open data by byte range), harmony and instrument engines, the scores, QA plots, exports for the pages |
 | `data/` | cached data used by the pieces; restricted series (Wells Dam counts, sunspots, ocean heat content) are fetched, not stored |

@@ -12,6 +12,7 @@ A card whose version disagrees with the lock stops the export
 YAML and never reach the page.
 """
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -109,12 +110,13 @@ def short(v):
 def editions_of(c):
     """-> the player's edition list for a card with kept editions (spec §4.7, M7), latest first; else None. Each kept
     edition names its version, the site path of a byte copy, its SHA-256, and whether it shares the latest's timeline.
-    The latest is labelled from the changelog (SB14), and `changed` is the latest row's text, for the "what changed" fold."""
+    The latest is labelled from the last audio row of the changelog (SB14: a remaster's `master` number counts, a
+    page-only row does not), and `changed` is that row's text, for the "what changed" fold."""
     kept = c.get("editions") or []
     if not kept:
         return None
-    last = c["changelog"][-1]
-    eds = [{"label": "v" + short(last["version"]), "src": card_mp3(c), "same_timeline": True}]
+    last = [x for x in c["changelog"] if not x.get("page")][-1]
+    eds = [{"label": "v" + short(last.get("master") or last["version"]), "src": card_mp3(c), "same_timeline": True}]
     eds += [{"label": "v" + short(e["version"]), "src": e["src"], "same_timeline": bool(e.get("same_timeline"))} for e in kept]
     return {"editions": eds, "changed": last["change"]}
 
@@ -160,8 +162,9 @@ def validate(cards, songbook=None, measure=None):
             if not str(e.get("src", "")).startswith(str(Path(card_mp3(c) or "").parent) + "/v"):
                 bad.append(f"{tid}: edition {e.get('src')} must sit in a version folder next to the track (<piece>/vX.Y/)")
             f = ROOT / str(e.get("src", ""))
-            if f.exists():
-                import hashlib
+            if not e.get("src") or (not f.is_file() and card_mp3(c) and (ROOT / card_mp3(c)).exists()):   # the audio is here, so the copy should be
+                bad.append(f"{tid}: edition {e.get('src')} is missing")
+            if e.get("src") and f.is_file():
                 if hashlib.sha256(f.read_bytes()).hexdigest() != e.get("sha256"):
                     bad.append(f"{tid}: edition {e['src']} does not match its sha256")
                 if measure and e.get("same_timeline"):
@@ -210,7 +213,8 @@ def uncarded(root):
     root = Path(root)
     cards = load_cards()[1].values()
     claimed = {card_mp3(c) for c in cards} | {e["src"] for c in cards for e in c.get("editions") or []}
-    played = [str(f.relative_to(root)) for d in ("listen", *sorted(str(p.relative_to(root)) for p in root.glob("listen/v*/")), "audio", "meridian", "superior-ice", "flow-regimes", "godbout", "arctic-bside/assets", "arctic-line") for f in sorted((root / d).glob("*.mp3"))
+    dirs = ("listen", "audio", "meridian", "superior-ice", "flow-regimes", "godbout", "arctic-bside/assets", "arctic-line")
+    played = [str(f.relative_to(root)) for d in dirs for pat in ("*.mp3", "v*/*.mp3") for f in sorted((root / d).glob(pat))   # kept editions sit in <piece>/vX.Y/
               if not f.name.endswith("_rollcall.mp3")]   # orientation files (a legend in sound), not tracks
     return [f for f in played if f not in claimed]
 
