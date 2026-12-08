@@ -62,7 +62,7 @@
      "same_timeline": true
     }
    ],
-   "changed": "Redesigned after Graham's listen: soft tuned ice ticks and, on the coldest days, a slow, low singing-ice glide replace the crackle and chirps; a glass ping at freeze and a low drop at breakup, scaled by how long the ice lasts; whole bird phrases; daily envelopes in place of two-bar steps, with a cello an octave under the violins. Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. Mastered to -16 LUFS."
+   "changed": "Redesigned. Soft ice ticks, and on the coldest days a low singing-ice glide, replace the crackle; a glass ping at freeze and a low drop at breakup; whole bird phrases; a cello under the violins. Engine fixes."
   },
   "meridian-daylight": {
    "title": "Meridian Chorus, daylight",
@@ -105,7 +105,7 @@
      "same_timeline": true
     }
    ],
-   "changed": "Redesigned after Graham's listen: frost becomes a bowed-glass tone, Superior Ice Year's ice voice, through each cold spell; heat becomes two violins rubbing low and dark, following the water temperature day by day; longer, whole bird phrases; daily envelopes with a cello an octave under the violins, and a pad that breathes with day length. Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. Mastered to -18 LUFS."
+   "changed": "Redesigned. Frost becomes a bowed-glass tone; heat becomes two low violins that follow the water temperature; whole bird phrases; a cello under the violins and a pad that breathes with day length. Engine fixes."
   },
   "regimes-bside": {
    "title": "Flow Regimes",

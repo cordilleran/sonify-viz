@@ -69,4 +69,4 @@ lineage:
   variants: []
   remixes: []
 changelog:
-  - {version: "1.0", date: 2026-12-01, change: "First card. The audio is the take published on the 30 Day Map Challenge, Day 25 (25 November 2026), unchanged."}
+  - {version: "1.0", date: 2026-12-01, change: "First card. The audio is the Day 25 take from the 30 Day Map Challenge, unchanged."}

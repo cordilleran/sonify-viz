@@ -20,7 +20,7 @@ a name to overrides plus an optional `note`. A variant renders as
 A REMIX is a new track built from a parent (remixes/*.yaml):
 
     remix: granby-wy2024-dusk          # the new track's id
-    parent: {piece: granby, track: granby-wy2024, version: "1.0"}
+    parent: {piece: granby, track: granby-wy2024, version: "2.0"}
     keeps: [the Granby and Burrell flow records, the ice record, the mapping]
     changes: {bpm: 60, mute: [perc], mode: Dorian}
     credits: [{name: ..., role: remix}]

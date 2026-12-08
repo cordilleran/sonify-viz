@@ -4,7 +4,7 @@ A remix is a new track built from a published one: it names its parent track and
 
 ```yaml
 remix: granby-wy2024-dusk            # the new track's id (lowercase, hyphens)
-parent: {piece: granby, track: granby-wy2024, version: "1.0"}
+parent: {piece: granby, track: granby-wy2024, version: "2.0"}
 keeps: [Granby and Burrell Creek flow, the ice record, the layer mapping]
 changes: {bpm: 60, mode: Dorian, mute: [perc]}
 credits:

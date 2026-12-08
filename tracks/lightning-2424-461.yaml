@@ -60,5 +60,5 @@ lineage:
   variants: []
   remixes: []
 changelog:
-  - {version: "1.0", date: 2026-10-25, change: "First published version: drums by distance, weather voices at a moving pin, three harmony versions."}
-  - {version: "1.0", page: "1.1", date: 2026-11-10, change: "Map upgrade for MapChallenge Day 11: Sentinel-2 and hillshade relief tiles, afterglow flashes; the sound is unchanged."}
+  - {version: "1.0", date: 2026-10-25, change: "First published version: drums by distance, weather voices at a moving pin."}
+  - {version: "1.0", page: "1.1", date: 2026-11-10, change: "Map upgrade: relief tiles and afterglow flashes. Sound unchanged."}

@@ -67,8 +67,8 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- v2.0 (2026-11-28): Redesigned after Graham's listen: soft tuned ice ticks and, on the coldest days, a slow, low singing-ice glide replace the crackle and chirps; a glass ping at freeze and a low drop at breakup, scaled by how long the ice lasts; whole bird phrases; daily envelopes in place of two-bar steps, with a cello an octave under the violins. Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. Mastered to -16 LUFS.
-- master 1.1, audio v1.0 (2026-11-28): Mastered to -16 LUFS (with the other tracks), true peak under -1.5 dBTP: a gain, and a true-peak limiter on the loudest attacks; the music is unchanged. Before, the MP3 was a plain encode at -20.7 LUFS.
+- v2.0 (2026-11-28): Redesigned. Soft ice ticks, and on the coldest days a low singing-ice glide, replace the crackle; a glass ping at freeze and a low drop at breakup; whole bird phrases; a cello under the violins. Engine fixes.
+- master 1.1, audio v1.0 (2026-11-28): Remastered to -16 LUFS, like the other tracks. Music unchanged.
 - v1.0 (2026-09-25): First published version.
 
 ## Okanagan, water year 2024 {#okanagan-wy2024}
@@ -126,8 +126,8 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- v2.0 (2026-11-28): Redesigned after Graham's listen: frost becomes a bowed-glass tone, Superior Ice Year's ice voice, through each cold spell; heat becomes two violins rubbing low and dark, following the water temperature day by day; longer, whole bird phrases; daily envelopes with a cello an octave under the violins, and a pad that breathes with day length. Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. Mastered to -18 LUFS.
-- master 1.1, audio v1.0 (2026-11-28): Mastered to -18 LUFS (2 dB under the other tracks, to keep the lake's range), true peak under -1.5 dBTP: a gain, and a true-peak limiter on the loudest attacks; the music is unchanged. Before, the MP3 was a plain encode at -23.6 LUFS.
+- v2.0 (2026-11-28): Redesigned. Frost becomes a bowed-glass tone; heat becomes two low violins that follow the water temperature; whole bird phrases; a cello under the violins and a pad that breathes with day length. Engine fixes.
+- master 1.1, audio v1.0 (2026-11-28): Remastered to -18 LUFS, 2 dB under the others to keep the lake's range. Music unchanged.
 - v1.0 (2026-09-25): First published version.
 
 # Climate Pair
@@ -186,8 +186,8 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- v2.1 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged. The compressor change narrows the loudness range a little (7.0 to 5.6 LU).
-- v2.0 (2026-09-25): First published version. The Kettle River replaced the Granby as the valley link (the Granby record has a 1958-66 gap); West Pacific typhoons (IBTrACS) and ocean heat content (IAP) were added; storm levels rebalanced so the rise is heard.
+- v2.1 (2026-11-28): Engine fixes: smoother note joins, steadier compression, even reverb. Arrangement unchanged. Loudness range a little narrower.
+- v2.0 (2026-09-25): First published version. The Kettle River replaces the Granby (its record has a 1958-66 gap); adds West Pacific typhoons (IBTrACS) and ocean heat (IAP); storms rebalanced so the rise is heard.
 - v1.0 (2026-09-25): First render, not published.
 
 ## Climate Pair: Atlantic {#climate-pair-atlantic}
@@ -243,8 +243,8 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- v2.1 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged. The compressor change narrows the loudness range a little (5.7 to 4.4 LU).
-- v2.0 (2026-09-25): First published version. Ocean heat content (IAP) and Arctic sea ice (NSIDC) were added; storm levels rebalanced so the rise is heard.
+- v2.1 (2026-11-28): Engine fixes: smoother note joins, steadier compression, even reverb. Arrangement unchanged. Loudness range a little narrower.
+- v2.0 (2026-09-25): First published version. Adds ocean heat (IAP) and Arctic sea ice (NSIDC); storms rebalanced so the rise is heard.
 - v1.0 (2026-09-25): First render, not published.
 
 # Meridian Chorus
@@ -294,9 +294,9 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- v0.3 (2026-11-28): Retuned for depth after Graham's listen. The North Pole's high A and its glass an octave above had fused into a held ringing tone through the northern summer: the top sky voices are now ear-weighted (the high A 7 dB down), and the glass glints now and then, a fifth or a fourth off its voice's note. Sea ice now muffles the sea rather than silencing it, so the floor's two deepest notes sound under the polar ice, and each sea note has a sine at its own fundamental. The hall is darker and longer. Below 60 Hz the mix gains about 13 dB.
-- v0.2 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
-- v0.1 (2026-09-28): First published version (layer 2.1: sea on its own floor, by hemisphere).
+- v0.3 (2026-11-28): Retuned for depth: softer high sky voices, glass that glints now and then, sea ice that muffles the sea instead of silencing it, and a fuller low end.
+- v0.2 (2026-11-28): Engine fixes: smoother note joins, steadier compression, even reverb. Arrangement unchanged.
+- v0.1 (2026-09-28): First published version.
 
 ## Meridian Chorus, daylight {#meridian-daylight}
 
@@ -336,8 +336,8 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- v0.3 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
-- v0.2 (2026-09-27): After a blind two-model review: an even daytime level at every latitude, the pentatonic chord restored, the poles' breathing fixed. Re-locked 2026-09-28 with unchanged audio.
+- v0.3 (2026-11-28): Engine fixes: smoother note joins, steadier compression, even reverb. Arrangement unchanged.
+- v0.2 (2026-09-27): An even daytime level at every latitude, the pentatonic chord restored, the poles' breathing fixed.
 - v0.1 (2026-09-27): First render.
 
 # Superior Ice Year
@@ -401,10 +401,10 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- v1.1 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
-- page 1.1, audio v1.0 (2026-09-29): The picture only; the audio is unchanged. The map becomes one Blender render per day under toggleable overlays, with the data as measured behind a line you drag.
-- v1.0 (2026-09-29): The long version as the main track, with the ghost and its coda, a deep-water hum, distance-modelled crackles, staggered events and the pitch-loudness tilt, chosen by Graham on an A/B bench. Fixes a v0.2 bug in the ghost's pitch (summed at too low a precision, it stepped between wrong notes, mostly about 2.5 semitones sharp).
-- v0.2 (2026-09-28): After a first listen: fewer, more distant birds; quieter, wetter events; a softer ghost.
+- v1.1 (2026-11-28): Engine fixes: smoother note joins, steadier compression, even reverb. Arrangement unchanged.
+- page 1.1, audio v1.0 (2026-09-29): Picture only: a rendered map for each day, with the measured data behind a drag line. Audio unchanged.
+- v1.0 (2026-09-29): The long version becomes the main track, with the ghost and its coda, a deep-water hum and more natural crackles. Fixes a bug that put the ghost about 2.5 semitones sharp.
+- v0.2 (2026-09-28): Fewer, more distant birds; quieter events; a softer ghost.
 - v0.1 (2026-09-28): First render.
 
 ## Superior Ice Year, shorter {#superior-ice-short}
@@ -442,8 +442,8 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- v0.3 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
-- v0.2 (2026-09-28): After a first listen: fewer, more distant birds; quieter, wetter events.
+- v0.3 (2026-11-28): Engine fixes: smoother note joins, steadier compression, even reverb. Arrangement unchanged.
+- v0.2 (2026-09-28): Fewer, more distant birds; quieter events.
 - v0.1 (2026-09-28): First render.
 
 # Flow Regimes
@@ -499,8 +499,8 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- v1.1 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
-- v1.0 (2026-09-30): First published render.
+- v1.1 (2026-11-28): Engine fixes: smoother note joins, steadier compression, even reverb. Arrangement unchanged.
+- v1.0 (2026-09-30): First published version.
 
 # Arctic Round
 
@@ -556,9 +556,9 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- v1.1 (2026-11-28): Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. The arrangement is unchanged.
-- page 1.1, audio v1.0 (2026-10-31): Page update, music unchanged: the player moves while the map loads, load progress shows, and the notes fold.
-- v1.0 (2026-10-10): First published render (take 3).
+- v1.1 (2026-11-28): Engine fixes: smoother note joins, steadier compression, even reverb. Arrangement unchanged.
+- page 1.1, audio v1.0 (2026-10-31): Page update: the player works while the map loads. Music unchanged.
+- v1.0 (2026-10-10): First published version.
 
 ## The thinning line (Arctic Round) {#thinning-line}
 
@@ -618,7 +618,7 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- v1.0 (2026-12-01): First card. The audio is the take published on the 30 Day Map Challenge, Day 25 (25 November 2026), unchanged.
+- v1.0 (2026-12-01): First card. The audio is the Day 25 take from the 30 Day Map Challenge, unchanged.
 
 # Godbout Outlook
 
@@ -682,8 +682,8 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- v1.1 (2026-11-28): The drum kit and crash 6 dB lower, mastered to -16 LUFS (it was -18.6), with the engine fixes from the water-year v2 review.
-- v1.0 (2026-10-17): First published render of the Godbout take (groove v1.2: the lead-in, the wrap-out, the Bear Sax, the daylight-curve pulse and the night hand drums), from the 16 October 12 UTC run read at the village.
+- v1.1 (2026-11-28): Drums 6 dB quieter, mastered to -16 LUFS, engine fixes.
+- v1.0 (2026-10-17): First published version, from the 16 October forecast read at the village.
 
 # 2424/461
 
@@ -741,6 +741,6 @@ Every step from record to sound, with its bounds: [the mapping dictionary](dicti
 
 **Changelog.**
 
-- page 1.1, audio v1.0 (2026-11-10): Map upgrade for MapChallenge Day 11: Sentinel-2 and hillshade relief tiles, afterglow flashes; the sound is unchanged.
-- v1.0 (2026-10-25): First published version: drums by distance, weather voices at a moving pin, three harmony versions.
+- page 1.1, audio v1.0 (2026-11-10): Map upgrade: relief tiles and afterglow flashes. Sound unchanged.
+- v1.0 (2026-10-25): First published version: drums by distance, weather voices at a moving pin.
 

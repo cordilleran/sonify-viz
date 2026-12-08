@@ -438,11 +438,8 @@ def changelog_qmd(cards):
                     locks.setdefault(str(d), []).append((c["title"], f"[{c['title']}](tracks.qmd#{tid}) (v{v})"))
     rows.sort(key=lambda r: (r[1], -r[2]))   # within a day: by track title, its later rows first
     L = ["---", 'title: "Changelog"', 'subtitle: "Every change to every track, newest first"', "---", "", GENERATED.format(src="tracks/*.yaml and renders.lock.json"), "",
-         "A new version number means the music changed. A *master* number means only the mastering of the MP3 changed "
-         "(its loudness or limiting), and a *page* number means only the picture or the page did. A render is *locked* "
-         "on the day its code, data, samples and output hashes are written down, so that anyone can rebuild it byte for "
-         "byte with `python scripts/renders.py verify`. Each track's card on the [Tracks](tracks.qmd) page holds its own "
-         "changelog.", ""]
+         "A new version means the music changed. A *master* number means only the mastering changed, and a *page* "
+         "number only the picture or page. A *locked* render can be rebuilt byte for byte with `python scripts/renders.py verify`.", ""]
     month = None
     for d in sorted({r[0] for r in rows} | set(locks), reverse=True):   # a lock-only day still gets its day
         y, m, dd = (int(t) for t in d.split("-"))

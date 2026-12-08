@@ -51,8 +51,8 @@ editions:   # earlier editions kept on the site, byte copies of the locked files
   - {version: "1.1", src: listen/v1.1/okanagan_wy2024.mp3, sha256: 4b97409e9edd4328ce0c013227f2a9b038ff0e6f2dfb58b1fe097e0416747386, same_timeline: true}
 changelog:
   - {version: "1.0", date: 2026-09-25, change: First published version.}
-  - {version: "1.0", master: "1.1", date: 2026-11-28, change: "Mastered to -18 LUFS (2 dB under the other tracks, to keep the lake's range), true peak under -1.5 dBTP: a gain, and a true-peak limiter on the loudest attacks; the music is unchanged. Before, the MP3 was a plain encode at -23.6 LUFS."}
-  - {version: "2.0", date: 2026-11-28, change: "Redesigned after Graham's listen: frost becomes a bowed-glass tone, Superior Ice Year's ice voice, through each cold spell; heat becomes two violins rubbing low and dark, following the water temperature day by day; longer, whole bird phrases; daily envelopes with a cello an octave under the violins, and a pad that breathes with day length. Engine fixes from the water-year v2 review: sustained notes cross at equal power instead of overlapping, the bus compressor acts at its written speed, and the reverb's energy no longer depends on the room's length. Mastered to -18 LUFS."}
+  - {version: "1.0", master: "1.1", date: 2026-11-28, change: "Remastered to -18 LUFS, 2 dB under the others to keep the lake's range. Music unchanged."}
+  - {version: "2.0", date: 2026-11-28, change: "Redesigned. Frost becomes a bowed-glass tone; heat becomes two low violins that follow the water temperature; whole bird phrases; a cello under the violins and a pad that breathes with day length. Engine fixes."}
 todo:
   - Graham to write the territory line.
   - Graham to confirm or rewrite the question.
