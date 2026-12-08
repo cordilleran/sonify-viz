@@ -18,6 +18,7 @@ $navbar-fg: $text;
 $navbar-hl: $salmon;
 $footer-bg: $ground;
 $code-block-bg: $surface;
+$code-bg: $surface;   // inline code: Quarto's default light grey failed contrast under light text (axe, glossary, 12-07)
 $border-color: $line;
 $text-muted: $muted;
 
