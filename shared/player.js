@@ -42,6 +42,9 @@ const el = (tag, attrs = {}, text) => {
 
 const players = [];   // every player on the page; Space goes to the last one played, or else the first
 let lastPlayed = null;
+// A page swapped out by the mini player (M10) leaves its players behind in this module: only players still in the
+// document count, so Space and the media keys never go to one that was swapped away.
+const target = () => (lastPlayed && lastPlayed.box.isConnected ? lastPlayed : players.find((p) => p.box.isConnected));
 
 export function mount(root, opts) {
   const tracks = opts.tracks || [];
@@ -201,7 +204,7 @@ export function mount(root, opts) {
 
   const typing = (e) => e && e !== scrub && (e.isContentEditable || /^(INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY)$/.test(e.tagName) ||
     e.getAttribute("role") === "button");
-  const me = {};
+  const me = { box };
   players.push(me);
   audio.addEventListener("play", () => {   // one sound at a time: starting this player pauses the others
     lastPlayed = me;
@@ -209,12 +212,13 @@ export function mount(root, opts) {
   });
   document.addEventListener("keydown", (e) => {
     if (e.code !== "Space" || e.repeat || e.ctrlKey || e.metaKey || e.altKey || typing(document.activeElement)) return;
-    if (!box.contains(document.activeElement) && (lastPlayed || players[0]) !== me) return;   // focus on a player's own bar picks it
+    if (!box.isConnected) return;
+    if (!box.contains(document.activeElement) && target() !== me) return;   // focus on a player's own bar picks it
     e.preventDefault();
     play.click();
   });
   window.addEventListener("message", (e) => {   // the wrapper page passes Space on (shared/embed-host.js)
-    if (e.source === window.parent && e.origin === location.origin && e.data && e.data.sonify === "toggle" && (lastPlayed || players[0]) === me) play.click();
+    if (e.source === window.parent && e.origin === location.origin && e.data && e.data.sonify === "toggle" && target() === me) play.click();
   });
 
   if ("mediaSession" in navigator) {   // the media keys follow the player that last started (or the first on the page)
@@ -228,7 +232,7 @@ export function mount(root, opts) {
       set("previoustrack", multi ? () => { const i = tracks.indexOf(cur); if (i > 0) load(tracks[i - 1].id, { autoplay: !audio.paused }); } : null);
       if (window.MediaMetadata) ms.metadata = new MediaMetadata({ title: cur.title, artist: "sonify-viz" });
     };
-    if (players.length === 1) claim();
+    if (target() === me) claim();
     audio.addEventListener("play", claim);
   }
 

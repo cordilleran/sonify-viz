@@ -1,0 +1,13 @@
+/* sonify-viz mini player (songbook M10). In the navbar: the site palette from styles.scss. */
+.sv-mini{order:99;display:flex;align-items:center;gap:8px;margin-left:12px;padding:4px 0;font:13px/1.3 "JetBrains Mono",ui-monospace,monospace;color:#dde7e4;max-width:100%}
+.sv-mini[hidden]{display:none}
+.sv-mini button{min-height:32px;min-width:32px;border:1px solid #223538;background:#112022;color:#dde7e4;border-radius:4px;padding:2px 10px;font:inherit}
+.sv-mini .sv-mini-play{border-color:#5db4b8;min-width:5.5em}
+.sv-mini button:hover,.sv-mini button:focus-visible{border-color:#5db4b8;color:#5db4b8}
+.sv-mini button:focus-visible,.sv-mini a:focus-visible{outline:2px solid #e7b44f;outline-offset:2px}
+.sv-mini-title{color:#5db4b8;max-width:18em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;border-bottom:1px solid #223538}
+.sv-mini-title:hover{border-color:#5db4b8}
+.sv-mini-time{color:#8aa0a0;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* while something plays the header stays on screen, so the player does too (Quarto hides it on scroll down) */
+body.sv-mini-on #quarto-header.headroom--unpinned{transform:none}
+@media (max-width:991.98px){.sv-mini{flex-basis:100%;margin-left:0}.sv-mini-title{max-width:none;flex:1 1 auto;min-width:0}}

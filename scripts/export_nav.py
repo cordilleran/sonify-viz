@@ -1,6 +1,8 @@
 """
-Write the Pieces menu of the site's navbar (site/_quarto.yml) from tracks/albums.yaml,
-so a new album appears in the navigation without a hand edit (2026-10-01).
+Write the Pieces menu of the site's navbar (site/_quarto.yml) from tracks/albums.yaml and
+tracks/songbook.yaml, so a new album appears in the navigation without a hand edit (2026-10-01).
+Menu 1 of songbook M10 (SB31, 2026-12-07): one grouped menu. Start here (the listener's cut on the
+home page), the albums (in the cut's order, then the rest), the instruments and tools, and reference.
 
   python export_nav.py
 
@@ -17,18 +19,40 @@ ROOT = Path(__file__).resolve().parent.parent
 QUARTO = (ROOT / "site" if (ROOT / "site").is_dir() else ROOT) / "_quarto.yml"   # vault layout, or the repo's
 START, END = "# nav:pieces start", "# nav:pieces end"
 INDENT = " " * 10
-# not albums: the Water Year companion and the methods page, kept at the foot of the menu
-EXTRAS = [("Water Year: listen with the visual", "listen.qmd"), ("Methods & code", "methods.qmd")]
+# companions that sit under their album in the menu
+COMPANIONS = {"water-year": [("Water Year: listen with the rings", "listen.qmd")]}
+REFERENCE = [("Tracks", "tracks.qmd"), ("Methods & code", "methods.qmd"), ("Glossary", "glossary.qmd")]
 
 
 def albums():
     return yaml.safe_load((ROOT / "tracks" / "albums.yaml").read_text())
 
 
+def songbook():
+    return yaml.safe_load((ROOT / "tracks" / "songbook.yaml").read_text())
+
+
 def block():
-    lines = [f"{INDENT}- href: {a['page']}\n{INDENT}  text: {json.dumps(a['title'])}" for a in albums()]
-    lines.append(f"{INDENT}- text: \"---\"")
-    lines += [f"{INDENT}- href: {href}\n{INDENT}  text: {json.dumps(text)}" for text, href in EXTRAS]
+    sb, al = songbook(), albums()
+    album_of = {t: a for a in al for t in a["tracks"]}
+    instruments = {album_of[i]["id"] for i in sb.get("instruments", [])}
+    order = []   # albums in the order the cut first reaches them, then the rest as albums.yaml lists them
+    for t in [x["id"] for x in sb["cut"]] + [t for a in al for t in a["tracks"]]:
+        a = album_of[t]
+        if a["id"] not in instruments and a not in order:
+            order.append(a)
+    item = lambda text, href: f"{INDENT}- href: {href}\n{INDENT}  text: {json.dumps(text, ensure_ascii=False)}"
+    head = lambda text: f"{INDENT}- text: {json.dumps(text, ensure_ascii=False)}"   # an item with no link is a header in Quarto's menus
+    rule = f"{INDENT}- text: \"---\""
+    minutes = round(sum(yaml.safe_load((ROOT / "tracks" / f"{x['id']}.yaml").read_text())["duration_s"] for x in sb["cut"]) / 60)
+    lines = [head("Start here"), item(f"{sb['title']} · {minutes} min", "index.qmd"), rule, head("Albums")]
+    for a in order:
+        lines.append(item(a["title"], a["page"]))
+        lines += [item(text, href) for text, href in COMPANIONS.get(a["id"], [])]
+    lines += [rule, head("Instruments and tools")]
+    lines += [item(a["title"], a["page"]) for a in al if a["id"] in instruments]
+    lines += [item(x["title"], x["href"].replace(".html", ".qmd")) for x in sb.get("tools", [])]
+    lines += [rule, head("Reference")] + [item(text, href) for text, href in REFERENCE]
     return "\n".join(lines)
 
 
@@ -42,4 +66,4 @@ def render(text):
 
 if __name__ == "__main__":
     QUARTO.write_text(render(QUARTO.read_text()))
-    print(f"{QUARTO.name}: {len(albums())} albums in the Pieces menu")
+    print(f"{QUARTO.name}: the Pieces menu, {len(albums())} albums")

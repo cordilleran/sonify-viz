@@ -31,6 +31,7 @@ for (const f of frames) {
 const spaceTo = frames.find((f) => f.dataset.sonify !== "no-space");
 if (spaceTo) document.addEventListener("keydown", (e) => {
   if (e.code !== "Space" || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!spaceTo.isConnected) return;   // this page was swapped out by the mini player (M10): its frame is gone
   const a = document.activeElement;
   if (a && a !== document.body && a !== document.documentElement) return;   // a link, button, field or the frame has focus
   e.preventDefault();

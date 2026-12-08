@@ -103,34 +103,44 @@ website:
       - text: Pieces
         menu:
           # nav:pieces start
-          - href: water-year.qmd
-            text: "Water Year Rings"
-          - href: climate.qmd
-            text: "Climate Pair"
-          - href: meridian.qmd
-            text: "Meridian Chorus"
-          - href: superior-ice.qmd
-            text: "Superior Ice Year"
-          - href: regimes.qmd
-            text: "Flow Regimes"
-          - href: arctic-round.qmd
-            text: "Arctic Round"
+          - text: "Start here"
+          - href: index.qmd
+            text: "The listener's cut · 44 min"
+          - text: "---"
+          - text: "Albums"
           - href: godbout.qmd
             text: "Godbout Outlook"
+          - href: water-year.qmd
+            text: "Water Year Rings"
+          - href: listen.qmd
+            text: "Water Year: listen with the rings"
+          - href: regimes.qmd
+            text: "Flow Regimes"
+          - href: superior-ice.qmd
+            text: "Superior Ice Year"
+          - href: meridian.qmd
+            text: "Meridian Chorus"
+          - href: arctic-round.qmd
+            text: "Arctic Round"
+          - href: climate.qmd
+            text: "Climate Pair"
+          - text: "---"
+          - text: "Instruments and tools"
           - href: lightning.qmd
             text: "2424/461"
+          - href: sound-channel-brewer.qmd
+            text: "Sound Channel Brewer"
           - text: "---"
-          - href: listen.qmd
-            text: "Water Year: listen with the visual"
+          - text: "Reference"
+          - href: tracks.qmd
+            text: "Tracks"
           - href: methods.qmd
             text: "Methods & code"
+          - href: glossary.qmd
+            text: "Glossary"
           # nav:pieces end
       - href: tracks.qmd
         text: Tracks
-      - text: Tools
-        menu:
-          - href: sound-channel-brewer.qmd
-            text: "Sound Channel Brewer"
       - href: glossary.qmd
         text: Glossary
       - href: about.qmd
@@ -159,4 +169,7 @@ format:
     code-copy: true
     link-external-newwindow: true
     include-in-header:
-      text: '<link rel="stylesheet" href="listen/fonts/fonts.css">'
+      text: '<link rel="stylesheet" href="listen/fonts/fonts.css"><link rel="stylesheet" href="shared/mini.css">'
+    # the mini player (songbook M10): follows whatever plays and swaps pages so the sound keeps going
+    include-after-body:
+      text: '<script type="module" src="shared/mini.js"></script>'
